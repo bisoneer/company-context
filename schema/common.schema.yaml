@@ -1,0 +1,14 @@
+$defs:
+  id: {type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"}
+  text: {type: string, minLength: 1}
+  text_list: {type: array, items: {type: string, minLength: 1}}
+  status: {type: string, enum: [draft, approved, deprecated]}
+  persona_ref: {type: string, x-ref: persona}
+  offering_ref: {type: string, x-ref: offering}
+  objection:
+    type: object
+    additionalProperties: false
+    required: [objection, response]
+    properties:
+      objection: {$ref: "#/$defs/text"}
+      response: {$ref: "#/$defs/text"}

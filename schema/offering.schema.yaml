@@ -1,0 +1,36 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: offering
+x-dir: offerings
+type: object
+additionalProperties: false
+required: [type, id, name, status, summary, availability]
+properties:
+  type: {const: offering}
+  id: {$ref: "#/$defs/id"}
+  name: {$ref: "#/$defs/text"}
+  status: {$ref: "#/$defs/status"}
+  kind: {type: string, enum: [product, solution, service, sales-play]}
+  summary: {$ref: "#/$defs/text"}
+  availability: {type: string, enum: [ga, beta, roadmap]}
+  capabilities: {$ref: "#/$defs/text_list"}
+  features: {$ref: "#/$defs/text_list"}
+  integrations: {$ref: "#/$defs/text_list"}
+  certifications: {$ref: "#/$defs/text_list"}
+  use_cases:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, summary]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        summary: {$ref: "#/$defs/text"}
+        personas: {type: array, items: {$ref: "#/$defs/persona_ref"}}
+  pricing:
+    type: object
+    additionalProperties: false
+    properties:
+      model: {type: string, enum: [subscription, usage, credits, seat, one-time, custom]}
+      summary: {$ref: "#/$defs/text"}
+      trial: {$ref: "#/$defs/text"}
+  personas: {type: array, items: {$ref: "#/$defs/persona_ref"}}

@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Validate a filled-in vault against schema/. Usage: python -m tools.validate_vault <vault-dir>"""
+import pathlib
+import sys
+
+from jsonschema import Draft202012Validator
+
+from tools.schema_lib import iter_refs, load_schemas, parse_note
+
+
+def validate_vault(vault, schemas):
+    vault = pathlib.Path(vault)
+    errors, known, notes = [], set(), []
+    for path in sorted(vault.rglob("*.md")):
+        if path.name == "README.md":
+            continue
+        rel = path.relative_to(vault)
+        data, _ = parse_note(path)
+        if not isinstance(data, dict):
+            errors.append(f"{rel}: missing frontmatter")
+            continue
+        schema = schemas.get(data.get("type"))
+        if schema is None:
+            errors.append(f"{rel}: unknown type {data.get('type')!r}")
+            continue
+        for e in sorted(Draft202012Validator(schema).iter_errors(data), key=lambda e: list(map(str, e.path))):
+            where = ".".join(str(p) for p in e.path) or "(root)"
+            errors.append(f"{rel}: {where}: {e.message}")
+        if data.get("id") != path.stem:
+            errors.append(f"{rel}: id {data.get('id')!r} must equal file name {path.stem!r}")
+        if path.parent.name != schema["x-dir"]:
+            errors.append(f"{rel}: {data['type']} notes belong in {schema['x-dir']}/")
+        known.add((data["type"], path.stem))
+        notes.append((rel, data, schema))
+    for rel, data, schema in notes:
+        for target, ref in iter_refs(schema, data, schema):
+            if (target, ref) not in known:
+                errors.append(f"{rel}: broken reference {target}:{ref}")
+    return errors
+
+
+def main(argv):
+    vault = pathlib.Path(argv[1])
+    errors = validate_vault(vault, load_schemas())
+    if errors:
+        print("\n".join(errors))
+        return 1
+    count = sum(1 for p in vault.rglob("*.md") if p.name != "README.md")
+    print(f"OK: {count} notes")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

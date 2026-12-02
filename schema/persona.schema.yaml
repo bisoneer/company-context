@@ -1,0 +1,27 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: persona
+x-dir: personas
+type: object
+additionalProperties: false
+required: [type, id, name, status]
+properties:
+  type: {const: persona}
+  id: {$ref: "#/$defs/id"}
+  name: {$ref: "#/$defs/text"}
+  status: {$ref: "#/$defs/status"}
+  function: {$ref: "#/$defs/text"}
+  seniority: {type: string, enum: [c-level, vp, director, manager, individual-contributor]}
+  titles: {$ref: "#/$defs/text_list"}
+  buying_role: {type: string, enum: [economic-buyer, champion, technical-evaluator, influencer, end-user, blocker]}
+  priorities: {$ref: "#/$defs/text_list"}
+  pain_points: {$ref: "#/$defs/text_list"}
+  jobs_to_be_done: {$ref: "#/$defs/text_list"}
+  objections: {type: array, items: {$ref: "#/$defs/objection"}}
+  messaging:
+    type: object
+    additionalProperties: false
+    properties:
+      angle: {$ref: "#/$defs/text"}
+      tone: {$ref: "#/$defs/text"}
+  channels: {$ref: "#/$defs/text_list"}
+  offerings: {type: array, items: {$ref: "#/$defs/offering_ref"}}
