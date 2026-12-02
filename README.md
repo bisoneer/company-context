@@ -25,6 +25,7 @@ Each tool words these questions differently, uses its own form, and stores the a
 2. **Standardize an information architecture.** Define one set of notes, with fixed names, fields and links, that covers all of them.
 3. **Keep it as a markdown vault.** Plain interlinked files that open cleanly in Obsidian, work in git, and can be read by any AI agent. One source of truth, with history.
 4. **Build porting skills.** Each skill takes the vault and fills in one tool: it maps notes to that tool's fields, flags gaps, and produces the paste-ready or API-ready output.
+5. **Generate shared context for AI agents.** The same vault also produces a compact context file for the agent you work with, such as Claude, Grok or Hermes, so every agent starts with the same facts about the company.
 
 ## Proposed vault shape
 
@@ -70,6 +71,9 @@ One skill per target tool, each reading the same vault:
 | ZoomInfo | planned |
 | HockeyStack | planned |
 | Profound | planned |
+| Claude | planned (agent context) |
+| Grok | planned (agent context) |
+| Hermes | planned (agent context) |
 | Others | added as the question map grows |
 
 Each skill should:
@@ -79,12 +83,21 @@ Each skill should:
 - never invent an answer to fill a gap
 - output the result in the format the tool accepts: a paste-ready document, a CSV, or an API payload where one exists
 
+## Agent context output
+
+One output is not a form fill. It is a shared context pack for AI agents.
+
+- **Source:** the same vault, with no second copy to maintain.
+- **Shape:** a short, high-signal summary that fits in an agent's context: who the company is, ICP, audiences, products, competitors, voice, and the rules for what to claim. It links back to the full notes for depth.
+- **Delivery:** each agent loads context its own way, so each gets its own export, such as an instructions file, a project knowledge upload or a system prompt. The exact file name and size limits per agent are unverified and get checked when each exporter is built.
+- **Same rules as the tool skills:** report gaps, never invent facts, and regenerate when the vault changes so agents don't run on stale context.
+
 ## Roadmap
 
 1. Collect the intake questions from the first three tools and from a wider sample.
 2. Merge the overlap and draft the vault structure and note templates.
 3. Fill in a sample vault using a fictional company.
-4. Build the first porting skill, then the rest.
+4. Build the first porting skill, then the rest, including the agent context export.
 5. Document how to add a new tool.
 
 ## Scope
