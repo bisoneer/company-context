@@ -1,0 +1,74 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: positioning
+x-dir: positioning
+x-tier: recommended
+description: How the company or an offering is positioned in the market. One record for the company, plus one per offering if they differ.
+type: object
+additionalProperties: false
+required: [type, value_proposition]
+properties:
+  type: {const: positioning, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  value_proposition:
+    $ref: "#/$defs/text"
+    description: The core promise to the buyer in one or two sentences.
+    aliases: [value_prop, core_message, promise, positioning_statement]
+    kind: prose
+    x-tier: core
+  differentiation_statements:
+    $ref: "#/$defs/text_list"
+    description: Plain statements of how the company is different from alternatives.
+    aliases: [differentiators, unique_selling_points, usp, why_us]
+    kind: list
+    x-tier: core
+  pillars:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, statement]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        statement: {$ref: "#/$defs/text"}
+        proof_points: {$ref: "#/$defs/text_list"}
+    description: The three or four themes all messaging hangs on, each with its proof points.
+    aliases: [messaging_pillars, themes, key_messages, message_house]
+    kind: structured
+    x-tier: core
+  messaging_by_audience:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [persona, message]
+      properties:
+        persona: {$ref: "#/$defs/persona_ref"}
+        message: {$ref: "#/$defs/text"}
+    description: The message adjusted for each persona.
+    aliases: [persona_messaging, audience_messaging, messaging_by_persona]
+    kind: structured
+    x-tier: extended
+  messaging_by_offering:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [offering, message]
+      properties:
+        offering: {$ref: "#/$defs/offering_ref"}
+        message: {$ref: "#/$defs/text"}
+    description: The message adjusted for each offering.
+    aliases: [product_messaging, solution_messaging]
+    kind: structured
+    x-tier: extended
+  taglines:
+    $ref: "#/$defs/text_list"
+    description: Approved short lines for headers and ads.
+    aliases: [slogans, headlines, straplines]
+    kind: list
+    x-tier: extended
+  offering:
+    $ref: "#/$defs/offering_ref"
+    description: Set when this positioning covers one offering. Leave empty for company-level positioning.
+    aliases: [product, applies_to]
+    kind: reference
+    x-tier: extended

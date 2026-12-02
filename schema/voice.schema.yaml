@@ -1,0 +1,103 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: voice
+x-dir: voice
+x-tier: recommended
+description: How the company sounds in writing. Brand voice, tone and style rules. One record per voice (a company usually has one).
+type: object
+additionalProperties: false
+required: [type, summary]
+properties:
+  type: {const: voice, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  summary:
+    $ref: "#/$defs/text"
+    description: The voice in a short paragraph that someone could write from.
+    aliases: [description, brand_voice, voice_and_tone, tone_of_voice, overview]
+    kind: prose
+    x-tier: core
+  attributes:
+    $ref: "#/$defs/text_list"
+    description: Adjectives that describe the voice, each ideally with what it means in practice.
+    aliases: [voice_attributes, traits, personality, brand_personality]
+    kind: list
+    x-tier: core
+  style_rules:
+    $ref: "#/$defs/text_list"
+    description: Concrete writing rules, such as sentence length, punctuation and formatting habits.
+    aliases: [style_guide, writing_rules, guidelines, dos_and_donts]
+    kind: list
+    x-tier: core
+  banned_terms:
+    $ref: "#/$defs/text_list"
+    description: Words and phrases never to use.
+    aliases: [avoid, words_to_avoid, forbidden_words, off_limits]
+    kind: list
+    x-tier: core
+  preferred_terms:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [use]
+      properties:
+        use: {$ref: "#/$defs/text"}
+        instead_of: {$ref: "#/$defs/text"}
+    description: Words to prefer, each optionally paired with the word it replaces.
+    aliases: [word_choices, preferred_words, terminology]
+    kind: structured
+    x-tier: extended
+  tone_by_audience:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [persona, tone]
+      properties:
+        persona: {$ref: "#/$defs/persona_ref"}
+        tone: {$ref: "#/$defs/text"}
+    description: How the tone shifts for each persona.
+    aliases: [audience_tone, tone_by_persona]
+    kind: structured
+    x-tier: extended
+  approved_names:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        usage: {$ref: "#/$defs/text"}
+    description: Official spellings and capitalization of company, product and feature names.
+    aliases: [naming, product_names, trademarks, name_usage]
+    kind: structured
+    x-tier: extended
+  claims_policy:
+    $ref: "#/$defs/text_list"
+    description: Rules about what may be claimed, such as no unsupported superlatives or no named competitors.
+    aliases: [claims_guidelines, legal_rules, compliance_rules]
+    kind: list
+    x-tier: extended
+  disclaimers:
+    $ref: "#/$defs/text_list"
+    description: Standard disclaimers to attach in certain contexts. Store verbatim.
+    aliases: [legal_disclaimers, footnotes, required_language]
+    kind: list
+    x-tier: extended
+  writing_samples:
+    $ref: "#/$defs/text_list"
+    description: Short passages that sound right. Store verbatim.
+    aliases: [examples, sample_copy, exemplars, on_voice_examples]
+    kind: list
+    x-tier: extended
+  author_persona:
+    $ref: "#/$defs/text"
+    description: Who the writer is supposed to be, such as "a practitioner explaining to a peer".
+    aliases: [writer_persona, narrator, speaker]
+    kind: prose
+    x-tier: extended
+  point_of_view:
+    $ref: "#/$defs/text"
+    description: The stance the company takes on its market, in a few sentences.
+    aliases: [pov, perspective, stance, viewpoint]
+    kind: prose
+    x-tier: extended

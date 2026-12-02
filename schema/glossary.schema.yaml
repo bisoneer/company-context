@@ -1,0 +1,28 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: glossary
+x-dir: glossary
+x-tier: recommended
+description: A term the company defines and uses in one specific way. One record per term. The record name is the term.
+type: object
+additionalProperties: false
+required: [type, definition]
+properties:
+  type: {const: glossary, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  definition:
+    $ref: "#/$defs/text"
+    description: What the term means here, in plain words.
+    aliases: [meaning, explanation, description]
+    kind: prose
+    x-tier: core
+  usage_notes:
+    $ref: "#/$defs/text"
+    description: How and when to use the term, and any context a writer needs.
+    aliases: [guidance, notes_on_use, context]
+    kind: prose
+    x-tier: extended
+  avoid:
+    $ref: "#/$defs/text_list"
+    description: Competing words for the same idea that should not be used.
+    aliases: [do_not_use, synonyms_to_avoid, deprecated_terms]
+    kind: list
+    x-tier: extended

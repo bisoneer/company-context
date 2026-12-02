@@ -11,6 +11,9 @@ $defs:
   persona_ref: {type: string, x-ref: persona}
   offering_ref: {type: string, x-ref: offering}
   source_ref: {type: string, x-ref: source}
+  icp_ref: {type: string, x-ref: icp}
+  competitor_ref: {type: string, x-ref: competitor}
+  intent_topic_ref: {type: string, x-ref: intent_topic}
   citation:
     type: object
     additionalProperties: false

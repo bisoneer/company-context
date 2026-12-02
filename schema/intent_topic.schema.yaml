@@ -1,0 +1,49 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: intent_topic
+x-dir: intent-topics
+x-tier: recommended
+description: A topic buyers research when they are in market. Used for intent and interest-signal tools. One record per topic.
+type: object
+additionalProperties: false
+required: [type, topic]
+properties:
+  type: {const: intent_topic, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  topic:
+    $ref: "#/$defs/text"
+    description: The topic phrase as a buyer would research it.
+    aliases: [keyword, intent_keyword, interest, signal, term]
+    kind: text
+    x-tier: core
+  cluster:
+    $ref: "#/$defs/text"
+    description: Group this topic belongs to, so related topics can be switched on together.
+    aliases: [group, topic_cluster, theme, collection]
+    kind: text
+    x-tier: core
+  priority:
+    type: string
+    enum: [high, medium, low]
+    description: How strongly this topic signals buying interest.
+    aliases: [weight, importance, strength]
+    kind: enum
+    x-tier: core
+  category:
+    $ref: "#/$defs/text"
+    description: Broader category, such as a product area or problem space.
+    aliases: [topic_category, area, domain]
+    kind: text
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings this topic indicates demand for.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas who research this topic.
+    aliases: [buyers, audiences, roles]
+    kind: reference
+    x-tier: extended

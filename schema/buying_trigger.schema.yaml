@@ -1,0 +1,63 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: buying_trigger
+x-dir: buying-triggers
+x-tier: recommended
+description: An event that pushes a company or person into the market to buy. One record per trigger.
+type: object
+additionalProperties: false
+required: [type, statement]
+properties:
+  type: {const: buying_trigger, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  statement:
+    $ref: "#/$defs/text"
+    description: The event in one sentence, such as "A new executive takes over the function."
+    aliases: [trigger, event, description, trigger_event]
+    kind: prose
+    x-tier: core
+  category:
+    type: string
+    enum: [leadership-change, funding, regulatory, incident, expansion, tech-change, other]
+    description: Kind of event.
+    aliases: [trigger_type, type_of_trigger]
+    kind: enum
+    x-tier: core
+  detection:
+    $ref: "#/$defs/text"
+    description: How a team spots this event, such as the data source or the sign to watch for.
+    aliases: [how_to_detect, signal_source, where_to_find]
+    kind: prose
+    x-tier: extended
+  why_it_matters:
+    $ref: "#/$defs/text"
+    description: Why the event makes the buyer act, and what they need once it happens.
+    aliases: [impact, rationale, urgency]
+    kind: prose
+    x-tier: extended
+  icp:
+    type: array
+    items: {$ref: "#/$defs/icp_ref"}
+    description: ICP records this trigger applies to.
+    aliases: [target_accounts, icps, segments]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas who feel this trigger.
+    aliases: [buyers, contacts, roles]
+    kind: reference
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings this trigger creates demand for.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  signals:
+    type: array
+    items: {$ref: "#/$defs/intent_topic_ref"}
+    description: Intent topics that show up when this trigger is in play.
+    aliases: [intent_signals, intent_topics, topics]
+    kind: reference
+    x-tier: extended

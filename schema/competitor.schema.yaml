@@ -1,0 +1,92 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: competitor
+x-dir: competitors
+x-tier: recommended
+description: A rival company or alternative the buyer might choose instead. One record per competitor.
+type: object
+additionalProperties: false
+required: [type, summary]
+properties:
+  type: {const: competitor, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  summary:
+    $ref: "#/$defs/text"
+    description: Who they are, who they sell to and how buyers see them.
+    aliases: [description, overview, profile]
+    kind: prose
+    x-tier: core
+  website:
+    $ref: "#/$defs/uri"
+    description: Competitor's primary website.
+    aliases: [domain, url, homepage]
+    kind: text
+    x-tier: core
+  differentiators:
+    $ref: "#/$defs/text_list"
+    description: Where we win against them, stated as how we differ.
+    aliases: [key_differentiators, how_we_win, our_advantages, differences]
+    kind: list
+    x-tier: core
+  strengths:
+    $ref: "#/$defs/text_list"
+    description: What they do well. Be honest, since reps meet it in deals.
+    aliases: [their_strengths, advantages]
+    kind: list
+    x-tier: extended
+  weaknesses:
+    $ref: "#/$defs/text_list"
+    description: Where they are weak, in terms a buyer would confirm.
+    aliases: [their_weaknesses, gaps, limitations]
+    kind: list
+    x-tier: extended
+  category:
+    $ref: "#/$defs/text"
+    description: Category they compete in, such as direct, adjacent or status quo.
+    aliases: [type_of_competitor, competitor_type, tier]
+    kind: text
+    x-tier: extended
+  landmines:
+    $ref: "#/$defs/text_list"
+    description: Questions or claims to plant early that expose their weak spots without naming them.
+    aliases: [trap_questions, landmine_questions, positioning_traps]
+    kind: list
+    x-tier: extended
+  discovery_questions:
+    $ref: "#/$defs/text_list"
+    description: Questions to ask a buyer who is evaluating this competitor.
+    aliases: [qualifying_questions, probing_questions]
+    kind: list
+    x-tier: extended
+  objections:
+    type: array
+    items: {$ref: "#/$defs/objection"}
+    description: Objections that come up against this competitor, each with the recommended response.
+    aliases: [objection_handling, rebuttals, battlecard_responses]
+    kind: structured
+    x-tier: extended
+  feature_comparison:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [capability]
+      properties:
+        capability: {$ref: "#/$defs/text"}
+        us: {$ref: "#/$defs/text"}
+        them: {$ref: "#/$defs/text"}
+    description: Side-by-side on the capabilities buyers compare.
+    aliases: [comparison, feature_matrix, versus]
+    kind: structured
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Our offerings this competitor goes up against.
+    aliases: [competes_with, products, our_products]
+    kind: reference
+    x-tier: extended
+  rank:
+    $ref: "#/$defs/rank"
+    description: Priority order among competitors. 1 is the one met most often.
+    aliases: [priority, order]
+    kind: number
+    x-tier: extended

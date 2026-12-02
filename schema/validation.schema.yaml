@@ -1,0 +1,60 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: validation
+x-dir: validations
+x-tier: recommended
+description: Third-party proof that backs the company, such as an analyst ranking, award, certification, review-site score or press mention. Every record carries a citation.
+type: object
+additionalProperties: false
+required: [type, kind, source_name, citation]
+properties:
+  type: {const: validation, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  kind:
+    type: string
+    enum: [analyst, award, certification, review-site, press]
+    description: What sort of third-party proof this is.
+    aliases: [validation_type, proof_type, category]
+    kind: enum
+    x-tier: core
+  source_name:
+    $ref: "#/$defs/text"
+    description: Name of the third party that issued it.
+    aliases: [issuer, publisher, awarded_by, analyst_firm, outlet]
+    kind: text
+    x-tier: core
+  citation:
+    $ref: "#/$defs/citation"
+    description: Where the third-party claim can be verified.
+    aliases: [source, evidence, reference, link]
+    kind: citation
+    x-tier: core
+  title:
+    $ref: "#/$defs/text"
+    description: Title of the report, award or certification.
+    aliases: [report_name, award_name, certification_name]
+    kind: text
+    x-tier: extended
+  date:
+    $ref: "#/$defs/date"
+    description: Date it was issued (YYYY-MM-DD).
+    aliases: [issued_on, published_on, awarded_on, year]
+    kind: date
+    x-tier: extended
+  scope:
+    $ref: "#/$defs/text"
+    description: What it covers and what it does not, such as the category, region or product.
+    aliases: [applies_to, category_covered, qualifier]
+    kind: prose
+    x-tier: extended
+  attribution_wording:
+    $ref: "#/$defs/text"
+    description: The exact wording the third party requires when the claim is repeated. Store verbatim.
+    aliases: [required_attribution, usage_terms, legal_wording, credit_line]
+    kind: prose
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings it applies to. Leave empty for company-wide proof.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

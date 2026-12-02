@@ -1,0 +1,41 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: journey
+x-dir: journeys
+x-tier: recommended
+description: The path a buyer takes from first awareness to purchase, as stages. One record per journey. Use several when personas or offerings buy differently.
+type: object
+additionalProperties: false
+required: [type, stages]
+properties:
+  type: {const: journey, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  stages:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        goal: {$ref: "#/$defs/text"}
+        buyer_questions: {$ref: "#/$defs/text_list"}
+        content: {$ref: "#/$defs/text_list"}
+        hurdles: {$ref: "#/$defs/text_list"}
+    description: Ordered stages. Each has a goal, the questions the buyer asks, the content that helps and what stalls them.
+    aliases: [funnel, phases, buyer_journey, funnel_stages]
+    kind: structured
+    x-tier: core
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas this journey describes.
+    aliases: [buyers, audiences]
+    kind: reference
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings this journey covers.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

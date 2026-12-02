@@ -1,0 +1,59 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: stat
+x-dir: stats
+x-tier: recommended
+description: An official number the company may quote. Every stat carries a citation and an as-of date. One record per number.
+type: object
+additionalProperties: false
+required: [type, statement, value, unit, as_of, citation]
+properties:
+  type: {const: stat, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  statement:
+    $ref: "#/$defs/text"
+    description: The approved sentence that uses the number, exactly as it may be quoted.
+    aliases: [claim, quote, wording, copy]
+    kind: prose
+    x-tier: core
+  value:
+    $ref: "#/$defs/text"
+    description: The number itself as written, such as "50", "2.1M" or "99.9".
+    aliases: [number, figure, metric_value]
+    kind: text
+    x-tier: core
+  unit:
+    $ref: "#/$defs/text"
+    description: What the number counts, such as percent, customers or hours.
+    aliases: [units, measure, metric]
+    kind: text
+    x-tier: core
+  as_of:
+    $ref: "#/$defs/date"
+    description: Date the number was true (YYYY-MM-DD).
+    aliases: [date, measured_on, effective_date, period_end]
+    kind: date
+    x-tier: core
+  citation:
+    $ref: "#/$defs/citation"
+    description: Where the number comes from. Point at a registered source, a URL or a named document.
+    aliases: [source, evidence, reference, backing]
+    kind: citation
+    x-tier: core
+  scope:
+    $ref: "#/$defs/text"
+    description: What the number covers and what it does not, such as "across enterprise customers".
+    aliases: [applies_to, context, qualifier, methodology]
+    kind: prose
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the number applies to. Leave empty for company-wide numbers.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  expires:
+    $ref: "#/$defs/date"
+    description: Date after which the number must be refreshed or retired.
+    aliases: [review_by, valid_until, stale_after]
+    kind: date
+    x-tier: extended
