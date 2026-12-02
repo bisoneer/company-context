@@ -1,0 +1,100 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: company
+x-dir: company
+x-tier: core
+description: What the company is. One record per company or business unit.
+type: object
+additionalProperties: false
+required: [type, description]
+properties:
+  type: {const: company, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  description:
+    $ref: "#/$defs/text"
+    description: What the company does, who it serves and what makes it distinct, in a short paragraph.
+    aliases: [company_description, overview, about, company_overview, business_description]
+    kind: prose
+    x-tier: core
+  elevator_pitch:
+    $ref: "#/$defs/text"
+    description: The company in two or three spoken sentences.
+    aliases: [pitch, one_liner, short_description, tagline_long]
+    kind: prose
+    x-tier: core
+  website:
+    $ref: "#/$defs/uri"
+    description: Primary company website.
+    aliases: [domain, company_website, url, homepage]
+    kind: text
+    x-tier: core
+  category:
+    $ref: "#/$defs/text"
+    description: The market category the company names itself in, such as "security analytics platform".
+    aliases: [market_category, industry_category, space]
+    kind: text
+    x-tier: core
+  mission:
+    $ref: "#/$defs/text"
+    description: Why the company exists.
+    aliases: [purpose, vision, mission_statement]
+    kind: prose
+    x-tier: extended
+  tagline:
+    $ref: "#/$defs/text"
+    description: The short public line used under the logo.
+    aliases: [slogan, strapline, headline]
+    kind: text
+    x-tier: extended
+  boilerplate:
+    type: object
+    additionalProperties: false
+    properties:
+      short: {$ref: "#/$defs/text"}
+      long: {$ref: "#/$defs/text"}
+    description: Approved "About us" paragraph, short and long. Store verbatim.
+    aliases: [about_us, press_boilerplate, company_blurb]
+    kind: structured
+    x-tier: extended
+  industries:
+    $ref: "#/$defs/text_list"
+    description: Industries the company itself operates in.
+    aliases: [sectors, verticals_served_by_company]
+    kind: list
+    x-tier: extended
+  strategic_priorities:
+    $ref: "#/$defs/text_list"
+    description: What the company is focused on this year, as the go-to-market team understands it.
+    aliases: [priorities, strategic_initiatives, company_goals, focus_areas]
+    kind: list
+    x-tier: extended
+  gtm_challenges:
+    $ref: "#/$defs/text_list"
+    description: The biggest go-to-market problems the company is working through.
+    aliases: [key_gtm_challenges, growth_challenges, obstacles]
+    kind: list
+    x-tier: extended
+  sales_model:
+    type: string
+    enum: [product-led, sales-led, hybrid, channel, other]
+    description: Main way the company sells.
+    aliases: [go_to_market_motion, gtm_motion, selling_motion]
+    kind: enum
+    x-tier: extended
+  regions:
+    $ref: "#/$defs/text_list"
+    description: Regions where the company sells or operates.
+    aliases: [geographies, markets, territories_served]
+    kind: list
+    x-tier: extended
+  facts:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [label, value]
+      properties:
+        label: {$ref: "#/$defs/text"}
+        value: {$ref: "#/$defs/text"}
+    description: Plain facts such as founding year or headcount band. Anything quoted publicly belongs in a stat record with a citation.
+    aliases: [key_facts, company_facts, fast_facts]
+    kind: structured
+    x-tier: extended

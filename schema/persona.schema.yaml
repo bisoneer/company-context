@@ -1,27 +1,102 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 title: persona
 x-dir: personas
+x-tier: core
+description: A buyer, user or influencer the company sells to. Describes people, where the ICP describes companies.
 type: object
 additionalProperties: false
-required: [type, id, name, status]
+required: [type]
 properties:
-  type: {const: persona}
-  id: {$ref: "#/$defs/id"}
-  name: {$ref: "#/$defs/text"}
-  status: {$ref: "#/$defs/status"}
-  function: {$ref: "#/$defs/text"}
-  seniority: {type: string, enum: [c-level, vp, director, manager, individual-contributor]}
-  titles: {$ref: "#/$defs/text_list"}
-  buying_role: {type: string, enum: [economic-buyer, champion, technical-evaluator, influencer, end-user, blocker]}
-  priorities: {$ref: "#/$defs/text_list"}
-  pain_points: {$ref: "#/$defs/text_list"}
-  jobs_to_be_done: {$ref: "#/$defs/text_list"}
-  objections: {type: array, items: {$ref: "#/$defs/objection"}}
+  type: {const: persona, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  summary:
+    $ref: "#/$defs/text"
+    description: Two or three sentences on who this person is and why they matter to a sale.
+    aliases: [description, overview, bio]
+    kind: prose
+    x-tier: core
+  function:
+    $ref: "#/$defs/text"
+    description: Department or discipline, such as security, marketing or finance.
+    aliases: [department, team, discipline]
+    kind: text
+    x-tier: core
+  seniority:
+    type: string
+    enum: [c-level, vp, director, manager, individual-contributor]
+    description: Level in the organization.
+    aliases: [job_level, level, management_level]
+    kind: enum
+    x-tier: core
+  titles:
+    $ref: "#/$defs/text_list"
+    description: Job titles this persona typically holds, used to match contacts and target lists.
+    aliases: [job_titles, role_titles, target_titles]
+    kind: list
+    x-tier: core
+  priorities:
+    $ref: "#/$defs/text_list"
+    description: What this person is measured on and trying to achieve this year.
+    aliases: [goals, motivations, objectives, kpis]
+    kind: list
+    x-tier: core
+  pain_points:
+    $ref: "#/$defs/text_list"
+    description: Problems and frustrations that make them look for a solution.
+    aliases: [challenges, frustrations, problems]
+    kind: list
+    x-tier: core
+  buying_role:
+    type: string
+    enum: [economic-buyer, champion, technical-evaluator, influencer, end-user, blocker]
+    description: Part this persona plays in a purchase decision.
+    aliases: [role_in_deal, decision_role]
+    kind: enum
+    x-tier: extended
+  jobs_to_be_done:
+    $ref: "#/$defs/text_list"
+    description: Tasks this person is trying to get done, in their own terms.
+    aliases: [jtbd, tasks, use_cases]
+    kind: list
+    x-tier: extended
+  objections:
+    type: array
+    items: {$ref: "#/$defs/objection"}
+    description: Objections this persona raises, each with the recommended response.
+    aliases: [concerns, pushback, blockers]
+    kind: structured
+    x-tier: extended
   messaging:
     type: object
     additionalProperties: false
     properties:
       angle: {$ref: "#/$defs/text"}
       tone: {$ref: "#/$defs/text"}
-  channels: {$ref: "#/$defs/text_list"}
-  offerings: {type: array, items: {$ref: "#/$defs/offering_ref"}}
+    description: The message angle and tone that lands with this persona.
+    aliases: [message, value_proposition, talk_track]
+    kind: structured
+    x-tier: extended
+  channels:
+    $ref: "#/$defs/text_list"
+    description: Where this persona pays attention, such as communities, events and publications.
+    aliases: [where_they_hang_out, media, sources_of_information]
+    kind: list
+    x-tier: extended
+  exclude_titles:
+    $ref: "#/$defs/text_list"
+    description: Titles that look similar but are not this persona, so targeting skips them.
+    aliases: [negative_titles, excluded_titles, title_exclusions]
+    kind: list
+    x-tier: extended
+  rank:
+    $ref: "#/$defs/rank"
+    description: Priority order among personas. 1 is the most important.
+    aliases: [priority, order]
+    kind: number
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings this persona is a target for.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

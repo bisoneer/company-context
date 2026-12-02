@@ -1,21 +1,63 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 title: offering
 x-dir: offerings
+x-tier: core
+description: One product, solution, service or sales play. One record per offering.
 type: object
 additionalProperties: false
-required: [type, id, name, status, summary, availability]
+required: [type, summary, availability]
 properties:
-  type: {const: offering}
-  id: {$ref: "#/$defs/id"}
-  name: {$ref: "#/$defs/text"}
-  status: {$ref: "#/$defs/status"}
-  kind: {type: string, enum: [product, solution, service, sales-play]}
-  summary: {$ref: "#/$defs/text"}
-  availability: {type: string, enum: [ga, beta, roadmap]}
-  capabilities: {$ref: "#/$defs/text_list"}
-  features: {$ref: "#/$defs/text_list"}
-  integrations: {$ref: "#/$defs/text_list"}
-  certifications: {$ref: "#/$defs/text_list"}
+  type: {const: offering, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  summary:
+    $ref: "#/$defs/text"
+    description: One or two sentences on what it is and who it is for.
+    aliases: [description, overview, product_description, one_liner]
+    kind: prose
+    x-tier: core
+  availability:
+    type: string
+    enum: [ga, beta, roadmap]
+    description: Release stage. ga is generally available.
+    aliases: [stage, release_stage, maturity]
+    kind: enum
+    x-tier: core
+  capabilities:
+    $ref: "#/$defs/text_list"
+    description: What the offering does, in buyer terms. The key capabilities, not a feature dump.
+    aliases: [key_capabilities, value_drivers, benefits, what_it_does]
+    kind: list
+    x-tier: core
+  kind:
+    type: string
+    enum: [product, solution, service, sales-play]
+    description: Type of offering.
+    aliases: [offering_type, category, product_type]
+    kind: enum
+    x-tier: extended
+  url:
+    $ref: "#/$defs/uri"
+    description: Public page for this offering.
+    aliases: [website, product_url, link]
+    kind: text
+    x-tier: extended
+  features:
+    $ref: "#/$defs/text_list"
+    description: Specific features, more granular than capabilities.
+    aliases: [feature_list, functionality]
+    kind: list
+    x-tier: extended
+  integrations:
+    $ref: "#/$defs/text_list"
+    description: Products and platforms it connects with.
+    aliases: [partners, technology_partners, connectors, works_with]
+    kind: list
+    x-tier: extended
+  certifications:
+    $ref: "#/$defs/text_list"
+    description: Compliance frameworks and certifications it holds. Cite them with a validation record.
+    aliases: [compliance, standards, attestations]
+    kind: list
+    x-tier: extended
   use_cases:
     type: array
     items:
@@ -26,6 +68,10 @@ properties:
         name: {$ref: "#/$defs/text"}
         summary: {$ref: "#/$defs/text"}
         personas: {type: array, items: {$ref: "#/$defs/persona_ref"}}
+    description: Named scenarios where the offering is used, each tied to the personas it serves.
+    aliases: [scenarios, solutions, jobs]
+    kind: structured
+    x-tier: extended
   pricing:
     type: object
     additionalProperties: false
@@ -33,4 +79,14 @@ properties:
       model: {type: string, enum: [subscription, usage, credits, seat, one-time, custom]}
       summary: {$ref: "#/$defs/text"}
       trial: {$ref: "#/$defs/text"}
-  personas: {type: array, items: {$ref: "#/$defs/persona_ref"}}
+    description: How it is priced and packaged. Describe the model, not a confidential price list.
+    aliases: [packaging, price, plans]
+    kind: structured
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas this offering is sold to.
+    aliases: [target_personas, buyers, audiences]
+    kind: reference
+    x-tier: extended

@@ -1,3 +1,5 @@
+"""Load entity schemas, flatten them to field paths, and parse vault notes."""
+import copy
 import pathlib
 import re
 
@@ -5,20 +7,40 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMA_DIR = ROOT / "schema"
+COMMON_FILE = "common.schema.yaml"
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
+TIMESTAMP_TAG = "tag:yaml.org,2002:timestamp"
+
+
+class NoDateLoader(yaml.SafeLoader):
+    """Safe YAML loader that keeps 2026-12-02 as a string so schemas can pattern-check dates."""
+
+
+NoDateLoader.yaml_implicit_resolvers = {
+    first_char: [(tag, regexp) for tag, regexp in resolvers if tag != TIMESTAMP_TAG]
+    for first_char, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+
+
+def load_yaml(text):
+    return yaml.load(text, Loader=NoDateLoader)
 
 
 def load_schemas(schema_dir=SCHEMA_DIR):
-    """Return {entity title: schema} with common $defs injected into each."""
+    """Return {entity title: schema} with common $defs and the shared record fields merged in."""
     schema_dir = pathlib.Path(schema_dir)
-    defs = yaml.safe_load((schema_dir / "common.schema.yaml").read_text())["$defs"]
+    common = load_yaml((schema_dir / COMMON_FILE).read_text())
+    base = common.get("record_base", {"required": [], "properties": {}})
     schemas = {}
-    for p in sorted(schema_dir.glob("*.schema.yaml")):
-        if p.name == "common.schema.yaml":
+    for path in sorted(schema_dir.glob("*.schema.yaml")):
+        if path.name == COMMON_FILE:
             continue
-        s = yaml.safe_load(p.read_text())
-        s["$defs"] = dict(defs)
-        schemas[s["title"]] = s
+        schema = load_yaml(path.read_text())
+        schema["$defs"] = dict(common["$defs"])
+        for key, prop in base["properties"].items():
+            schema["properties"].setdefault(key, copy.deepcopy(prop))
+        schema["required"] = sorted(set(schema.get("required", [])) | set(base["required"]))
+        schemas[schema["title"]] = schema
     return schemas
 
 
@@ -64,7 +86,7 @@ def iter_refs(node, data, root):
 def parse_note(path):
     """Return (frontmatter dict or None, body text)."""
     text = pathlib.Path(path).read_text()
-    m = FRONTMATTER.match(text)
-    if not m:
+    match = FRONTMATTER.match(text)
+    if not match:
         return None, text
-    return yaml.safe_load(m.group(1)), text[m.end():]
+    return load_yaml(match.group(1)), text[match.end():]

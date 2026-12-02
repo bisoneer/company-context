@@ -2,9 +2,28 @@ $defs:
   id: {type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"}
   text: {type: string, minLength: 1}
   text_list: {type: array, items: {type: string, minLength: 1}}
-  status: {type: string, enum: [draft, approved, deprecated]}
+  date: {type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$"}
+  uri: {type: string, pattern: "^https?://\\S+$"}
+  rank: {type: integer, minimum: 1}
+  status: {type: string, enum: [draft, in-review, approved, live, deprecated]}
+  visibility: {type: string, enum: [internal, shareable, public]}
+  origin: {type: string, enum: [human, agent, import]}
   persona_ref: {type: string, x-ref: persona}
   offering_ref: {type: string, x-ref: offering}
+  source_ref: {type: string, x-ref: source}
+  citation:
+    type: object
+    additionalProperties: false
+    anyOf:
+      - required: [source]
+      - required: [url]
+      - required: [document]
+    properties:
+      source: {$ref: "#/$defs/source_ref"}
+      url: {$ref: "#/$defs/uri"}
+      document: {$ref: "#/$defs/text"}
+      dated: {$ref: "#/$defs/date"}
+      locator: {$ref: "#/$defs/text"}
   objection:
     type: object
     additionalProperties: false
@@ -12,3 +31,69 @@ $defs:
     properties:
       objection: {$ref: "#/$defs/text"}
       response: {$ref: "#/$defs/text"}
+
+# Merged into every entity by tools.schema_lib.load_schemas. Entities never redefine these.
+record_base:
+  required: [type, id, name, status]
+  properties:
+    id:
+      $ref: "#/$defs/id"
+      description: Stable slug. Must equal the file name without .md. Other records point at it.
+      aliases: [slug, key, identifier]
+      kind: text
+      x-tier: core
+    name:
+      $ref: "#/$defs/text"
+      description: Human-readable name of this record.
+      aliases: [title, label]
+      kind: text
+      x-tier: core
+    status:
+      $ref: "#/$defs/status"
+      description: Lifecycle state. Agents write draft. A person moves it to in-review, approved or live. Deprecated records stay for reference.
+      aliases: [state, lifecycle]
+      kind: enum
+      x-tier: core
+    visibility:
+      $ref: "#/$defs/visibility"
+      description: Who may see this record in an exported bundle. internal stays in the company. shareable may go to partners and vendors. public may be published.
+      aliases: [confidentiality, audience]
+      kind: enum
+      x-tier: extended
+    origin:
+      $ref: "#/$defs/origin"
+      description: How the record was created. human typed it, agent drafted it from an interview, import came from a document or tool export.
+      aliases: [created_by_type]
+      kind: enum
+      x-tier: extended
+    owner:
+      $ref: "#/$defs/id"
+      description: Role id that owns this record, from the roles list in context.yaml. Not a person.
+      aliases: [owning_role, team]
+      kind: reference
+      x-tier: extended
+    answered_by:
+      $ref: "#/$defs/text"
+      description: Who supplied the answers, as free text. Filled in by the agent from the person it interviewed.
+      aliases: [contributor, author, respondent]
+      kind: text
+      x-tier: extended
+    answered_on:
+      $ref: "#/$defs/date"
+      description: Date the answers were supplied (YYYY-MM-DD).
+      aliases: [answered_date, completed_on]
+      kind: date
+      x-tier: extended
+    sources:
+      type: array
+      items: {$ref: "#/$defs/source_ref"}
+      description: Source records this record was built from. Required in practice when origin is import.
+      aliases: [references, provenance, derived_from]
+      kind: reference
+      x-tier: extended
+    notes:
+      $ref: "#/$defs/text"
+      description: Free-text notes, open questions, or a conflict a second contributor raised.
+      aliases: [comments, open_questions]
+      kind: prose
+      x-tier: extended

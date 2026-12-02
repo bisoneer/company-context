@@ -1,0 +1,78 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: icp
+x-dir: icps
+x-tier: core
+description: The ideal customer profile, which describes the companies the business wants as customers. One record per profile. Use several when offerings or segments differ.
+type: object
+additionalProperties: false
+required: [type, summary]
+properties:
+  type: {const: icp, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  summary:
+    $ref: "#/$defs/text"
+    description: In a paragraph, which companies are the best fit and why they buy.
+    aliases: [description, ideal_customer, icp_definition, target_customer, overview]
+    kind: prose
+    x-tier: core
+  segments:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        tier: {type: string, enum: [core, expansion, upper]}
+        employee_range: {$ref: "#/$defs/text"}
+        revenue_range: {$ref: "#/$defs/text"}
+        industries: {$ref: "#/$defs/text_list"}
+        rank: {$ref: "#/$defs/rank"}
+    description: Named slices of the market, such as an industry or size band, each ranked. This is where "end market" lives.
+    aliases: [end_markets, markets, verticals, tiers, target_segments, account_segments]
+    kind: structured
+    x-tier: core
+  firmographics:
+    type: object
+    additionalProperties: false
+    properties:
+      employee_range: {$ref: "#/$defs/text"}
+      revenue_range: {$ref: "#/$defs/text"}
+      industries: {$ref: "#/$defs/text_list"}
+      geographies: {$ref: "#/$defs/text_list"}
+      company_types: {$ref: "#/$defs/text_list"}
+    description: Company-level attributes of a good fit across all segments.
+    aliases: [company_size, account_criteria, firmographic_criteria, filters]
+    kind: structured
+    x-tier: core
+  disqualifiers:
+    $ref: "#/$defs/text_list"
+    description: Traits that make a company a bad fit, so targeting and scoring exclude it.
+    aliases: [exclusions, negative_criteria, bad_fit, anti_icp, not_a_fit]
+    kind: list
+    x-tier: core
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas to reach inside these companies.
+    aliases: [buyers, target_personas, contacts, decision_makers]
+    kind: reference
+    x-tier: core
+  fit_signals:
+    $ref: "#/$defs/text_list"
+    description: Observable signs that a company is a strong fit, beyond firmographics.
+    aliases: [positive_signals, indicators, good_fit_signals, qualifying_criteria]
+    kind: list
+    x-tier: extended
+  technographics:
+    $ref: "#/$defs/text_list"
+    description: Technologies a good-fit company uses or lacks.
+    aliases: [tech_stack, technology_criteria, installed_base]
+    kind: list
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings this profile applies to. Leave empty if it covers everything.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

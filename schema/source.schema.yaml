@@ -1,0 +1,41 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: source
+x-dir: sources
+x-tier: advanced
+description: A document, page, tool export or prompt export that records were built from.
+type: object
+additionalProperties: false
+required: [type, kind, location]
+properties:
+  type: {const: source, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  kind:
+    type: string
+    enum: [link, pdf, doc, tool-export, prompt-export]
+    description: What sort of material this is.
+    aliases: [source_type, format]
+    kind: enum
+    x-tier: core
+  location:
+    $ref: "#/$defs/text"
+    description: URL, file path or shared-drive path where the material lives.
+    aliases: [url, path, link]
+    kind: text
+    x-tier: core
+  retrieved:
+    $ref: "#/$defs/date"
+    description: Date the material was fetched or received (YYYY-MM-DD).
+    aliases: [fetched_on, received_on]
+    kind: date
+    x-tier: extended
+  hash:
+    $ref: "#/$defs/text"
+    description: Content hash of the material as imported, so a later import can tell whether it changed.
+    aliases: [checksum, sha256]
+    kind: text
+    x-tier: extended
+  summary:
+    $ref: "#/$defs/text"
+    description: One line on what the material is and who produced it.
+    aliases: [description, abstract]
+    kind: prose
+    x-tier: extended
