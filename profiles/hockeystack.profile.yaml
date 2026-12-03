@@ -1,0 +1,235 @@
+tool: HockeyStack
+category: attribution
+research: research/hockeystack.md
+verified: '2026-12-02'
+status: verified
+targets:
+- id: business-context
+  kind: freetext
+  write_mode: paste
+  note: One free-text document the tool sends to its models.
+  fields:
+  - tool_field: Business context text
+    where: Business Context > Current Version
+    type: free text
+    required: false
+    limit:
+      max_chars: 25000
+    maps_to:
+    - company.description
+    - offering.summary
+    - persona.summary
+    - icp.summary
+    - competitor.summary
+    - customer_quote.quote
+    note: Prompt text asks for products, target customers, personas, case studies and competitive landscape
+  - tool_field: Business context history
+    where: Business Context > History
+    type: read-only versions
+    required: false
+    maps_to: []
+    unmapped_reason: Read-only version history.
+  - tool_field: Supporting documents
+    where: Business Context > Documents
+    type: file upload
+    required: false
+    maps_to:
+    - source.name
+    - source.location
+    note: Tab not seen in admin capture. unverified
+- id: personas
+  kind: form
+  write_mode: paste
+  note: Personas defined by department, level and title keywords.
+  fields:
+  - tool_field: Persona name
+    where: Personas
+    type: text
+    required: true
+    limit:
+      note: unique within workspace
+    maps_to:
+    - persona.name
+  - tool_field: Persona category tag
+    where: Personas
+    type: choice
+    required: false
+    maps_to:
+    - persona.buying_role
+    note: 'Shown as a tag column in the list Choices not captured. Required status in the research note: unverified.'
+  - tool_field: Persona department
+    where: Personas
+    type: choice
+    required: true
+    limit:
+      note: '"Other" excluded'
+    maps_to:
+    - persona.function
+    note: Choices not captured.
+  - tool_field: Persona subdepartments
+    where: Personas
+    type: enum list
+    required: false
+    limit:
+      note: depends on department
+    maps_to:
+    - persona.function
+  - tool_field: Persona job levels
+    where: Personas
+    type: enum list
+    required: true
+    limit:
+      note: at least one
+    maps_to:
+    - persona.seniority
+    note: 'Examples: C-Level, Director, Manager'
+  - tool_field: Persona title keywords (include)
+    where: Personas
+    type: comma list
+    required: false
+    maps_to:
+    - persona.titles[]
+    note: Title must match at least one
+  - tool_field: Persona title keywords (exclude)
+    where: Personas
+    type: comma list
+    required: false
+    maps_to:
+    - persona.exclude_titles[]
+    note: Disqualifies a title match
+  - tool_field: Persona description
+    where: Personas
+    type: text
+    required: true
+    limit:
+      max_chars: 1000
+    maps_to:
+    - persona.summary
+    note: Who they are, what they care about, why they matter
+  - tool_field: Persona last updated
+    where: Personas
+    type: read-only date
+    required: false
+    maps_to: []
+    unmapped_reason: Read-only date.
+    note: List column
+- id: account-segments
+  kind: form
+  write_mode: paste
+  note: ICP criteria as a filter set.
+  fields:
+  - tool_field: Account segment (ICP criteria)
+    where: Account Segments
+    type: filter set
+    required: true
+    maps_to:
+    - icp.firmographics.industries[]
+    - icp.firmographics.employee_range
+    - icp.firmographics.revenue_range
+    - icp.firmographics.geographies[]
+    - icp.technographics[]
+    - icp.fit_signals[]
+    note: 'Field-level detail not found Required status in the research note: yes for motions.'
+- id: products
+  kind: list
+  write_mode: paste
+  note: One record per product.
+  fields:
+  - tool_field: Product name
+    where: Products
+    type: text
+    required: true
+    maps_to:
+    - offering.name
+  - tool_field: Product description
+    where: Products
+    type: text
+    required: false
+    maps_to:
+    - offering.summary
+    - positioning.differentiation_statements[]
+    note: What it does, who it is for, differentiators
+- id: email-examples
+  kind: list
+  write_mode: paste
+  note: Sample emails used as writing examples.
+  fields:
+  - tool_field: Email example instructions
+    where: Email Examples
+    type: text
+    required: false
+    maps_to:
+    - messaging_asset.name
+    note: 'Scenario, such as cold outbound to a persona Required status in the research note: unverified.'
+  - tool_field: Email example subject
+    where: Email Examples
+    type: text
+    required: false
+    maps_to:
+    - messaging_asset.body
+    note: 'Required status in the research note: unverified.'
+  - tool_field: Email example body
+    where: Email Examples
+    type: text
+    required: false
+    maps_to:
+    - messaging_asset.body
+    note: 'Merge-token syntax seen in the pasted export Required status in the research note: unverified.'
+- id: ai-properties
+  kind: form
+  write_mode: paste
+  note: Enrichment property definitions.
+  fields:
+  - tool_field: AI property name
+    where: AI Properties
+    type: text
+    required: true
+    maps_to: []
+    unmapped_reason: Enrichment property definitions are data operations, not company context.
+  - tool_field: AI property instructions
+    where: AI Properties
+    type: text
+    required: true
+    maps_to: []
+    unmapped_reason: Enrichment property definitions are data operations, not company context.
+    note: What to look for
+  - tool_field: AI property output type
+    where: AI Properties
+    type: choice
+    required: true
+    limit:
+      note: Yes/No plus other types
+    maps_to: []
+    unmapped_reason: Enrichment property definitions are data operations, not company context.
+    note: Full list not captured Choices not captured.
+- id: motions
+  kind: form
+  write_mode: paste
+  note: Prospecting play setup and workspace settings.
+  fields:
+  - tool_field: Motion outreach strategy prompt
+    where: Prospecting Task Generation
+    type: text
+    required: true
+    maps_to:
+    - prompt.purpose
+    - prompt.body
+    note: Tone, angle, context for a play
+  - tool_field: Motion personas, views, product, task types, rank
+    where: Prospecting Task Generation
+    type: references
+    required: true
+    limit:
+      note: at least one persona and segment
+    maps_to: []
+    unmapped_reason: References to other tool objects, not company context.
+    note: 'Task types: Email, LinkedIn Message, Call, Research'
+  - tool_field: Role daily task cap
+    where: Workspace Settings > Team
+    type: number
+    required: false
+    limit:
+      note: default 10
+    maps_to: []
+    unmapped_reason: Operational workspace setting.
+    note: Operational, not company context

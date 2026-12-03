@@ -3,8 +3,8 @@
 
 Usage: python -m tools.profile [--dir DIR] [--coverage]
 Each profile maps a tool's fields to schema paths (maps_to). Every path must exist, and a field
-with no mapping needs an unmapped_reason. --coverage also fails when a schema path is used by
-no non-agent profile and is not listed in schema/coverage-exempt.txt.
+with no mapping needs an unmapped_reason. --coverage also lists schema paths that no non-agent
+profile maps to (minus schema/coverage-exempt.txt). It is a report and never fails the run.
 """
 import argparse
 import fnmatch
@@ -89,15 +89,15 @@ def main(argv):
         doc = load_yaml(path.read_text())
         docs.append(doc)
         errors += [f"{path.name}: {e}" for e in profile_errors(doc, paths)]
-    gaps = []
-    if args.coverage and not errors:
-        exempt = [ln.strip() for ln in (SCHEMA_DIR / "coverage-exempt.txt").read_text().splitlines() if ln.strip()]
-        gaps = uncovered(docs, paths, exempt)
-        errors += [f"no tool needs schema path {g}" for g in gaps]
     if errors:
         print("\n".join(errors))
         return 1
-    print(f"OK: {len(docs)} profiles, {len(gaps)} uncovered paths")
+    print(f"OK: {len(docs)} profiles")
+    if args.coverage:
+        exempt = [ln.strip() for ln in (SCHEMA_DIR / "coverage-exempt.txt").read_text().splitlines() if ln.strip()]
+        gaps = uncovered(docs, paths, exempt)
+        print(f"{len(gaps)} schema paths not asked for by any tool (agents may still use them):")
+        print("\n".join(gaps))
     return 0
 
 

@@ -1,0 +1,142 @@
+tool: Ahrefs Brand Radar
+category: ai-visibility
+research: research/ahrefs.md
+verified: '2026-12-02'
+status: verified
+targets:
+- id: report-setup
+  kind: form
+  write_mode: paste
+  note: Brand, competitors and filters for a Brand Radar report.
+  fields:
+  - tool_field: Brand name or website
+    where: Explore, Track
+    type: text
+    required: true
+    maps_to:
+    - company.name
+    - company.website
+    note: Domain or plain name
+  - tool_field: Brand and competitors (manual add)
+    where: Explore
+    type: entity list
+    required: false
+    maps_to:
+    - competitor.name
+    - competitor.website
+    note: Alternative to the single input
+  - tool_field: Project
+    where: Report settings
+    type: reference
+    required: false
+    limit:
+      note: cannot change once set
+    maps_to: []
+    unmapped_reason: Tool project setup, not company context.
+    note: 'Required before custom prompts can be tracked Required status in the research note: unverified.'
+  - tool_field: Your brand (entity)
+    where: Report settings
+    type: name variations plus URLs
+    required: false
+    limit:
+      note: multiple allowed
+    maps_to:
+    - company.name
+    - company.website
+    note: 'Required status in the research note: unverified.'
+  - tool_field: Your competitors (entities)
+    where: Report settings
+    type: name variations plus URLs
+    required: false
+    limit:
+      note: multiple allowed
+    maps_to:
+    - competitor.name
+    - competitor.website
+    note: 'Required status in the research note: unverified.'
+  - tool_field: Market or niche
+    where: Report settings
+    type: entity list
+    required: false
+    limit:
+      note: multiple allowed
+    maps_to:
+    - company.industries[]
+    - company.category
+    note: Optional filter
+  - tool_field: Location and filters
+    where: Report settings
+    type: enum and filters
+    required: false
+    maps_to:
+    - company.regions[]
+    note: 'Required status in the research note: unverified.'
+  - tool_field: Tracking frequency per AI assistant
+    where: Report settings
+    type: choice
+    required: false
+    limit:
+      note: daily, weekly or monthly
+    maps_to: []
+    unmapped_reason: Operational schedule setting.
+    note: 'Needs a project Choices not captured. Required status in the research note: unverified.'
+  - tool_field: Report name
+    where: Report settings
+    type: text
+    required: false
+    maps_to: []
+    unmapped_reason: Operational label.
+- id: tracked-prompts
+  kind: prompt-set
+  write_mode: paste
+  note: Custom prompts checked on a schedule.
+  fields:
+  - tool_field: Tracked prompt
+    where: Tracked prompts
+    type: text, one per line
+    required: false
+    limit:
+      note: no length limit stated
+    maps_to:
+    - tracking_prompt_set.prompts[]
+    note: Each prompt, assistant and location costs one check
+  - tool_field: Prompt locations
+    where: Tracked prompts
+    type: enum list
+    required: true
+    limit:
+      note: one or more
+    maps_to:
+    - tracking_prompt_set.regions[]
+  - tool_field: Prompt tags
+    where: Tracked prompts
+    type: list
+    required: false
+    maps_to:
+    - tracking_prompt_set.tags[]
+    note: Grouping for analysis
+  - tool_field: Prompt generator language
+    where: Tracked prompts > Generate
+    type: choice
+    required: true
+    limit:
+      note: one at a time
+    maps_to: []
+    unmapped_reason: Operational prompt generator setting.
+    note: Operational Choices not captured.
+  - tool_field: Prompt generator count
+    where: Tracked prompts > Generate
+    type: number
+    required: true
+    maps_to: []
+    unmapped_reason: Operational prompt generator setting.
+    note: Operational
+  - tool_field: Check quota
+    where: My Reports
+    type: read-only counter
+    required: false
+    limit:
+      note: plan dependent
+    maps_to: []
+    unmapped_reason: Read-only quota counter.
+    note: Operational

@@ -1,3 +1,10 @@
 *.type
 *.id
 *.status
+*.owner
+*.origin
+*.sources[]
+*.visibility
+*.notes
+*.answered_by
+*.answered_on

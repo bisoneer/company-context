@@ -1,0 +1,65 @@
+tool: Dreamdata
+category: attribution
+research: research/dreamdata.md
+verified: '2026-12-02'
+status: partial
+targets:
+- id: audiences
+  kind: api
+  write_mode: api
+  note: Saved through MCP with a permission and a confirmation. Creates only, never overwrites.
+  fields:
+  - tool_field: Audience definition
+    where: Audience Hub, MCP
+    type: filter set
+    required: false
+    maps_to:
+    - icp.firmographics.industries[]
+    - icp.firmographics.employee_range
+    - icp.firmographics.revenue_range
+    - icp.firmographics.geographies[]
+    note: Firmographic, behavior and pipeline-stage filters with time windows
+  - tool_field: Audience name, type, folder
+    where: Audience Hub, MCP save
+    type: text and enum
+    required: true
+    maps_to:
+    - icp.name
+    note: 'Shown for confirmation before saving Required status in the research note: yes on save.'
+  - tool_field: Saved report
+    where: Analytics Hub
+    type: report config
+    required: false
+    maps_to: []
+    unmapped_reason: Report configuration is analytics data, not company context.
+    note: Metrics, date range, filters, attribution model
+- id: account-settings
+  kind: form
+  write_mode: paste
+  note: Account-level settings.
+  fields:
+  - tool_field: Account currency
+    where: Account settings
+    type: choice
+    required: false
+    maps_to: []
+    unmapped_reason: Operational account setting.
+    note: Agents read it before writing money amounts Choices not captured.
+  - tool_field: Analytics Agent switch
+    where: Account settings
+    type: toggle
+    required: false
+    limit:
+      note: account-wide
+    maps_to: []
+    unmapped_reason: Operational account setting.
+    note: Admin enables it. On by default for newer accounts
+  - tool_field: MCP save-audience permission
+    where: MCP authorization
+    type: consent
+    required: false
+    limit:
+      note: optional
+    maps_to: []
+    unmapped_reason: Operational permission.
+    note: Without it the MCP server is read-only for audiences

@@ -155,5 +155,12 @@ def test_main_reports_errors_and_exits_one(tmp_path, capsys):
     assert "bad.profile.yaml" in capsys.readouterr().out
 
 
+def test_coverage_is_a_report_not_a_failure(capsys):
+    assert main(["--coverage"]) == 0
+    out = capsys.readouterr().out
+    assert "not asked for by any tool" in out
+    assert "persona.name" not in out
+
+
 def test_main_exits_zero_on_an_empty_directory(tmp_path):
     assert main(["--dir", str(tmp_path)]) == 0
