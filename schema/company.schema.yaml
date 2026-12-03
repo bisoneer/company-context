@@ -39,6 +39,9 @@ properties:
     aliases: [registered_name, legal_entity, legal_entity_name, company_legal_name]
     kind: text
     x-tier: core
+    x-ask: >-
+      What is the full legal name of the company, as registered, including the suffix such as Inc.
+      or LLC? Leave it out if it is the same as the name.
   alternate_names:
     $ref: "#/$defs/text_list"
     description: Other names the company goes by, such as an abbreviation, a former name, a common misspelling or a brand name. Matches schema.org alternateName.
@@ -56,6 +59,8 @@ properties:
     aliases: [founding_date, founded_year, year_founded, established, inception]
     kind: date
     x-tier: core
+    x-ask: >-
+      When was the company founded? A year is enough (2019). Add the month or day only if you know it.
   profiles:
     type: array
     uniqueItems: true
@@ -66,7 +71,7 @@ properties:
       properties:
         platform:
           type: string
-          enum: [website, linkedin, x, youtube, facebook, instagram, tiktok, github, reddit, discord, podcast, newsletter, wikipedia, wikidata, crunchbase, g2, capterra, trustradius, trustpilot, google-business-profile, apple-app-store, google-play, other]
+          enum: [linkedin, x, youtube, facebook, instagram, tiktok, github, reddit, discord, podcast, newsletter, wikipedia, wikidata, crunchbase, g2, capterra, trustradius, trustpilot, google-business-profile, apple-app-store, google-play, website, other]
         url: {$ref: "#/$defs/uri"}
         name: {$ref: "#/$defs/text"}
         handle: {$ref: "#/$defs/text"}

@@ -68,7 +68,7 @@ category: Sample text
 
 **Capture:** The registered legal name, when it differs from the record name. Matches schema.org legalName.
 
-**Ask:** A short phrase.
+**Ask:** What is the full legal name of the company, as registered, including the suffix such as Inc. or LLC? Leave it out if it is the same as the name.
 
 ```yaml
 legal_name: Sample text
@@ -78,7 +78,7 @@ legal_name: Sample text
 
 **Capture:** When the company was founded, as a year (2019), a month (2019-06) or a full date (2019-06-14). Matches schema.org foundingDate.
 
-**Ask:** Format YYYY-MM-DD.
+**Ask:** When was the company founded? A year is enough (2019). Add the month or day only if you know it.
 
 ```yaml
 founded: '2026-01-01'
@@ -92,7 +92,7 @@ founded: '2026-01-01'
 
 ```yaml
 profiles:
-- platform: website
+- platform: linkedin
   url: https://example.com/sample
   name: Sample text
   handle: Sample text
