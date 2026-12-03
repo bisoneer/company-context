@@ -12,8 +12,8 @@ VAULT = ROOT / "examples" / "hockeystack"
 CORE = ["company", "offering", "icp", "persona"]
 
 # Required tool fields a core-only vault cannot fill, per tool. Prompts, agents, auth and AI
-# switches belong to the advanced tier. The two ICP entries stay open because the company
-# publishes no industry, employee, revenue or geography ranges, and the example does not invent them.
+# switches belong to the advanced tier. The ICP carries an industry and company types, so the two
+# tool fields that need ICP attributes are filled.
 EXPECTED_GAPS = {
     "6sense": ["AI Settings master switch", "Generated summary"],
     "ahrefs": ["Prompt generator count", "Prompt generator language", "Prompt locations"],
@@ -21,13 +21,13 @@ EXPECTED_GAPS = {
     "dreamdata": [],
     "hockeystack": [
         "AI property instructions", "AI property name", "AI property output type",
-        "Account segment (ICP criteria)", "Motion outreach strategy prompt",
+        "Motion outreach strategy prompt",
         "Motion personas, views, product, task types, rank",
     ],
     "notion": ["Custom Agent instructions"],
     "profound": ["Agent instructions", "Monitor query", "Prompt text", "Prompt topic"],
     "semrush": ["MCP authentication"],
-    "zoominfo": ["ICP attributes with weights"],
+    "zoominfo": [],
 }
 
 

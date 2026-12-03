@@ -10,6 +10,8 @@ This is a worked example and a CI fixture. It is not company data for this proje
 - **Everything is `draft`.** Run derive with `--include-drafts`.
 - **Paraphrased.** No page copy beyond one eight-word headline. Nothing is quoted from customers.
   No customer or person is named.
+- **One input is not from the site.** The ICP's industry and company types were supplied by the
+  maintainer. The company's pages don't state them. The ICP record says so.
 - **Inferred fields are flagged.** Where the company does not say it (ICP disqualifiers, persona
   seniority and priorities, offering availability), the record's `notes` says the value is inferred.
   Treat those values as a starting point for a human to confirm.
