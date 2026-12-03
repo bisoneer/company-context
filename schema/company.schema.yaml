@@ -33,6 +33,59 @@ properties:
     aliases: [market_category, industry_category, space]
     kind: text
     x-tier: core
+  legal_name:
+    $ref: "#/$defs/text"
+    description: The registered legal name, when it differs from the record name. Matches schema.org legalName.
+    aliases: [registered_name, legal_entity, legal_entity_name, company_legal_name]
+    kind: text
+    x-tier: core
+  alternate_names:
+    $ref: "#/$defs/text_list"
+    description: Other names the company goes by, such as an abbreviation, a former name, a common misspelling or a brand name. Matches schema.org alternateName.
+    aliases: [aka, also_known_as, name_variations, brand_names, alternate_name, former_names]
+    kind: list
+    x-tier: extended
+    x-ask: >-
+      What else do people call the company? Abbreviations, former names, the name with and without
+      "Inc." or a suffix, and the misspellings you see. Search tools and AI answer engines use these
+      to recognise the company as one entity.
+  founded:
+    type: string
+    pattern: "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    description: When the company was founded, as a year (2019), a month (2019-06) or a full date (2019-06-14). Matches schema.org foundingDate.
+    aliases: [founding_date, founded_year, year_founded, established, inception]
+    kind: date
+    x-tier: core
+  profiles:
+    type: array
+    uniqueItems: true
+    items:
+      type: object
+      additionalProperties: false
+      required: [platform, url]
+      properties:
+        platform:
+          type: string
+          enum: [website, linkedin, x, youtube, facebook, instagram, tiktok, github, reddit, discord, podcast, newsletter, wikipedia, wikidata, crunchbase, g2, capterra, trustradius, trustpilot, google-business-profile, apple-app-store, google-play, other]
+        url: {$ref: "#/$defs/uri"}
+        name: {$ref: "#/$defs/text"}
+        handle: {$ref: "#/$defs/text"}
+        notes: {$ref: "#/$defs/text"}
+    description: >-
+      Every public page that is about the company itself: social accounts, YouTube channels, review
+      and directory listings, Wikipedia and Wikidata entries, extra websites. Matches schema.org
+      sameAs. Pages about a single product belong on the offering. The primary site is the website
+      field, not an entry here.
+    aliases: [same_as, sameas, social_profiles, social_links, social_media, online_profiles, listings, directory_listings, web_presence, entity_links]
+    kind: structured
+    x-tier: core
+    x-ask: >-
+      Where does the company have a public page of its own? Go platform by platform: LinkedIn,
+      X, YouTube (every channel, each as its own entry with a name), Facebook, Instagram, TikTok,
+      GitHub, any podcast or newsletter, the Wikipedia and Wikidata entries if there are any,
+      Crunchbase, the review sites (G2, Capterra, TrustRadius, Trustpilot), Google Business
+      Profile, and app store listings. Take the exact URL of each. Do not invent a URL from a
+      handle. If there is no Wikipedia entry, leave it out. Do not create one.
   mission:
     $ref: "#/$defs/text"
     description: Why the company exists.
@@ -139,6 +192,33 @@ properties:
         notes: {$ref: "#/$defs/text"}
     description: Headquarters and branch offices. At most one headquarters. Each entry has a kind plus an address with a country, a link to a locations page, or both.
     aliases: [offices, headquarters, branch_offices, office_locations, addresses, hq_location]
+    kind: structured
+    x-tier: extended
+  identifiers:
+    type: array
+    uniqueItems: true
+    items:
+      type: object
+      additionalProperties: false
+      required: [scheme, value]
+      properties:
+        scheme:
+          type: string
+          enum: [duns, lei, naics, tax-id, vat-id, iso6523, gln, other]
+        value: {$ref: "#/$defs/text"}
+    description: Registry and tax identifiers that disambiguate the legal entity. Matches schema.org duns, leiCode, naics, taxID, vatID, iso6523Code and globalLocationNumber.
+    aliases: [duns, lei, naics_code, tax_id, vat_id, registry_ids, company_identifiers]
+    kind: structured
+    x-tier: extended
+  contact:
+    type: object
+    additionalProperties: false
+    minProperties: 1
+    properties:
+      email: {type: string, pattern: "^\\S+@\\S+\\.\\S+$"}
+      telephone: {$ref: "#/$defs/text"}
+    description: Public contact email and phone for the company as a whole, with country and area code on the phone. Matches schema.org contactPoint.
+    aliases: [contact_point, contact_email, contact_phone, phone, telephone, email]
     kind: structured
     x-tier: extended
   facts:

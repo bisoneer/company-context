@@ -26,6 +26,7 @@ EXPECTED_GAPS = {
     ],
     "notion": ["Custom Agent instructions"],
     "profound": ["Agent instructions", "Monitor query", "Prompt text", "Prompt topic"],
+    "schema-org": [],
     "semrush": ["MCP authentication"],
     "zoominfo": [],
 }

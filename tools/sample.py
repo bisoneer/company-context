@@ -25,6 +25,8 @@ def gen(node, root):
             return "2026-01-01"
         if "https?" in pattern:
             return "https://example.com/sample"
+        if "@" in pattern:
+            return "sample@example.com"
         return "sample-id" if pattern else "Sample text"
     if kind == "integer":
         return 1

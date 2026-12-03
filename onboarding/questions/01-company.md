@@ -64,6 +64,41 @@ website: https://example.com/sample
 category: Sample text
 ```
 
+### `legal_name`
+
+**Capture:** The registered legal name, when it differs from the record name. Matches schema.org legalName.
+
+**Ask:** A short phrase.
+
+```yaml
+legal_name: Sample text
+```
+
+### `founded`
+
+**Capture:** When the company was founded, as a year (2019), a month (2019-06) or a full date (2019-06-14). Matches schema.org foundingDate.
+
+**Ask:** Format YYYY-MM-DD.
+
+```yaml
+founded: '2026-01-01'
+```
+
+### `profiles`
+
+**Capture:** Every public page that is about the company itself: social accounts, YouTube channels, review and directory listings, Wikipedia and Wikidata entries, extra websites. Matches schema.org sameAs. Pages about a single product belong on the offering. The primary site is the website field, not an entry here.
+
+**Ask:** Where does the company have a public page of its own? Go platform by platform: LinkedIn, X, YouTube (every channel, each as its own entry with a name), Facebook, Instagram, TikTok, GitHub, any podcast or newsletter, the Wikipedia and Wikidata entries if there are any, Crunchbase, the review sites (G2, Capterra, TrustRadius, Trustpilot), Google Business Profile, and app store listings. Take the exact URL of each. Do not invent a URL from a handle. If there is no Wikipedia entry, leave it out. Do not create one.
+
+```yaml
+profiles:
+- platform: website
+  url: https://example.com/sample
+  name: Sample text
+  handle: Sample text
+  notes: Sample text
+```
+
 ### `id`
 
 Required.
@@ -103,6 +138,17 @@ status: draft
 ## Extended fields
 
 Ask these only when the person has time or the tool needs them.
+
+### `alternate_names`
+
+**Capture:** Other names the company goes by, such as an abbreviation, a former name, a common misspelling or a brand name. Matches schema.org alternateName.
+
+**Ask:** What else do people call the company? Abbreviations, former names, the name with and without "Inc." or a suffix, and the misspellings you see. Search tools and AI answer engines use these to recognise the company as one entity.
+
+```yaml
+alternate_names:
+- Sample text
+```
 
 ### `mission`
 
@@ -231,6 +277,30 @@ locations:
   timezone: Sample text
   url: https://example.com/sample
   notes: Sample text
+```
+
+### `identifiers`
+
+**Capture:** Registry and tax identifiers that disambiguate the legal entity. Matches schema.org duns, leiCode, naics, taxID, vatID, iso6523Code and globalLocationNumber.
+
+**Ask:** Collect one entry at a time with: scheme (required), value (required).
+
+```yaml
+identifiers:
+- scheme: duns
+  value: Sample text
+```
+
+### `contact`
+
+**Capture:** Public contact email and phone for the company as a whole, with country and area code on the phone. Matches schema.org contactPoint.
+
+**Ask:** Collect one entry at a time with: email, telephone.
+
+```yaml
+contact:
+  email: sample@example.com
+  telephone: Sample text
 ```
 
 ### `facts`
