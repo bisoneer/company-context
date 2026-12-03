@@ -188,6 +188,47 @@ regions:
 - Sample text
 ```
 
+### `help_docs_url`
+
+**Capture:** Link to the public help documentation or knowledge base.
+
+**Ask:** A short phrase.
+
+```yaml
+help_docs_url: https://example.com/sample
+```
+
+### `faq_url`
+
+**Capture:** Link to one comprehensive FAQ document. Individual approved questions and answers belong in faq records.
+
+**Ask:** A short phrase.
+
+```yaml
+faq_url: https://example.com/sample
+```
+
+### `locations`
+
+**Capture:** Headquarters and branch offices. At most one headquarters. Each entry has a kind plus an address with a country, a link to a locations page, or both.
+
+**Ask:** Collect one entry at a time with: kind (required), name, address, timezone, url, notes.
+
+```yaml
+locations:
+- kind: headquarters
+  name: Sample text
+  address:
+    street: Sample text
+    city: Sample text
+    region: Sample text
+    postal_code: Sample text
+    country: Sample text
+  timezone: Sample text
+  url: https://example.com/sample
+  notes: Sample text
+```
+
 ### `facts`
 
 **Capture:** Plain facts such as founding year or headcount band. Anything quoted publicly belongs in a stat record with a citation.

@@ -85,6 +85,53 @@ properties:
     aliases: [geographies, markets, territories_served]
     kind: list
     x-tier: extended
+  help_docs_url:
+    $ref: "#/$defs/uri"
+    description: Link to the public help documentation or knowledge base.
+    aliases: [help_center, help_url, documentation_url, docs_url, support_docs, knowledge_base_url]
+    kind: text
+    x-tier: extended
+  faq_url:
+    $ref: "#/$defs/uri"
+    description: Link to one comprehensive FAQ document. Individual approved questions and answers belong in faq records.
+    aliases: [faq_link, faq_page, faqs, frequently_asked_questions]
+    kind: text
+    x-tier: extended
+  locations:
+    type: array
+    uniqueItems: true
+    contains: {type: object, properties: {kind: {const: headquarters}}, required: [kind]}
+    minContains: 0
+    maxContains: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [kind]
+      anyOf:
+        - required: [address]
+        - required: [url]
+      properties:
+        kind:
+          type: string
+          enum: [headquarters, regional-hq, branch, office, remote-hub, other]
+        name: {$ref: "#/$defs/text"}
+        address:
+          type: object
+          additionalProperties: false
+          required: [country]
+          properties:
+            street: {$ref: "#/$defs/text"}
+            city: {$ref: "#/$defs/text"}
+            region: {$ref: "#/$defs/text"}
+            postal_code: {$ref: "#/$defs/text"}
+            country: {$ref: "#/$defs/text"}
+        timezone: {$ref: "#/$defs/text"}
+        url: {$ref: "#/$defs/uri"}
+        notes: {$ref: "#/$defs/text"}
+    description: Headquarters and branch offices. At most one headquarters. Each entry has a kind plus an address with a country, a link to a locations page, or both.
+    aliases: [offices, headquarters, branch_offices, office_locations, addresses, hq_location]
+    kind: structured
+    x-tier: extended
   facts:
     type: array
     items:
