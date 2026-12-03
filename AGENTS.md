@@ -11,10 +11,10 @@ The records are plain markdown notes with YAML front matter. One schema per enti
 
 ## Steps
 
-1. Read [the interview playbook](interview/README.md) and follow it.
+1. Read [the interview playbook](onboarding/interview/README.md) and follow it.
 2. Read `context.yaml`. It lists every entity in the order to collect it, the tier of each, and the roles that own them.
-3. For each entity, read its file in `questions/`. It says what to ask, how to ask it, and shows the shape of an answer.
-4. Write one note per record into the vault, in the folder the schema names.
+3. For each entity, read its file in `onboarding/questions/`. It says what to ask, how to ask it, and shows the shape of an answer.
+4. Write one note per record into the vault, in the folder its question file names: `context-tier-N/<entity folder>/`, where N is 1 for core, 2 for recommended and 3 for advanced.
 5. Run the checks below before you tell the person you are done.
 
 ## Checks
@@ -39,7 +39,7 @@ Before you ask about an entity, run `python -m tools.prefill VAULT ENTITY ID`. I
 
 ## Feeding a tool
 
-To fill a tool from the vault, use its profile in `profiles/` and run:
+To fill a tool from the vault, use its profile in `targets/profiles/` and run:
 
 ```
 python -m tools.derive VAULT TOOL --target TARGET
@@ -60,10 +60,9 @@ The output lists each tool field, the values the vault holds for it with the rec
 
 | Path | What it holds |
 |---|---|
+| `onboarding/` | Everything used to collect a company's context: `interview/` (the playbook agents follow) and `questions/` (generated question bank, one file per entity) |
 | `schema/` | One JSON Schema per entity, plus `common.schema.yaml` for shared definitions |
 | `context.yaml` | Entity order, tiers, roles |
-| `questions/` | Generated question bank, one file per entity |
-| `interview/` | The playbook agents follow |
-| `profiles/` | One file per tool: what it accepts and which schema paths fill it |
+| `targets/` | Everything about the tools a vault feeds: `profiles/` (what each tool accepts and which schema paths fill it) and `research/` (vendor research the schemas were derived from) |
+| `examples/` | A worked example vault, also used as a test fixture |
 | `tools/` | Validator, completeness report, source check, question generator, prefill, tool profile checker, derive, privacy check |
-| `research/` | Vendor research the schemas were derived from |

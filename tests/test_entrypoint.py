@@ -6,7 +6,7 @@ import pytest
 from tools.schema_lib import ROOT
 
 AGENTS = (ROOT / "AGENTS.md").read_text()
-PLAYBOOK = ROOT / "interview"
+PLAYBOOK = ROOT / "onboarding" / "interview"
 STEPS = ["README.md", "import.md"]
 
 
@@ -16,7 +16,7 @@ def test_agents_md_names_the_vault_rule():
 
 
 def test_agents_md_points_at_the_interview_and_the_manifest():
-    for target in ["interview/README.md", "context.yaml", "questions/"]:
+    for target in ["onboarding/interview/README.md", "context.yaml", "onboarding/questions/"]:
         assert target in AGENTS
 
 

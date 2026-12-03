@@ -169,7 +169,7 @@ def test_x_ask_is_only_text_and_never_empty():
 
 
 def test_the_playbook_covers_reuse_and_mining_answers():
-    text = (ROOT / "interview" / "README.md").read_text().lower()
+    text = (ROOT / "onboarding" / "interview" / "README.md").read_text().lower()
     assert "tools.prefill" in text
     assert "already" in text and "do not ask again" in text
     assert re.search(r"read back", text)

@@ -19,7 +19,7 @@ def field(name, maps, **over):
 
 
 def profile(*fields):
-    return {"tool": "T", "category": "abm", "research": "research/t.md", "verified": "2026-12-02", "status": "verified",
+    return {"tool": "T", "category": "abm", "research": "targets/research/t.md", "verified": "2026-12-02", "status": "verified",
             "targets": [{"id": "x", "kind": "form", "write_mode": "paste", "fields": list(fields)}]}
 
 

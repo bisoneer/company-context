@@ -65,7 +65,7 @@ def test_example_has_one_company_and_the_core_entities():
 
 
 def test_every_profile_has_an_expected_result():
-    names = {p.name.split(".")[0] for p in (ROOT / "profiles").glob("*.profile.yaml")}
+    names = {p.name.split(".")[0] for p in (ROOT / "targets" / "profiles").glob("*.profile.yaml")}
     assert names == set(EXPECTED_GAPS)
 
 

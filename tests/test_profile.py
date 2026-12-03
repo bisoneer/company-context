@@ -10,7 +10,7 @@ PATHS = {"persona.name", "persona.titles[]", "offering.summary", "persona.id"}
 
 def make(**over):
     doc = {
-        "tool": "T", "category": "abm", "research": "research/t.md", "verified": "2026-12-02", "status": "verified",
+        "tool": "T", "category": "abm", "research": "targets/research/t.md", "verified": "2026-12-02", "status": "verified",
         "targets": [{"id": "x", "kind": "form", "write_mode": "overwrite",
                      "fields": [{"tool_field": "F", "where": "Settings", "type": "text", "required": False,
                                  "maps_to": ["persona.name"]}]}],
@@ -25,8 +25,8 @@ def field(doc, **over):
 
 
 def root(tmp_path):
-    (tmp_path / "research").mkdir(exist_ok=True)
-    (tmp_path / "research/t.md").write_text("x")
+    (tmp_path / "targets/research").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "targets/research/t.md").write_text("x")
     return tmp_path
 
 

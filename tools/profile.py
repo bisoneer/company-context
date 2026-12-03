@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check tool profiles against profiles/profile.schema.yaml and the entity schemas.
+"""Check tool profiles against targets/profiles/profile.schema.yaml and the entity schemas.
 
 Usage: python -m tools.profile [--dir DIR] [--coverage]
 Each profile maps a tool's fields to schema paths (maps_to). Every path must exist, and a field
@@ -15,7 +15,7 @@ from jsonschema import Draft202012Validator
 
 from tools.schema_lib import ROOT, SCHEMA_DIR, load_schemas, load_yaml, schema_paths
 
-PROFILE_DIR = ROOT / "profiles"
+PROFILE_DIR = ROOT / "targets" / "profiles"
 PROFILE_SCHEMA = PROFILE_DIR / "profile.schema.yaml"
 PROFILE_GLOB = "*.profile.yaml"
 

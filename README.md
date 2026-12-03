@@ -27,34 +27,39 @@ Each tool words these questions differently, uses its own form, and stores the a
 4. **Build porting skills.** Each skill takes the vault and fills in one tool: it maps notes to that tool's fields, flags gaps, and produces the paste-ready or API-ready output.
 5. **Generate shared context for AI agents.** The same vault also produces a compact context file for the agent you work with, such as Claude, Grok or Hermes, so every agent starts with the same facts about the company.
 
-## Proposed vault shape
-
-Draft only. The real structure comes out of step 1. Each folder currently holds a placeholder README.
+## Repo layout
 
 ```
 company-context/
-  company/          what we are: overview, mission, facts, boilerplate
-  products/         one note per product or solution
-  icp/              firmographics, technographics, triggers, disqualifiers
-  audiences/        one note per persona: role, goals, pains, objections
-  competitors/      one note per competitor, plus comparison notes
-  positioning/      value props, differentiators, messaging by audience
-  voice/            tone, terminology, words to use and avoid
-  proof/            customers, case studies, stats, each with a source
-  channels/         where the audience is and what already works
-  questions/        the intake-question map (see below)
+  onboarding/       how a company's context gets collected
+    interview/        the playbook an agent follows to interview a person
+    questions/        the generated question bank, one file per entity
+  schema/           one schema per entity: the structure the context is written in
+  context.yaml      entity order, tiers and roles
+  targets/          the tools a vault feeds
+    profiles/         what each tool accepts and which schema paths fill it
+    research/         the vendor research the profiles came from
+  examples/         a worked example vault, also a test fixture
+  tools/            validator, completeness, prefill, derive and the other checks
 ```
 
-Rules the notes will follow:
+## Vault layout
 
-- One concept per note, linked with `[[wikilinks]]` instead of repeated text.
-- Frontmatter on every note: type, owner, last reviewed, status.
-- Every factual claim is traceable to a source note or an external link.
-- A fact lives in exactly one note. Everything else links to it.
+A company's records live in their own vault, grouped by tier. The tier of each entity comes from
+its schema, and the validator enforces the folder.
+
+```
+context-tier-1/   core: the bare minimum (company, offerings, icps, personas)
+context-tier-2/   recommended: positioning, competitors, voice, stats, buying triggers and the like
+context-tier-3/   advanced: prompts, visual identity, customer quotes, sources, roles and the like
+```
+
+Each entity has one folder under its tier, for example `context-tier-1/personas/`. One concept per
+note, linked by id. A fact lives in exactly one note.
 
 ## Question map
 
-`questions/` is the core of the project. Each note records one question that tools ask, such as "Who is your ideal customer?" or "Name your top competitors." It lists:
+`onboarding/questions/` is the core of the project. Each note records one question that tools ask, such as "Who is your ideal customer?" or "Name your top competitors." It lists:
 
 - the vault notes that answer it
 - which tools ask it, and how each one words it

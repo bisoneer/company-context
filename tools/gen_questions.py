@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the question bank (questions/NN-entity.md) from the schemas and context.yaml.
+"""Build the question bank (onboarding/questions/NN-entity.md) from the schemas and context.yaml.
 
 Usage: python -m tools.gen_questions [--out DIR] [--check]
 Writes one file per entity, in manifest order. --check writes nothing and exits 1 when the
@@ -131,7 +131,7 @@ def stale(out, files):
 
 def main(argv):
     parser = argparse.ArgumentParser(prog="gen_questions")
-    parser.add_argument("--out", default=str(ROOT / "questions"))
+    parser.add_argument("--out", default=str(ROOT / "onboarding" / "questions"))
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     files = render(load_schemas(), load_manifest())

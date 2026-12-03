@@ -5,7 +5,7 @@ SOURCE_TYPES = {"public-docs", "help-center", "api", "admin-ui"}
 
 
 def notes():
-    return [p for p in sorted((ROOT / "research").glob("*.md")) if p.name != "README.md"]
+    return [p for p in sorted((ROOT / "targets" / "research").glob("*.md")) if p.name != "README.md"]
 
 
 def test_research_notes_have_required_metadata_and_sections():
