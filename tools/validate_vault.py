@@ -5,12 +5,17 @@ import sys
 
 from jsonschema import Draft202012Validator
 
+from tools.manifest import MANIFEST_FILE, load_manifest, manifest_errors, role_ids
 from tools.schema_lib import iter_refs, load_schemas, parse_note
 
 
 def validate_vault(vault, schemas):
     vault = pathlib.Path(vault)
+    manifest = load_manifest(vault)
     errors, known, notes = [], set(), []
+    if (vault / MANIFEST_FILE).exists():
+        errors.extend(f"{MANIFEST_FILE}: {e}" for e in manifest_errors(manifest, schemas))
+    roles = role_ids(manifest)
     for path in sorted(vault.rglob("*.md")):
         if path.name == "README.md":
             continue
@@ -37,6 +42,9 @@ def validate_vault(vault, schemas):
             if (target, ref) not in known:
                 errors.append(f"{rel}: broken reference {target}:{ref}")
         errors.extend(binding_errors(rel, data, schema, schemas, known))
+        owner = data.get("owner")
+        if owner and owner not in roles and ("role", owner) not in known:
+            errors.append(f"{rel}: owner {owner!r} is not a listed role")
     return errors
 
 

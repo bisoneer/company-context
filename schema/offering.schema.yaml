@@ -90,3 +90,10 @@ properties:
     aliases: [target_personas, buyers, audiences]
     kind: reference
     x-tier: extended
+  competitors:
+    type: array
+    items: {$ref: "#/$defs/competitor_ref"}
+    description: Competitors this offering is most often compared with.
+    aliases: [rivals, alternatives, competes_with]
+    kind: reference
+    x-tier: extended

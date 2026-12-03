@@ -1,0 +1,48 @@
+version: 1
+description: >
+  Default manifest. Lists every entity in the order an agent should collect it, the tier of each,
+  and the roles that usually own them. A company copies this file into its own vault as
+  context.yaml and edits the roles and the ownership map. Entity names and tiers must match schema/.
+entities:
+  - {name: company, tier: core}
+  - {name: offering, tier: core}
+  - {name: icp, tier: core}
+  - {name: persona, tier: core}
+  - {name: positioning, tier: recommended}
+  - {name: competitor, tier: recommended}
+  - {name: buying_trigger, tier: recommended}
+  - {name: voice, tier: recommended}
+  - {name: stat, tier: recommended}
+  - {name: validation, tier: recommended}
+  - {name: intent_topic, tier: recommended}
+  - {name: glossary, tier: recommended}
+  - {name: journey, tier: recommended}
+  - {name: prompt, tier: advanced}
+  - {name: visual_identity, tier: advanced}
+  - {name: customer_quote, tier: advanced}
+  - {name: logo_permission, tier: advanced}
+  - {name: buying_group, tier: advanced}
+  - {name: initiative, tier: advanced}
+  - {name: messaging_asset, tier: advanced}
+  - {name: tracking_prompt_set, tier: advanced}
+  - {name: goal, tier: advanced}
+  - {name: role, tier: advanced}
+  - {name: channel, tier: advanced}
+  - {name: faq, tier: advanced}
+  - {name: source, tier: advanced}
+roles:
+  - id: product-marketing
+    name: Product marketing
+    owns: [offering, positioning, competitor, persona, icp, stat, validation, faq]
+  - id: sales-ops
+    name: Sales operations
+    owns: [icp, buying_trigger, buying_group, intent_topic, journey]
+  - id: brand-marketing
+    name: Brand and marketing
+    owns: [voice, visual_identity, glossary, prompt, messaging_asset, tracking_prompt_set, channel]
+  - id: legal-comms
+    name: Legal and communications
+    owns: [customer_quote, logo_permission]
+  - id: gtm-leadership
+    name: Go-to-market leadership
+    owns: [company, goal, initiative, role]
