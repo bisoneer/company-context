@@ -14,7 +14,7 @@ import yaml
 
 from tools.manifest import load_manifest
 from tools.sample import gen
-from tools.schema_lib import ROOT, load_schemas, resolve
+from tools.schema_lib import ROOT, load_schemas, record_dir, resolve
 
 GENERATED = re.compile(r"^\d\d-.+\.md$")
 
@@ -92,7 +92,7 @@ def entity_file(name, schema):
     core = [k for k, p in fields.items() if p["x-tier"] == "core"]
     extended = [k for k in fields if k not in core]
     lines = [f"# {name}", "",
-             f"Tier: {schema['x-tier']}. Records live in `{schema['x-dir']}/`, one note per record.", "",
+             f"Tier: {schema['x-tier']}. Records live in `{record_dir(schema)}/`, one note per record.", "",
              schema["description"], "",
              f"Required to save a valid record: {', '.join(f'`{k}`' for k in schema['required'])}.", "",
              "## Core fields", ""]

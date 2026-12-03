@@ -1,6 +1,6 @@
 # goal
 
-Tier: advanced. Records live in `goals/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/goals/`, one note per record.
 
 A target the go-to-market team is measured against. One record per goal.
 

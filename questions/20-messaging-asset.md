@@ -1,6 +1,6 @@
 # messaging_asset
 
-Tier: advanced. Records live in `messaging-assets/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/messaging-assets/`, one note per record.
 
 Approved copy that exists today, such as an email, ad, script, one-pager or boilerplate block. Tools use these as examples and reusable text.
 

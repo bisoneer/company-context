@@ -1,6 +1,6 @@
 # faq
 
-Tier: advanced. Records live in `faqs/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/faqs/`, one note per record.
 
 A question buyers ask and the approved answer. One record per question.
 

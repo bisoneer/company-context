@@ -1,6 +1,6 @@
 # intent_topic
 
-Tier: recommended. Records live in `intent-topics/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/intent-topics/`, one note per record.
 
 A topic buyers research when they are in market. Used for intent and interest-signal tools. One record per topic.
 

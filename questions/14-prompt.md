@@ -1,6 +1,6 @@
 # prompt
 
-Tier: advanced. Records live in `prompts/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/prompts/`, one note per record.
 
 A managed, reusable instruction for an AI tool, such as a design prompt, a writing prompt or an agent brief. The prompt holds instructions only. Brand facts live in other records and are pulled in through context_bindings so they never drift.
 

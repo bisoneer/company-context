@@ -6,7 +6,7 @@ import sys
 from jsonschema import Draft202012Validator
 
 from tools.manifest import MANIFEST_FILE, load_manifest, manifest_errors, role_ids
-from tools.schema_lib import iter_refs, load_schemas, parse_note
+from tools.schema_lib import iter_refs, load_schemas, parse_note, record_dir
 
 
 def validate_vault(vault, schemas):
@@ -33,8 +33,8 @@ def validate_vault(vault, schemas):
             errors.append(f"{rel}: {where}: {e.message}")
         if data.get("id") != path.stem:
             errors.append(f"{rel}: id {data.get('id')!r} must equal file name {path.stem!r}")
-        if path.parent.name != schema["x-dir"]:
-            errors.append(f"{rel}: {data['type']} notes belong in {schema['x-dir']}/")
+        if rel.parent.as_posix() != record_dir(schema):
+            errors.append(f"{rel}: {data['type']} notes belong in {record_dir(schema)}/")
         known.add((data["type"], path.stem))
         notes.append((rel, data, schema))
     for rel, data, schema in notes:

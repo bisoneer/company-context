@@ -34,8 +34,8 @@ def put(root, rel, text):
 
 
 def good(tmp_path):
-    put(tmp_path, "personas/security-leader.md", PERSONA)
-    put(tmp_path, "offerings/widget-pro.md", OFFERING)
+    put(tmp_path, "context-tier-1/personas/security-leader.md", PERSONA)
+    put(tmp_path, "context-tier-1/offerings/widget-pro.md", OFFERING)
     return tmp_path
 
 
@@ -45,41 +45,41 @@ def test_good_vault_has_no_errors(tmp_path):
 
 def test_missing_required_field(tmp_path):
     v = good(tmp_path)
-    put(v, "personas/security-leader.md", PERSONA.replace("    name: Security Leader\n", ""))
+    put(v, "context-tier-1/personas/security-leader.md", PERSONA.replace("    name: Security Leader\n", ""))
     assert any("'name' is a required property" in e for e in validate_vault(v, S))
 
 
 def test_unknown_field_is_rejected(tmp_path):
     v = good(tmp_path)
-    put(v, "personas/security-leader.md", PERSONA.replace("status: draft", "status: draft\n    colour: red"))
+    put(v, "context-tier-1/personas/security-leader.md", PERSONA.replace("status: draft", "status: draft\n    colour: red"))
     assert any("Additional properties" in e for e in validate_vault(v, S))
 
 
 def test_id_must_match_filename(tmp_path):
     v = good(tmp_path)
-    (v / "personas/security-leader.md").rename(v / "personas/other-name.md")
+    (v / "context-tier-1/personas/security-leader.md").rename(v / "context-tier-1/personas/other-name.md")
     assert any("must equal file name" in e for e in validate_vault(v, S))
 
 
 def test_note_must_sit_in_its_entity_folder(tmp_path):
     v = good(tmp_path)
-    (v / "personas/security-leader.md").rename(v / "offerings/security-leader.md")
-    assert any("belong in personas/" in e for e in validate_vault(v, S))
+    (v / "context-tier-1/personas/security-leader.md").rename(v / "context-tier-1/offerings/security-leader.md")
+    assert any("belong in context-tier-1/personas/" in e for e in validate_vault(v, S))
 
 
 def test_broken_reference_is_reported(tmp_path):
     v = good(tmp_path)
-    (v / "personas/security-leader.md").unlink()
+    (v / "context-tier-1/personas/security-leader.md").unlink()
     assert any("broken reference persona:security-leader" in e for e in validate_vault(v, S))
 
 
 def test_missing_frontmatter_is_reported(tmp_path):
     v = good(tmp_path)
-    put(v, "personas/plain.md", "no frontmatter here\n")
+    put(v, "context-tier-1/personas/plain.md", "no frontmatter here\n")
     assert any("missing frontmatter" in e for e in validate_vault(v, S))
 
 
 def test_unknown_type_is_reported(tmp_path):
     v = good(tmp_path)
-    put(v, "personas/odd.md", "---\ntype: widget\nid: odd\n---\n")
+    put(v, "context-tier-1/personas/odd.md", "---\ntype: widget\nid: odd\n---\n")
     assert any("unknown type" in e for e in validate_vault(v, S))

@@ -46,13 +46,13 @@ def test_missing_core_field_is_named(tmp_path):
     data = record("persona", S)
     del data["pain_points"]
     write_record(tmp_path, data, S)
-    assert report(tmp_path)["missing_core_fields"] == ["personas/sample-persona.md: pain_points"]
+    assert report(tmp_path)["missing_core_fields"] == ["context-tier-1/personas/sample-persona.md: pain_points"]
 
 
 def test_empty_core_field_counts_as_missing(tmp_path):
     build_vault(tmp_path, CORE)
     write_record(tmp_path, record("persona", S) | {"titles": []}, S)
-    assert report(tmp_path)["missing_core_fields"] == ["personas/sample-persona.md: titles"]
+    assert report(tmp_path)["missing_core_fields"] == ["context-tier-1/personas/sample-persona.md: titles"]
 
 
 def test_deprecated_records_do_not_count(tmp_path):

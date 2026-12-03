@@ -1,6 +1,6 @@
 # voice
 
-Tier: recommended. Records live in `voice/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/voice/`, one note per record.
 
 How the company sounds in writing. Brand voice, tone and style rules. One record per voice (a company usually has one).
 

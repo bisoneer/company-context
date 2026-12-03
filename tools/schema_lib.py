@@ -8,6 +8,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCHEMA_DIR = ROOT / "schema"
 COMMON_FILE = "common.schema.yaml"
+TIER_NUMBER = {"core": 1, "recommended": 2, "advanced": 3}
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
 TIMESTAMP_TAG = "tag:yaml.org,2002:timestamp"
 
@@ -24,6 +25,11 @@ NoDateLoader.yaml_implicit_resolvers = {
 
 def load_yaml(text):
     return yaml.load(text, Loader=NoDateLoader)
+
+
+def record_dir(schema):
+    """Where an entity's records live in a vault: context-tier-N/<x-dir>, N from x-tier."""
+    return f"context-tier-{TIER_NUMBER[schema['x-tier']]}/{schema['x-dir']}"
 
 
 def load_schemas(schema_dir=SCHEMA_DIR):

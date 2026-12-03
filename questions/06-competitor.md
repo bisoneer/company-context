@@ -1,6 +1,6 @@
 # competitor
 
-Tier: recommended. Records live in `competitors/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/competitors/`, one note per record.
 
 A rival company or alternative the buyer might choose instead. One record per competitor.
 

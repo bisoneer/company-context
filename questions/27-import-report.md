@@ -1,6 +1,6 @@
 # import_report
 
-Tier: advanced. Records live in `import-reports/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/import-reports/`, one note per record.
 
 What happened when one source was imported. Lists the records made from it, the material that did not fit anywhere, and any conflict with a record that already existed. One report per import.
 

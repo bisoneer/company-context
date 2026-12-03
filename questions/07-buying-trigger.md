@@ -1,6 +1,6 @@
 # buying_trigger
 
-Tier: recommended. Records live in `buying-triggers/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/buying-triggers/`, one note per record.
 
 An event that pushes a company or person into the market to buy. One record per trigger.
 

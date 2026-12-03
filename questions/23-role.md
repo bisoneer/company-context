@@ -1,6 +1,6 @@
 # role
 
-Tier: advanced. Records live in `roles/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/roles/`, one note per record.
 
 A function inside the company and what it is responsible for, such as product marketing or sales ops. Owners on other records are role ids. One record per role.
 

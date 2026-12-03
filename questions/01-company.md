@@ -1,6 +1,6 @@
 # company
 
-Tier: core. Records live in `company/`, one note per record.
+Tier: core. Records live in `context-tier-1/company/`, one note per record.
 
 What the company is. One record per company or business unit.
 

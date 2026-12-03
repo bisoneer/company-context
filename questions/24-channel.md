@@ -1,6 +1,6 @@
 # channel
 
-Tier: advanced. Records live in `channels/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/channels/`, one note per record.
 
 A route to market the company uses, such as email, paid search or events. One record per channel.
 

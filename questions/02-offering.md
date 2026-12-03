@@ -1,6 +1,6 @@
 # offering
 
-Tier: core. Records live in `offerings/`, one note per record.
+Tier: core. Records live in `context-tier-1/offerings/`, one note per record.
 
 One product, solution, service or sales play. One record per offering.
 

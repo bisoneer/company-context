@@ -1,6 +1,6 @@
 # initiative
 
-Tier: advanced. Records live in `initiatives/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/initiatives/`, one note per record.
 
 A project or campaign the go-to-market team is working on now. One record per initiative.
 

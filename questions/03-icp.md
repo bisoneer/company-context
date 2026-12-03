@@ -1,6 +1,6 @@
 # icp
 
-Tier: core. Records live in `icps/`, one note per record.
+Tier: core. Records live in `context-tier-1/icps/`, one note per record.
 
 The ideal customer profile, which describes the companies the business wants as customers. One record per profile. Use several when offerings or segments differ.
 

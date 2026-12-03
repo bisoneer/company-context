@@ -1,6 +1,6 @@
 # logo_permission
 
-Tier: advanced. Records live in `logo-permissions/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/logo-permissions/`, one note per record.
 
 Approval to show a customer or partner logo. The approval_ref is the evidence. One record per logo.
 

@@ -1,6 +1,6 @@
 # customer_quote
 
-Tier: advanced. Records live in `customer-quotes/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/customer-quotes/`, one note per record.
 
 A customer statement approved for use. The citation is the evidence that the customer said it and approved it. One record per quote.
 

@@ -1,6 +1,6 @@
 # journey
 
-Tier: recommended. Records live in `journeys/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/journeys/`, one note per record.
 
 The path a buyer takes from first awareness to purchase, as stages. One record per journey. Use several when personas or offerings buy differently.
 

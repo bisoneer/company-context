@@ -1,6 +1,6 @@
 # source
 
-Tier: advanced. Records live in `sources/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/sources/`, one note per record.
 
 A document, page, tool export or prompt export that records were built from.
 

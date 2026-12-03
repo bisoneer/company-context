@@ -2,7 +2,7 @@
 import pytest
 import yaml
 
-from tools.schema_lib import load_schemas
+from tools.schema_lib import load_schemas, record_dir
 from tools.validate_vault import validate_vault
 
 S = load_schemas()
@@ -39,11 +39,11 @@ def write(root, folder, record):
 
 
 def vault(tmp_path, entity, body, extra=()):
-    write(tmp_path, "sources", SOURCE)
-    write(tmp_path, "personas", PERSONA)
+    write(tmp_path, record_dir(S["source"]), SOURCE)
+    write(tmp_path, record_dir(S["persona"]), PERSONA)
     for record in extra:
-        write(tmp_path, S[record["type"]]["x-dir"], record)
-    write(tmp_path, S[entity]["x-dir"],
+        write(tmp_path, record_dir(S[record["type"]]), record)
+    write(tmp_path, record_dir(S[entity]),
           {"type": entity, "id": "one", "name": "One", "status": "draft", **body})
     return validate_vault(tmp_path, S)
 

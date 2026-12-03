@@ -37,7 +37,7 @@ def test_core_fields_come_before_extended_fields(entity):
 def test_file_states_the_tier_and_where_records_live():
     text = FILES["01-company.md"]
     assert "Tier: core" in text
-    assert "`company/`" in text
+    assert "`context-tier-1/company/`" in text
 
 
 def test_required_fields_are_marked():

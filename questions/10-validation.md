@@ -1,6 +1,6 @@
 # validation
 
-Tier: recommended. Records live in `validations/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/validations/`, one note per record.
 
 Third-party proof that backs the company, such as an analyst ranking, award, certification, review-site score or press mention. Every record carries a citation.
 

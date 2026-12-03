@@ -1,6 +1,6 @@
 # persona
 
-Tier: core. Records live in `personas/`, one note per record.
+Tier: core. Records live in `context-tier-1/personas/`, one note per record.
 
 A buyer, user or influencer the company sells to. Describes people, where the ICP describes companies.
 

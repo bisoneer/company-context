@@ -1,6 +1,6 @@
 # tracking_prompt_set
 
-Tier: advanced. Records live in `tracking-prompt-sets/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/tracking-prompt-sets/`, one note per record.
 
 Questions a buyer might ask an AI assistant, used by AI-visibility tools to track how the brand shows up. These are search queries, not instructions. For instructions to an AI tool use the prompt entity.
 

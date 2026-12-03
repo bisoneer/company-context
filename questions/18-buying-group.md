@@ -1,6 +1,6 @@
 # buying_group
 
-Tier: advanced. Records live in `buying-groups/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/buying-groups/`, one note per record.
 
 The set of people who take part in one kind of purchase decision. One record per group.
 

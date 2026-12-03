@@ -2,7 +2,7 @@
 import pytest
 import yaml
 
-from tools.schema_lib import load_schemas
+from tools.schema_lib import load_schemas, record_dir
 from tools.validate_vault import validate_vault
 
 S = load_schemas()
@@ -10,7 +10,7 @@ PROPS = S["company"]["properties"]
 
 
 def check(tmp_path, **body):
-    folder = tmp_path / S["company"]["x-dir"]
+    folder = tmp_path / record_dir(S["company"])
     folder.mkdir(parents=True, exist_ok=True)
     record = {"type": "company", "id": "co", "name": "Co", "status": "draft",
               "description": "Does a thing for someone.", **body}

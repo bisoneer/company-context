@@ -2,7 +2,7 @@
 import pytest
 import yaml
 
-from tools.schema_lib import load_schemas
+from tools.schema_lib import load_schemas, record_dir
 from tools.validate_vault import validate_vault
 
 S = load_schemas()
@@ -30,15 +30,15 @@ MINIMAL = {
 
 def write(root, entity, body, rid="one"):
     schema = S[entity]
-    folder = root / schema["x-dir"]
+    folder = root / record_dir(schema)
     folder.mkdir(parents=True, exist_ok=True)
     record = {"type": entity, "id": rid, "name": rid.title(), "status": "draft", **body}
     (folder / f"{rid}.md").write_text("---\n" + yaml.safe_dump(record, sort_keys=False) + "---\n")
 
 
 def vault(tmp_path, entity, body):
-    src = tmp_path / "sources"
-    src.mkdir(exist_ok=True)
+    src = tmp_path / record_dir(S["source"])
+    src.mkdir(parents=True, exist_ok=True)
     (src / "deck.md").write_text("---\n" + yaml.safe_dump(SOURCE, sort_keys=False) + "---\n")
     write(tmp_path, entity, body)
     return validate_vault(tmp_path, S)

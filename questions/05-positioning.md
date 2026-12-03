@@ -1,6 +1,6 @@
 # positioning
 
-Tier: recommended. Records live in `positioning/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/positioning/`, one note per record.
 
 How the company or an offering is positioned in the market. One record for the company, plus one per offering if they differ.
 

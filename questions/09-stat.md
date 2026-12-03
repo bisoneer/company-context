@@ -1,6 +1,6 @@
 # stat
 
-Tier: recommended. Records live in `stats/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/stats/`, one note per record.
 
 An official number the company may quote. Every stat carries a citation and an as-of date. One record per number.
 

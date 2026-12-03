@@ -30,7 +30,7 @@ def test_clean_vault_has_no_problems(tmp_path):
 
 def test_import_without_a_source_is_an_error(tmp_path):
     errors, _ = check_sources(vault(tmp_path, [sourced("persona", sources=[])]), S)
-    assert errors == ["personas/sample-persona.md: origin is import but no sources"]
+    assert errors == ["context-tier-1/personas/sample-persona.md: origin is import but no sources"]
 
 
 def test_import_with_no_sources_field_is_an_error(tmp_path):
@@ -48,7 +48,7 @@ def test_human_and_agent_records_need_no_source(tmp_path):
 
 def test_unused_source_is_a_warning(tmp_path):
     _, warnings = check_sources(vault(tmp_path), S)
-    assert warnings == ["sources/sample-source.md: no record cites this source"]
+    assert warnings == ["context-tier-3/sources/sample-source.md: no record cites this source"]
 
 
 def test_a_source_cited_in_a_citation_is_used(tmp_path):
@@ -76,7 +76,7 @@ def test_report_mapped_records_must_cite_the_report_source(tmp_path):
              "kind": "link", "location": "https://example.com/other"}
     root = vault(tmp_path, [other, sourced("persona", sources=["other"]), import_report()])
     errors, _ = check_sources(root, S)
-    assert errors == ["import-reports/sample-import-report.md: mapped persona:sample-persona does not cite sample-source"]
+    assert errors == ["context-tier-3/import-reports/sample-import-report.md: mapped persona:sample-persona does not cite sample-source"]
 
 
 def test_report_mapped_records_that_cite_the_source_pass(tmp_path):
@@ -87,7 +87,7 @@ def test_report_mapped_records_that_cite_the_source_pass(tmp_path):
 def test_pending_conflict_is_a_warning(tmp_path):
     conflict = {"type": "persona", "id": "sample-persona", "summary": "Titles differ.", "resolution": "pending"}
     root = vault(tmp_path, [sourced("persona"), import_report(conflicts=[conflict])])
-    assert check_sources(root, S)[1] == ["import-reports/sample-import-report.md: pending conflict on persona:sample-persona"]
+    assert check_sources(root, S)[1] == ["context-tier-3/import-reports/sample-import-report.md: pending conflict on persona:sample-persona"]
 
 
 def test_resolved_conflict_is_not_a_warning(tmp_path):

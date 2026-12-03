@@ -1,6 +1,6 @@
 # glossary
 
-Tier: recommended. Records live in `glossary/`, one note per record.
+Tier: recommended. Records live in `context-tier-2/glossary/`, one note per record.
 
 A term the company defines and uses in one specific way. One record per term. The record name is the term.
 

@@ -8,7 +8,7 @@ import pathlib
 import yaml
 
 from tools.sample import gen, sample_id
-from tools.schema_lib import load_schemas
+from tools.schema_lib import load_schemas, record_dir
 
 BASE_KEYS = {"type", "id", "name", "status"}
 
@@ -29,7 +29,7 @@ def record(entity, schemas=None, fields="core"):
 
 def write_record(root, data, schemas=None):
     schemas = schemas or load_schemas()
-    folder = pathlib.Path(root) / schemas[data["type"]]["x-dir"]
+    folder = pathlib.Path(root) / record_dir(schemas[data["type"]])
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{data['id']}.md"
     path.write_text("---\n" + yaml.safe_dump(data, sort_keys=False) + "---\n")
