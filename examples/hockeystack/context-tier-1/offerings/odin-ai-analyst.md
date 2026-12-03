@@ -4,6 +4,8 @@ id: odin-ai-analyst
 name: Odin AI analyst
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   An AI analyst that operates the platform for the user. It builds dashboards from a plain

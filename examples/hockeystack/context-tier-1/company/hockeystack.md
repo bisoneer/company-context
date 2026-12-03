@@ -4,9 +4,9 @@ id: hockeystack
 name: HockeyStack
 status: draft
 visibility: public
-origin: agent
-answered_by: Agent drafted from the company's public web pages
+answered_by: inferred from the company website and llm conversations
 answered_on: '2026-12-02'
+origin: agent
 description: >-
   HockeyStack is a B2B revenue attribution and go-to-market analytics platform. It pulls marketing
   and sales data from CRM, marketing automation, ad platforms, website activity and data

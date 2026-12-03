@@ -4,6 +4,8 @@ id: gtm-operations
 name: GTM operations
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   Marketing operations and revenue operations owners who run the data, media and lifecycle

@@ -4,6 +4,8 @@ id: lift-reporting
 name: Lift and incrementality reporting
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   Reports that compare exposed and unexposed accounts to estimate the incremental effect of a

@@ -4,6 +4,8 @@ id: sales-leaders
 name: Sales leaders
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   Sales and SDR leaders who want their teams working the right accounts at the right time, with

@@ -4,6 +4,8 @@ id: attribution-reporting
 name: Attribution reporting
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   Reporting that shows which campaigns, channels and asset types lead to pipeline. Teams switch

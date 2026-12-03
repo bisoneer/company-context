@@ -4,6 +4,8 @@ id: atlas-data-foundation
 name: Atlas data foundation
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   The data layer under the reporting products. It ingests go-to-market data from every connected

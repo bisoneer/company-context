@@ -4,9 +4,9 @@ id: b2b-gtm-teams
 name: B2B go-to-market teams
 status: draft
 visibility: public
-origin: agent
-answered_by: JB, supplied in conversation (not stated on the company's site)
+answered_by: inferred from the company website and llm conversations
 answered_on: '2026-12-02'
+origin: agent
 summary: >-
   B2B companies whose marketing, revenue operations and sales teams can't tell which touchpoints
   produce pipeline because their data sits in separate systems and attribution is incomplete.

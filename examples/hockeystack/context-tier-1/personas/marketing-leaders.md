@@ -4,6 +4,8 @@ id: marketing-leaders
 name: Marketing leaders
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   Heads of marketing, demand generation and growth who need one view of what is working across

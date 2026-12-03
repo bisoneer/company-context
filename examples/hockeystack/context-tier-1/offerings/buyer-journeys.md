@@ -4,6 +4,8 @@ id: buyer-journeys
 name: Buyer journeys
 status: draft
 visibility: public
+answered_by: inferred from the company website and llm conversations
+answered_on: '2026-12-02'
 origin: agent
 summary: >-
   A single view of every buyer interaction from first touch to close, with time stamps and
