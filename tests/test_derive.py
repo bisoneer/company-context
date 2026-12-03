@@ -3,6 +3,7 @@ import subprocess
 import sys
 
 import pytest
+import yaml
 
 from tests.vault_factory import record, write_record
 from tools.derive import derive, extract, load_profile, main
@@ -172,42 +173,62 @@ def test_the_output_carries_write_mode_and_filters(tmp_path):
     assert out["filters"] == {"include_drafts": False, "include_internal": False}
 
 
-def test_load_profile_finds_a_tool_by_file_stem_or_name():
-    assert load_profile("zoominfo")["tool"] == "ZoomInfo"
-    assert load_profile("ZoomInfo")["tool"] == "ZoomInfo"
+def profiles(tmp_path):
+    """A folder with one made-up tool, acme, that has an api target and a form target."""
+    doc = profile(field("Persona name", ["persona.name"]))
+    doc["tool"] = "Acme"
+    doc["targets"] = [
+        {"id": "personas", "kind": "api", "write_mode": "paste", "fields": [field("Persona name", ["persona.name"])]},
+        {"id": "icp", "kind": "form", "write_mode": "paste",
+         "fields": [field("Industry", ["icp.industries[]"], required=True)]},
+    ]
+    folder = tmp_path / "profiles"
+    folder.mkdir()
+    (folder / "acme.profile.yaml").write_text(yaml.safe_dump(doc, sort_keys=False))
+    return str(folder)
+
+
+def test_load_profile_finds_a_tool_by_file_stem_or_name(tmp_path):
+    folder = profiles(tmp_path)
+    assert load_profile("acme", folder)["tool"] == "Acme"
+    assert load_profile("ACME", folder)["tool"] == "Acme"
     with pytest.raises(ValueError, match="no profile for nope"):
-        load_profile("nope")
+        load_profile("nope", folder)
 
 
 def test_cli_prints_json_and_exits_zero(tmp_path, capsys):
-    root = vault(tmp_path, persona())
-    assert main([str(root), "zoominfo", "--target", "personas"]) == 0
+    root = vault(tmp_path / "v", persona())
+    assert main([str(root), "acme", "--target", "personas", "--profiles", profiles(tmp_path)]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["tool"] == "ZoomInfo"
+    assert out["tool"] == "Acme"
     assert out["targets"][0]["id"] == "personas"
 
 
 def test_cli_exits_one_on_a_fit_problem_or_required_gap_with_strict(tmp_path, capsys):
-    root = vault(tmp_path)
-    assert main([str(root), "zoominfo", "--target", "personas"]) == 0
-    assert main([str(root), "zoominfo", "--target", "personas", "--strict"]) == 0
-    assert main([str(root), "zoominfo", "--target", "icp", "--strict"]) == 1
+    root = vault(tmp_path / "v")
+    folder = profiles(tmp_path)
+    assert main([str(root), "acme", "--target", "personas", "--profiles", folder]) == 0
+    assert main([str(root), "acme", "--target", "personas", "--strict", "--profiles", folder]) == 0
+    assert main([str(root), "acme", "--target", "icp", "--strict", "--profiles", folder]) == 1
 
 
 def test_cli_reports_unknown_tool_and_target(tmp_path, capsys):
-    assert main([str(tmp_path), "nope"]) == 2
-    assert main([str(tmp_path), "zoominfo", "--target", "nope"]) == 2
+    folder = profiles(tmp_path)
+    assert main([str(tmp_path), "nope", "--profiles", folder]) == 2
+    assert main([str(tmp_path), "acme", "--target", "nope", "--profiles", folder]) == 2
     assert "no profile for nope" in capsys.readouterr().err
 
 
 def test_cli_text_summary(tmp_path, capsys):
-    assert main([str(vault(tmp_path, persona())), "zoominfo", "--target", "personas", "--format", "text"]) == 0
+    root = vault(tmp_path / "v", persona())
+    assert main([str(root), "acme", "--target", "personas", "--format", "text", "--profiles", profiles(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "ZoomInfo / personas (api)" in out and "Persona name" in out
+    assert "Acme / personas (paste)" in out and "Persona name" in out
 
 
 def test_cli_runs_as_a_module(tmp_path):
-    run = subprocess.run([sys.executable, "-m", "tools.derive", str(vault(tmp_path, persona())), "zoominfo",
-                          "--target", "personas"], cwd=ROOT, capture_output=True, text=True)
+    root = vault(tmp_path / "v", persona())
+    run = subprocess.run([sys.executable, "-m", "tools.derive", str(root), "acme", "--target", "personas",
+                          "--profiles", profiles(tmp_path)], cwd=ROOT, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr
-    assert json.loads(run.stdout)["tool"] == "ZoomInfo"
+    assert json.loads(run.stdout)["tool"] == "Acme"

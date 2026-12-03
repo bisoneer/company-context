@@ -40,7 +40,7 @@ def extract(data, path):
 
 
 def load_profile(name, directory=PROFILE_DIR):
-    """Find a profile by file stem (zoominfo) or tool name (ZoomInfo), ignoring case."""
+    """Find a profile by file stem (acme) or tool name (Acme), ignoring case."""
     wanted = name.lower()
     for path in sorted(pathlib.Path(directory).glob(PROFILE_GLOB)):
         doc = load_yaml(path.read_text())
@@ -137,13 +137,14 @@ def main(argv):
     parser.add_argument("vault")
     parser.add_argument("tool")
     parser.add_argument("--target")
+    parser.add_argument("--profiles", default=str(PROFILE_DIR), help="folder holding <tool>.profile.yaml files")
     parser.add_argument("--format", choices=["json", "text"], default="json")
     parser.add_argument("--include-drafts", action="store_true")
     parser.add_argument("--include-internal", action="store_true")
     parser.add_argument("--strict", action="store_true")
     args = parser.parse_args(argv)
     try:
-        out = derive(args.vault, load_profile(args.tool), load_schemas(), args.target,
+        out = derive(args.vault, load_profile(args.tool, args.profiles), load_schemas(), args.target,
                      args.include_drafts, args.include_internal)
     except ValueError as err:
         print(err, file=sys.stderr)

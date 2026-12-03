@@ -1,6 +1,7 @@
 import copy
 
 import pytest
+import yaml
 
 from tools.profile import all_paths, load_profiles, main, profile_errors, uncovered
 from tools.schema_lib import load_schemas
@@ -155,8 +156,9 @@ def test_main_reports_errors_and_exits_one(tmp_path, capsys):
     assert "bad.profile.yaml" in capsys.readouterr().out
 
 
-def test_coverage_is_a_report_not_a_failure(capsys):
-    assert main(["--coverage"]) == 0
+def test_coverage_is_a_report_not_a_failure(tmp_path, capsys):
+    (tmp_path / "t.profile.yaml").write_text(yaml.safe_dump(make(research="targets/research/README.md")))
+    assert main(["--dir", str(tmp_path), "--coverage"]) == 0
     out = capsys.readouterr().out
     assert "not asked for by any tool" in out
     assert "persona.name" not in out

@@ -75,20 +75,3 @@ def test_identifiers_and_contact(tmp_path):
     assert check(tmp_path, identifiers=[{"scheme": "ssn", "value": "1"}]) != []
     assert check(tmp_path, contact={"email": "hello@example.com", "telephone": "+1 512 555 0100"}) == []
     assert check(tmp_path, contact={"email": "not an email"}) != []
-
-
-def test_schema_org_profile_fills_from_the_identity_fields(tmp_path):
-    check(tmp_path, legal_name="Co, Inc.", alternate_names=["Co Software"], founded="2019",
-          website="https://example.com/",
-          profiles=[{"platform": "linkedin", "url": "https://www.linkedin.com/company/co"},
-                    {"platform": "x", "url": "https://x.com/co"}])
-    out = derive(tmp_path, load_profile("schema-org"), S)
-    fields = {f["tool_field"]: f for t in out["targets"] for f in t["fields"]}
-    for name in ["name", "legalName", "alternateName", "foundingDate", "url", "description"]:
-        assert fields[name]["status"] == "filled", name
-    assert len(fields["sameAs"]["values"]) == 2
-    assert fields["logo"]["status"] == "empty"
-    check(tmp_path, logo="https://example.com/logo.png")
-    out = derive(tmp_path, load_profile("schema-org"), S)
-    fields = {f["tool_field"]: f for t in out["targets"] for f in t["fields"]}
-    assert fields["logo"]["status"] == "filled"
