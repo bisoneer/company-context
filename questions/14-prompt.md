@@ -118,6 +118,9 @@ inputs:
 context_bindings:
 - type: persona
   id: sample-persona
+  selector: Sample text
+  fields:
+  - Sample text
 ```
 
 ### `output_expectations`

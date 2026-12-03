@@ -26,6 +26,16 @@ Use this when the person already has answers written down somewhere. Import firs
 | A tool's context or settings export | The matching entities, with the export registered as a `source` of kind `tool-export` |
 | Questions buyers ask | `faq`, or `tracking_prompt_set` when they are queries to track in an AI-visibility tool |
 
+## Write an import report
+
+For each source, write one `import_report` record:
+
+- `mapped`: every record you created or updated, with the fields that came from the source.
+- `unmapped`: material that fit nowhere, quoted verbatim, with the reason.
+- `conflicts`: every disagreement with an existing record, `resolution: pending` until the person decides.
+
+Then run `python -m tools.check_sources VAULT`. It checks that every mapped record cites the source.
+
 ## After importing
 
 Read each draft back to the person. Imports are a starting point, not an answer.

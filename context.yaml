@@ -30,6 +30,7 @@ entities:
   - {name: channel, tier: advanced}
   - {name: faq, tier: advanced}
   - {name: source, tier: advanced}
+  - {name: import_report, tier: advanced}
 roles:
   - id: product-marketing
     name: Product marketing

@@ -1,0 +1,62 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: import_report
+x-dir: import-reports
+x-tier: advanced
+description: What happened when one source was imported. Lists the records made from it, the material that did not fit anywhere, and any conflict with a record that already existed. One report per import.
+type: object
+additionalProperties: false
+required: [type, source, mapped]
+properties:
+  type: {const: import_report, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  source:
+    $ref: "#/$defs/source_ref"
+    description: The source record that was imported.
+    aliases: [imported_from, document, input]
+    kind: reference
+    x-tier: core
+  mapped:
+    type: array
+    x-binding: true
+    items:
+      type: object
+      additionalProperties: false
+      required: [type, id]
+      properties:
+        type: {$ref: "#/$defs/id"}
+        id: {$ref: "#/$defs/id"}
+        fields: {$ref: "#/$defs/text_list"}
+    description: Records created or updated from the source, each with the fields that came from it.
+    aliases: [created, extracted, results, imported_records]
+    kind: structured
+    x-tier: core
+  unmapped:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [item, reason]
+      properties:
+        item: {$ref: "#/$defs/text"}
+        reason: {$ref: "#/$defs/text"}
+    description: Material in the source that did not fit any entity, with why. Quote it verbatim.
+    aliases: [skipped, leftovers, not_imported, ignored]
+    kind: structured
+    x-tier: extended
+  conflicts:
+    type: array
+    x-binding: true
+    items:
+      type: object
+      additionalProperties: false
+      required: [type, id, summary, resolution]
+      properties:
+        type: {$ref: "#/$defs/id"}
+        id: {$ref: "#/$defs/id"}
+        summary: {$ref: "#/$defs/text"}
+        resolution:
+          type: string
+          enum: [pending, kept-existing, took-incoming]
+    description: Places where the source disagreed with a record that already existed, and how the person resolved each.
+    aliases: [disagreements, contradictions, clashes]
+    kind: structured
+    x-tier: extended

@@ -31,9 +31,10 @@ def gen(node, root):
     if kind == "boolean":
         return True
     if kind == "array":
+        item = gen(node["items"], root)
         if node.get("x-binding"):
-            return [{"type": "persona", "id": sample_id("persona")}]
-        return [gen(node["items"], root)]
+            item |= {"type": "persona", "id": sample_id("persona")}
+        return [item]
     if kind == "object":
         return {key: gen(sub, root) for key, sub in node.get("properties", {}).items()}
     raise ValueError(f"cannot generate for {node}")

@@ -24,7 +24,10 @@ Run from the root of this repo. Replace `VAULT` with the path to the company's v
 ```
 python -m tools.validate_vault VAULT
 python -m tools.completeness VAULT --tier core --strict
+python -m tools.check_sources VAULT
 ```
+
+`check_sources` fails when an imported record cites no source or an import report maps a record that does not cite its source. It warns about unused sources and pending conflicts.
 
 `validate_vault` fails on bad fields, broken references and unknown owners. `completeness` reports
 coverage by tier and by role. A vault is valid when `validate_vault` prints nothing and exits 0.

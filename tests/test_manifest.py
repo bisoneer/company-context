@@ -9,7 +9,7 @@ from tools.validate_vault import validate_vault
 
 S = load_schemas()
 TIER_ORDER = ["core", "recommended", "advanced"]
-SYSTEM_ENTITIES = {"source"}
+SYSTEM_ENTITIES = {"source", "import_report"}
 
 
 def test_shipped_manifest_has_no_errors():
