@@ -17,6 +17,7 @@ elevator_pitch: >-
   pipeline instead of guessing.
 website: https://www.hockeystack.com/
 legal_name: HockeyStack, Inc.
+logo: "https://cdn.prod.website-files.com/66a17be30216c017de34cff2/68c1a6531d896b75bdc84cf2_logo%20light.png"
 founded: '2022'
 profiles:
   - {platform: linkedin, url: "https://www.linkedin.com/company/hockeystack", name: HockeyStack}
@@ -35,6 +36,6 @@ notes: >-
   follows the product description, and a human should pick the approved name. (2) Onboarding: the
   home FAQ says implementation is self-serve, and the pricing page promises hands-on support and
   custom setups on every plan. (3) Time to value: the About page says "No setup", and the FAQ says
-  customer success maps and reconciles the data. Entity data: the LinkedIn page and YouTube channel are the two social links in the home page footer. The founding year is the one Y Combinator's directory lists, and the company's own pages do not state one. There is no X, Facebook or GitHub link on the home page. A Wikipedia and Wikidata search found no entry for the company. Crunchbase and G2 block automated requests, so any listing there is unchecked and left out. Unverifiable marketing claims (best-performing
+  customer success maps and reconciles the data. Entity data: the logo is the one the home page declares in its own JSON-LD. The LinkedIn page and YouTube channel are the two social links in the home page footer. The founding year is the one Y Combinator's directory lists, and the company's own pages do not state one. There is no X, Facebook or GitHub link on the home page. A Wikipedia and Wikidata search found no entry for the company. Crunchbase and G2 block automated requests, so any listing there is unchecked and left out. Unverifiable marketing claims (best-performing
   scoring, customer counts, revenue growth) are left out of every field.
 ---

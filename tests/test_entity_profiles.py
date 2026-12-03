@@ -8,7 +8,7 @@ from tools.validate_vault import validate_vault
 
 S = load_schemas()
 PROPS = S["company"]["properties"]
-CORE = ["legal_name", "founded", "profiles"]
+CORE = ["legal_name", "founded", "profiles", "logo"]
 EXTENDED = ["alternate_names", "identifiers", "contact"]
 
 
@@ -65,6 +65,11 @@ def test_every_platform_named_in_the_question_is_in_the_enum():
         assert platform in PROPS["profiles"]["x-ask"].lower() or platform == "x"
 
 
+def test_logo_takes_a_url_and_rejects_a_path(tmp_path):
+    assert check(tmp_path, logo="https://example.com/logo.png") == []
+    assert check(tmp_path, logo="/assets/logo.png") != []
+
+
 def test_identifiers_and_contact(tmp_path):
     assert check(tmp_path, identifiers=[{"scheme": "duns", "value": "150483782"}]) == []
     assert check(tmp_path, identifiers=[{"scheme": "ssn", "value": "1"}]) != []
@@ -82,4 +87,8 @@ def test_schema_org_profile_fills_from_the_identity_fields(tmp_path):
     for name in ["name", "legalName", "alternateName", "foundingDate", "url", "description"]:
         assert fields[name]["status"] == "filled", name
     assert len(fields["sameAs"]["values"]) == 2
-    assert fields["logo"]["status"] == "unmapped"
+    assert fields["logo"]["status"] == "empty"
+    check(tmp_path, logo="https://example.com/logo.png")
+    out = derive(tmp_path, load_profile("schema-org"), S)
+    fields = {f["tool_field"]: f for t in out["targets"] for f in t["fields"]}
+    assert fields["logo"]["status"] == "filled"

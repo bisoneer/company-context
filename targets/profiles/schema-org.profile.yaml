@@ -16,12 +16,7 @@ targets:
   - {tool_field: description, where: Organization, type: text, required: false, maps_to: [company.description]}
   - {tool_field: foundingDate, where: Organization, type: date, required: false, maps_to: [company.founded]}
   - {tool_field: sameAs, where: Organization, type: list, required: false, maps_to: ["company.profiles[].url"]}
-  - tool_field: logo
-    where: Organization
-    type: url
-    required: false
-    maps_to: []
-    unmapped_reason: Logo files live in the visual identity record, which holds usage rules and no public URL for the schema.org logo.
+  - {tool_field: logo, where: Organization, type: url, required: false, maps_to: [company.logo]}
   - tool_field: address
     where: Organization
     type: postal address

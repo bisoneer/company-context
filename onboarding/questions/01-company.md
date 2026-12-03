@@ -64,6 +64,16 @@ website: https://example.com/sample
 category: Sample text
 ```
 
+### `logo`
+
+**Capture:** A public URL to the primary logo image, one that loads without a login. Matches schema.org logo. The usage rules and other variants belong on the visual identity record.
+
+**Ask:** What is the public URL of the company logo? Use the main version on a plain background, the one the website serves. Check that the link opens the image without a login. Do not paste a file path.
+
+```yaml
+logo: https://example.com/sample
+```
+
 ### `legal_name`
 
 **Capture:** The registered legal name, when it differs from the record name. Matches schema.org legalName.
