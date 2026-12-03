@@ -33,6 +33,20 @@ python -m tools.check_sources VAULT
 coverage by tier and by role. A vault is valid when `validate_vault` prints nothing and exits 0.
 The core tier is done when `completeness --tier core --strict` exits 0.
 
+## Reusing answers
+
+Before you ask about an entity, run `python -m tools.prefill VAULT ENTITY ID`. It lists values the vault already holds for that record's empty fields, with the record each came from. Offer them as yes or no. Do not ask again for what the person confirms.
+
+## Feeding a tool
+
+To fill a tool from the vault, use its profile in `profiles/` and run:
+
+```
+python -m tools.derive VAULT TOOL --target TARGET
+```
+
+The output lists each tool field, the values the vault holds for it with the record each came from, the required fields still empty, and any value that breaks a limit. It uses only approved or live records marked shareable or public. `--include-drafts` and `--include-internal` relax that. Reword the values for the tool yourself. Do not add facts the vault does not hold.
+
 ## Rules
 
 - Tiers: core first (company, offering, icp, persona), then recommended, then advanced. Stop where the person stops.
@@ -50,5 +64,6 @@ The core tier is done when `completeness --tier core --strict` exits 0.
 | `context.yaml` | Entity order, tiers, roles |
 | `questions/` | Generated question bank, one file per entity |
 | `interview/` | The playbook agents follow |
-| `tools/` | Validator, completeness report, question generator, privacy check |
+| `profiles/` | One file per tool: what it accepts and which schema paths fill it |
+| `tools/` | Validator, completeness report, source check, question generator, prefill, tool profile checker, derive, privacy check |
 | `research/` | Vendor research the schemas were derived from |
