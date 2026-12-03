@@ -1,0 +1,51 @@
+# Agent instructions
+
+This repo is structure only: schemas, a question bank and checking tools. It holds no company data.
+Company records live in a separate vault that belongs to the company. Never write a company's
+facts, names or numbers into this repo.
+
+## What you are here to do
+
+Interview a person, fill in their company context as records in their vault, and check the result.
+The records are plain markdown notes with YAML front matter. One schema per entity type sits in `schema/`.
+
+## Steps
+
+1. Read [the interview playbook](interview/README.md) and follow it.
+2. Read `context.yaml`. It lists every entity in the order to collect it, the tier of each, and the roles that own them.
+3. For each entity, read its file in `questions/`. It says what to ask, how to ask it, and shows the shape of an answer.
+4. Write one note per record into the vault, in the folder the schema names.
+5. Run the checks below before you tell the person you are done.
+
+## Checks
+
+Run from the root of this repo. Replace `VAULT` with the path to the company's vault.
+
+```
+python -m tools.validate_vault VAULT
+python -m tools.completeness VAULT --tier core --strict
+```
+
+`validate_vault` fails on bad fields, broken references and unknown owners. `completeness` reports
+coverage by tier and by role. A vault is valid when `validate_vault` prints nothing and exits 0.
+The core tier is done when `completeness --tier core --strict` exits 0.
+
+## Rules
+
+- Tiers: core first (company, offering, icp, persona), then recommended, then advanced. Stop where the person stops.
+- Store anything the person pasted verbatim: prompts, quotes, copy, answers. Do not rewrite it.
+- Never invent a fact, number, quote or citation. If the person does not know, leave the field out.
+- Stats, validations, customer quotes and logo permissions need a citation. No citation, no record.
+- Never overwrite an existing record with a conflicting answer. See the playbook.
+- The person decides what is true. You write it down.
+
+## Layout
+
+| Path | What it holds |
+|---|---|
+| `schema/` | One JSON Schema per entity, plus `common.schema.yaml` for shared definitions |
+| `context.yaml` | Entity order, tiers, roles |
+| `questions/` | Generated question bank, one file per entity |
+| `interview/` | The playbook agents follow |
+| `tools/` | Validator, completeness report, question generator, privacy check |
+| `research/` | Vendor research the schemas were derived from |

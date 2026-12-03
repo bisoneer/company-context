@@ -1,0 +1,272 @@
+# company
+
+Tier: core. Records live in `company/`, one note per record.
+
+What the company is. One record per company or business unit.
+
+Required to save a valid record: `description`, `id`, `name`, `status`, `type`.
+
+## Core fields
+
+### `type`
+
+Required.
+
+**Capture:** Entity type marker.
+
+**Ask:** Do not ask. The agent sets this.
+
+```yaml
+type: company
+```
+
+### `description`
+
+Required.
+
+**Capture:** What the company does, who it serves and what makes it distinct, in a short paragraph.
+
+**Ask:** A short paragraph. Prefer the company's own words.
+
+```yaml
+description: Sample text
+```
+
+### `elevator_pitch`
+
+**Capture:** The company in two or three spoken sentences.
+
+**Ask:** A short paragraph. Prefer the company's own words.
+
+```yaml
+elevator_pitch: Sample text
+```
+
+### `website`
+
+**Capture:** Primary company website.
+
+**Ask:** A short phrase.
+
+```yaml
+website: https://example.com/sample
+```
+
+### `category`
+
+**Capture:** The market category the company names itself in, such as "security analytics platform".
+
+**Ask:** A short phrase.
+
+```yaml
+category: Sample text
+```
+
+### `id`
+
+Required.
+
+**Capture:** Stable slug. Must equal the file name without .md. Other records point at it.
+
+**Ask:** A short phrase.
+
+```yaml
+id: sample-id
+```
+
+### `name`
+
+Required.
+
+**Capture:** Human-readable name of this record.
+
+**Ask:** A short phrase.
+
+```yaml
+name: Sample text
+```
+
+### `status`
+
+Required.
+
+**Capture:** Lifecycle state. Agents write draft. A person moves it to in-review, approved or live. Deprecated records stay for reference.
+
+**Ask:** Pick one: draft, in-review, approved, live, deprecated.
+
+```yaml
+status: draft
+```
+
+## Extended fields
+
+Ask these only when the person has time or the tool needs them.
+
+### `mission`
+
+**Capture:** Why the company exists.
+
+**Ask:** A short paragraph. Prefer the company's own words.
+
+```yaml
+mission: Sample text
+```
+
+### `tagline`
+
+**Capture:** The short public line used under the logo.
+
+**Ask:** A short phrase.
+
+```yaml
+tagline: Sample text
+```
+
+### `boilerplate`
+
+**Capture:** Approved "About us" paragraph, short and long. Store verbatim.
+
+**Ask:** Collect one entry at a time with: .
+
+```yaml
+boilerplate:
+  short: Sample text
+  long: Sample text
+```
+
+### `industries`
+
+**Capture:** Industries the company itself operates in.
+
+**Ask:** One item per line. Keep each item whole.
+
+```yaml
+industries:
+- Sample text
+```
+
+### `strategic_priorities`
+
+**Capture:** What the company is focused on this year, as the go-to-market team understands it.
+
+**Ask:** One item per line. Keep each item whole.
+
+```yaml
+strategic_priorities:
+- Sample text
+```
+
+### `gtm_challenges`
+
+**Capture:** The biggest go-to-market problems the company is working through.
+
+**Ask:** One item per line. Keep each item whole.
+
+```yaml
+gtm_challenges:
+- Sample text
+```
+
+### `sales_model`
+
+**Capture:** Main way the company sells.
+
+**Ask:** Pick one: product-led, sales-led, hybrid, channel, other.
+
+```yaml
+sales_model: product-led
+```
+
+### `regions`
+
+**Capture:** Regions where the company sells or operates.
+
+**Ask:** One item per line. Keep each item whole.
+
+```yaml
+regions:
+- Sample text
+```
+
+### `facts`
+
+**Capture:** Plain facts such as founding year or headcount band. Anything quoted publicly belongs in a stat record with a citation.
+
+**Ask:** Collect one entry at a time with: label (required), value (required).
+
+```yaml
+facts:
+- label: Sample text
+  value: Sample text
+```
+
+### `visibility`
+
+**Capture:** Who may see this record in an exported bundle. internal stays in the company. shareable may go to partners and vendors. public may be published.
+
+**Ask:** Pick one: internal, shareable, public.
+
+```yaml
+visibility: internal
+```
+
+### `origin`
+
+**Capture:** How the record was created. human typed it, agent drafted it from an interview, import came from a document or tool export.
+
+**Ask:** Pick one: human, agent, import.
+
+```yaml
+origin: human
+```
+
+### `owner`
+
+**Capture:** Role id that owns this record, from the roles list in context.yaml. Not a person.
+
+**Ask:** Give the id of each `None` record. Create it first if it does not exist.
+
+```yaml
+owner: sample-id
+```
+
+### `answered_by`
+
+**Capture:** Who supplied the answers, as free text. Filled in by the agent from the person it interviewed.
+
+**Ask:** A short phrase.
+
+```yaml
+answered_by: Sample text
+```
+
+### `answered_on`
+
+**Capture:** Date the answers were supplied (YYYY-MM-DD).
+
+**Ask:** Format YYYY-MM-DD.
+
+```yaml
+answered_on: '2026-01-01'
+```
+
+### `sources`
+
+**Capture:** Source records this record was built from. Required in practice when origin is import.
+
+**Ask:** Give the id of each `source` record. Create it first if it does not exist.
+
+```yaml
+sources:
+- sample-source
+```
+
+### `notes`
+
+**Capture:** Free-text notes, open questions, or a conflict a second contributor raised.
+
+**Ask:** A short paragraph. Prefer the company's own words.
+
+```yaml
+notes: Sample text
+```
