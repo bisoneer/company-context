@@ -13,7 +13,7 @@ import yaml
 
 from tools.check_sources import read_all
 from tools.derive import hold_reason
-from tools.schema_lib import FRONTMATTER, load_schemas, load_yaml
+from tools.schema_lib import FRONTMATTER, iter_refs, load_schemas, load_yaml
 
 AUDIENCE = {
     "public": {"public"},
@@ -130,6 +130,8 @@ def bullets_bold(rows, label, note):
 
 OKF_SKIP = {"source", "import_report"}
 CONCEPT_SKIP = {"type", "id", "name", "status", "visibility", "origin", "sources", "answered_by", "answered_on"}
+RESERVED_NAMES = {"index", "log"}
+DRAFT_STATES = {"draft", "in-review"}
 DESCRIPTION_KEYS = ("description", "summary", "value_proposition", "question")
 
 
@@ -145,7 +147,27 @@ def render_value(value):
     return str(value).strip()
 
 
-def okf_concept(data, sources):
+def okf_path(schemas, type_, id_):
+    """Bundle path of a record. An id that OKF reserves for index and log files gets a suffix."""
+    name = f"{id_}-record" if id_ in RESERVED_NAMES else id_
+    return f"{schemas[type_]['x-dir']}/{name}.md"
+
+
+def okf_links(data, schema, known, own):
+    """Markdown links to the bundle records this record points at.
+
+    known maps (entity, id) to (path, title). Targets outside the bundle are left out, so a link
+    never names a record the audience filter held back."""
+    seen, links = set(), []
+    for target, id_ in iter_refs(schema, data, schema):
+        rel, title = known.get((target, id_), (None, None))
+        if rel and rel != own and rel not in seen:
+            seen.add(rel)
+            links.append(f"- [{title}](/{rel})")
+    return links
+
+
+def okf_concept(data, sources, links=(), notes=True):
     """Return (frontmatter dict, markdown text) for one record."""
     title = data.get("name") or data["id"]
     front = {"type": type_title(data["type"]), "title": title}
@@ -155,6 +177,8 @@ def okf_concept(data, sources):
     resource = data.get("website") or data.get("url")
     if resource:
         front["resource"] = resource
+    if data.get("status") in DRAFT_STATES:
+        front["status"] = "draft"
     front["tags"] = [data["type"]]
     cited = [sources[s] for s in data.get("sources", []) if s in sources]
     if cited:
@@ -162,27 +186,35 @@ def okf_concept(data, sources):
     front["x-company-context-id"] = data["id"]
     body = [f"# {title}", ""]
     for key, value in data.items():
-        if key not in CONCEPT_SKIP and value not in (None, "", [], {}):
-            body += [f"## {key.replace('_', ' ').title()}", "", render_value(value), ""]
+        if key in CONCEPT_SKIP or value in (None, "", [], {}) or (key == "notes" and not notes):
+            continue
+        body += [f"## {key.replace('_', ' ').title()}", "", render_value(value), ""]
+    if links:
+        body += ["## Related", "", *links, ""]
     dump = yaml.safe_dump(front, sort_keys=False, allow_unicode=True)
     return front, f"---\n{dump}---\n\n" + "\n".join(body).rstrip("\n") + "\n"
 
 
-def write_okf(usable, schemas, out, today):
-    """Write an OKF v0.3 bundle. Return the relative paths written."""
+def write_okf(usable, schemas, out, today, audience="public"):
+    """Write an OKF v0.3 bundle. Return the relative paths written.
+
+    Notes hold open questions and conflicts, so only the internal audience gets them."""
     out = pathlib.Path(out)
     if out.exists() and any(out.iterdir()):
         raise ValueError(f"{out} is not empty")
     co = company_of(usable)
     sources = {s["id"]: s for s in usable.get("source", [])}
+    known = {(t, d["id"]): (okf_path(schemas, t, d["id"]), d.get("name") or d["id"])
+             for t, rows in usable.items() if t not in OKF_SKIP for d in rows}
     written, index = [], []
     for type_, rows in sorted(usable.items()):
         if type_ in OKF_SKIP:
             continue
         entries = []
         for data in rows:
-            rel = f"{schemas[type_]['x-dir']}/{data['id']}.md"
-            front, text = okf_concept(data, sources)
+            rel = okf_path(schemas, type_, data["id"])
+            links = okf_links(data, schemas[type_], known, rel)
+            front, text = okf_concept(data, sources, links, audience == "internal")
             (out / rel).parent.mkdir(parents=True, exist_ok=True)
             (out / rel).write_text(text)
             written.append(rel)
@@ -262,7 +294,7 @@ def main(argv):
     skipped = []
     try:
         if args.command == "okf":
-            write_okf(usable, load_schemas(), args.out, today)
+            write_okf(usable, load_schemas(), args.out, today, args.audience)
             errors = okf_errors(args.out)
             for error in errors:
                 print(f"bundle error: {error}", file=sys.stderr)

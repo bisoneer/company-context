@@ -152,6 +152,62 @@ def test_write_okf_makes_conformant_bundle(tmp_path):
     assert "- Propane" in forge
 
 
+def okf_write(tmp_path, audience="internal", include_drafts=True):
+    usable = exports.collect(tmp_path / "v", SCHEMAS, audience, include_drafts)[0]
+    out = tmp_path / "bundle"
+    exports.write_okf(usable, SCHEMAS, out, datetime.date(2026, 12, 2), audience)
+    return out
+
+
+def test_okf_reserved_ids_do_not_become_index_or_log_files(tmp_path):
+    put(tmp_path / "v", "company", "acme", description="d")
+    offer(tmp_path / "v", "index")
+    offer(tmp_path / "v", "log")
+    out = okf_write(tmp_path)
+    assert not (out / "offerings" / "index.md").exists()
+    assert not (out / "offerings" / "log.md").exists()
+    assert (out / "offerings" / "index-record.md").exists()
+    assert (out / "offerings" / "log-record.md").exists()
+    assert "(offerings/log-record.md)" in (out / "index.md").read_text()
+    assert exports.okf_errors(out) == []
+
+
+def test_okf_marks_drafts_and_leaves_approved_as_default(tmp_path):
+    put(tmp_path / "v", "company", "acme", description="d")
+    offer(tmp_path / "v", "rough", status="draft")
+    offer(tmp_path / "v", "firm", status="approved")
+    out = okf_write(tmp_path)
+    assert "status: draft\n" in (out / "offerings" / "rough.md").read_text()
+    assert "status:" not in (out / "offerings" / "firm.md").read_text()
+
+
+def okf_write_at(tmp_path, audience, name):
+    usable = exports.collect(tmp_path / "v", SCHEMAS, audience, True)[0]
+    out = tmp_path / name
+    exports.write_okf(usable, SCHEMAS, out, datetime.date(2026, 12, 2), audience)
+    return out / "offerings" / "anvil.md"
+
+
+def test_okf_notes_only_reach_the_internal_audience(tmp_path):
+    put(tmp_path / "v", "company", "acme", description="d")
+    offer(tmp_path / "v", "anvil", notes="Pricing unknown. Ask Sam.", visibility="public")
+    internal = okf_write_at(tmp_path, "internal", "internal-bundle")
+    public = okf_write_at(tmp_path, "public", "public-bundle")
+    assert "Ask Sam" in internal.read_text()
+    assert "Ask Sam" not in public.read_text()
+
+
+def test_okf_links_related_records_in_the_bundle_only(tmp_path):
+    put(tmp_path / "v", "company", "acme", description="d")
+    put(tmp_path / "v", "persona", "smith", name="Smith", summary="s", offerings=["anvil", "hidden"])
+    offer(tmp_path / "v", "anvil", name="Anvil")
+    offer(tmp_path / "v", "hidden", visibility="internal")
+    out = okf_write(tmp_path, "public")
+    text = (out / "personas" / "smith.md").read_text()
+    assert "## Related\n\n- [Anvil](/offerings/anvil.md)\n" in text
+    assert "hidden" not in text.split("## Related")[1]
+
+
 def test_okf_errors_flags_bad_files(tmp_path):
     (tmp_path / "a.md").write_text("no frontmatter\n")
     (tmp_path / "b.md").write_text("---\ntitle: x\n---\n")
