@@ -29,18 +29,36 @@ Each tool words these questions differently, uses its own form, and stores the a
 
 ## Repo layout
 
+The repo and a vault share one grouping: `context-tier-1/` is core, `context-tier-2/` is recommended
+and `context-tier-3/` is advanced. The schema and the question bank use it too, so an entity sits in
+the same tier folder everywhere. The loader refuses a schema in the wrong tier folder.
+
 ```
 company-context/
-  onboarding/       how a company's context gets collected
-    interview/        the playbook an agent follows to interview a person
-    questions/        the generated question bank, one file per entity
-  schema/           one schema per entity: the structure the context is written in
-  context.yaml      entity order, tiers and roles
-  targets/          the tools a vault feeds
-    profiles/         what each tool accepts and which schema paths fill it
-    research/         the vendor research the profiles came from
-  examples/         a worked example vault, also a test fixture
-  tools/            validator, completeness, prefill, derive and the other checks
+  README.md           what this is and how it is laid out
+  AGENTS.md           the entry point an agent reads first
+  context.yaml        entity order, tiers and roles
+  LICENSE
+  onboarding/         how a company's context gets collected
+    interview/          the playbook an agent follows to interview a person
+    questions/          the generated question bank, one file per entity
+      context-tier-1/
+      context-tier-2/
+      context-tier-3/
+  schema/             one schema per entity: the structure the context is written in
+    common.schema.yaml  definitions shared by every schema
+    context-tier-1/
+    context-tier-2/
+    context-tier-3/
+  targets/            the tools a vault feeds
+    profiles/           what each tool accepts and which schema paths fill it
+    research/           the vendor research the profiles came from
+  examples/           a worked example vault, also a test fixture
+    hockeystack/        context-tier-1/ and context-tier-3/ as a vault has them
+  tools/              validator, completeness, prefill, derive and the other checks
+  tests/              the test suite
+  hooks/              the pre-commit privacy hook
+  .github/            CI
 ```
 
 ## Vault layout

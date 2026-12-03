@@ -1,6 +1,6 @@
 # Questions
 
-One file per entity, in the order a company should fill them in. Generated from `schema/` and
+One file per entity, in the order a company should fill them in. Generated from `schema/context-tier-N/` and
 `context.yaml`. Do not edit by hand.
 
 Regenerate after a schema change:

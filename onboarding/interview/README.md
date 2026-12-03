@@ -23,7 +23,7 @@ See [import](import.md) for how to treat each kind of material.
 
 ## 3. Interview in tier order
 
-Go through `context.yaml` top to bottom. For each entity, open its file in `questions/`.
+Go through `context.yaml` top to bottom. For each entity, open its file in `questions/context-tier-N/`.
 
 - Core fields first. Extended fields only when the person has time or a tool needs them.
 - Ask one thing at a time. Use the person's own words.

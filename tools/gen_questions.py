@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the question bank (onboarding/questions/NN-entity.md) from the schemas and context.yaml.
+"""Build the question bank (onboarding/questions/context-tier-N/NN-entity.md) from the schemas and context.yaml.
 
 Usage: python -m tools.gen_questions [--out DIR] [--check]
 Writes one file per entity, in manifest order. --check writes nothing and exits 1 when the
@@ -14,7 +14,7 @@ import yaml
 
 from tools.manifest import load_manifest
 from tools.sample import gen
-from tools.schema_lib import ROOT, load_schemas, record_dir, resolve
+from tools.schema_lib import ROOT, load_schemas, record_dir, resolve, tier_dir
 
 GENERATED = re.compile(r"^\d\d-.+\.md$")
 
@@ -109,7 +109,7 @@ def render(schemas, manifest):
     files = {}
     for index, entity in enumerate(manifest["entities"], 1):
         name = entity["name"]
-        files[f"{index:02d}-{name.replace('_', '-')}.md"] = entity_file(name, schemas[name])
+        files[f"{tier_dir(schemas[name])}/{index:02d}-{name.replace('_', '-')}.md"] = entity_file(name, schemas[name])
     return files
 
 
@@ -123,9 +123,10 @@ def stale(out, files):
             problems.append(f"missing {name}")
         elif path.read_text() != text:
             problems.append(f"stale {name}")
-    for path in sorted(out.glob("*.md")) if out.exists() else []:
-        if GENERATED.match(path.name) and path.name not in files:
-            problems.append(f"leftover {path.name}")
+    for path in sorted(out.rglob("*.md")) if out.exists() else []:
+        rel = path.relative_to(out).as_posix()
+        if GENERATED.match(path.name) and rel not in files:
+            problems.append(f"leftover {rel}")
     return problems
 
 
@@ -143,6 +144,7 @@ def main(argv):
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(text)
     for problem in problems:
         if problem.startswith("leftover "):

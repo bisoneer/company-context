@@ -29,19 +29,28 @@ def load_yaml(text):
 
 def record_dir(schema):
     """Where an entity's records live in a vault: context-tier-N/<x-dir>, N from x-tier."""
-    return f"context-tier-{TIER_NUMBER[schema['x-tier']]}/{schema['x-dir']}"
+    return f"{tier_dir(schema)}/{schema['x-dir']}"
+
+
+def tier_dir(schema):
+    """The tier folder an entity belongs to, in the repo's schema/ and in a vault: context-tier-N."""
+    return f"context-tier-{TIER_NUMBER[schema['x-tier']]}"
 
 
 def load_schemas(schema_dir=SCHEMA_DIR):
-    """Return {entity title: schema} with common $defs and the shared record fields merged in."""
+    """Return {entity title: schema} with common $defs and the shared record fields merged in.
+
+    Schemas sit in schema/context-tier-N/. A file in the wrong tier folder is an error."""
     schema_dir = pathlib.Path(schema_dir)
     common = load_yaml((schema_dir / COMMON_FILE).read_text())
     base = common.get("record_base", {"required": [], "properties": {}})
     schemas = {}
-    for path in sorted(schema_dir.glob("*.schema.yaml")):
+    for path in sorted(schema_dir.glob("*.schema.yaml")) + sorted(schema_dir.glob("context-tier-*/*.schema.yaml")):
         if path.name == COMMON_FILE:
             continue
         schema = load_yaml(path.read_text())
+        if path.parent.name != tier_dir(schema):
+            raise ValueError(f"{path.relative_to(schema_dir)}: x-tier {schema['x-tier']} belongs in {tier_dir(schema)}/")
         schema["$defs"] = dict(common["$defs"])
         for key, prop in base["properties"].items():
             schema["properties"].setdefault(key, copy.deepcopy(prop))
