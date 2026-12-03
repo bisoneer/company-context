@@ -1,0 +1,37 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: channel
+x-dir: channels
+x-tier: advanced
+description: A route to market the company uses, such as email, paid search or events. One record per channel.
+type: object
+additionalProperties: false
+required: [type, kind, summary]
+properties:
+  type: {const: channel, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  kind:
+    type: string
+    enum: [paid, organic-social, email, events, seo, partner, sales, content, other]
+    description: Type of channel.
+    aliases: [channel_type, category]
+    kind: enum
+    x-tier: core
+  summary:
+    $ref: "#/$defs/text"
+    description: How the company uses this channel and what it is for.
+    aliases: [description, overview, role]
+    kind: prose
+    x-tier: core
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas reached through this channel.
+    aliases: [audiences, buyers]
+    kind: reference
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings promoted through this channel.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

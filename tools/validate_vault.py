@@ -36,6 +36,24 @@ def validate_vault(vault, schemas):
         for target, ref in iter_refs(schema, data, schema):
             if (target, ref) not in known:
                 errors.append(f"{rel}: broken reference {target}:{ref}")
+        errors.extend(binding_errors(rel, data, schema, schemas, known))
+    return errors
+
+
+def binding_errors(rel, data, schema, schemas, known):
+    """Check fields marked x-binding: each {type, id} must name a known entity and an existing record."""
+    errors = []
+    for key, prop in schema["properties"].items():
+        if not prop.get("x-binding"):
+            continue
+        for binding in data.get(key) or []:
+            if not isinstance(binding, dict) or "type" not in binding:
+                continue
+            kind, ref = binding["type"], binding.get("id")
+            if kind not in schemas:
+                errors.append(f"{rel}: {key}: unknown binding type {kind!r}")
+            elif ref is not None and (kind, ref) not in known:
+                errors.append(f"{rel}: broken binding {kind}:{ref}")
     return errors
 
 

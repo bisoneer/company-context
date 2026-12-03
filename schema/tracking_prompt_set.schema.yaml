@@ -1,0 +1,56 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: tracking_prompt_set
+x-dir: tracking-prompt-sets
+x-tier: advanced
+description: Questions a buyer might ask an AI assistant, used by AI-visibility tools to track how the brand shows up. These are search queries, not instructions. For instructions to an AI tool use the prompt entity.
+type: object
+additionalProperties: false
+required: [type, prompts]
+properties:
+  type: {const: tracking_prompt_set, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  prompts:
+    $ref: "#/$defs/text_list"
+    minItems: 1
+    description: The questions to track, one per line.
+    aliases: [queries, questions, tracked_prompts, search_prompts, custom_prompts]
+    kind: list
+    x-tier: core
+  purpose:
+    $ref: "#/$defs/text"
+    description: What this set is meant to measure.
+    aliases: [description, goal, topic]
+    kind: prose
+    x-tier: extended
+  tags:
+    $ref: "#/$defs/text_list"
+    description: Labels for grouping the prompts inside a tool.
+    aliases: [labels, categories, topics]
+    kind: list
+    x-tier: extended
+  regions:
+    $ref: "#/$defs/text_list"
+    description: Locations to run the prompts from.
+    aliases: [locations, countries, geographies]
+    kind: list
+    x-tier: extended
+  competitors:
+    type: array
+    items: {$ref: "#/$defs/competitor_ref"}
+    description: Competitors to compare against in these prompts.
+    aliases: [rivals, compared_with]
+    kind: reference
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the prompts are about.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas whose questions these are.
+    aliases: [audiences, buyers]
+    kind: reference
+    x-tier: extended

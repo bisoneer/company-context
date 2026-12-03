@@ -1,0 +1,60 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: customer_quote
+x-dir: customer-quotes
+x-tier: advanced
+description: A customer statement approved for use. The citation is the evidence that the customer said it and approved it. One record per quote.
+type: object
+additionalProperties: false
+required: [type, quote, speaker_title, citation]
+properties:
+  type: {const: customer_quote, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  quote:
+    $ref: "#/$defs/text"
+    description: The exact words the customer approved. Store verbatim.
+    aliases: [testimonial, statement, text, endorsement]
+    kind: prose
+    x-tier: core
+  speaker_title:
+    $ref: "#/$defs/text"
+    description: The speaker's job title, which is how the quote is attributed.
+    aliases: [title, job_title, attribution, role]
+    kind: text
+    x-tier: core
+  citation:
+    $ref: "#/$defs/citation"
+    description: Evidence of the approval, such as the signed approval email or the published case study.
+    aliases: [approval_evidence, source, proof, reference]
+    kind: citation
+    x-tier: core
+  customer:
+    $ref: "#/$defs/text"
+    description: Customer company name, as it may be shown. Omit when the customer must stay anonymous.
+    aliases: [company, account, organization, logo_name]
+    kind: text
+    x-tier: extended
+  speaker_name:
+    $ref: "#/$defs/text"
+    description: Speaker's name, when they allowed it to be shown.
+    aliases: [name_of_speaker, person, quoted_person]
+    kind: text
+    x-tier: extended
+  approval_ref:
+    $ref: "#/$defs/citation"
+    description: Separate pointer to the approval record when it differs from the citation.
+    aliases: [approval, sign_off, permission]
+    kind: citation
+    x-tier: extended
+  permitted_channels:
+    type: array
+    items: {$ref: "#/$defs/usage_channel"}
+    description: Where the quote may be used. Empty means ask first.
+    aliases: [channels, permitted_uses, allowed_uses, usage]
+    kind: list
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the quote talks about.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

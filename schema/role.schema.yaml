@@ -1,0 +1,29 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: role
+x-dir: roles
+x-tier: advanced
+description: A function inside the company and what it is responsible for, such as product marketing or sales ops. Owners on other records are role ids. One record per role.
+type: object
+additionalProperties: false
+required: [type, responsibilities]
+properties:
+  type: {const: role, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  responsibilities:
+    $ref: "#/$defs/text_list"
+    minItems: 1
+    description: What this role is accountable for.
+    aliases: [owns, duties, accountabilities, scope]
+    kind: list
+    x-tier: core
+  owns:
+    $ref: "#/$defs/text_list"
+    description: Entity types this role owns, such as icp or voice.
+    aliases: [owned_entities, record_types, domains]
+    kind: list
+    x-tier: extended
+  contact:
+    $ref: "#/$defs/text"
+    description: How to reach the role, as free text. A team alias is better than a person.
+    aliases: [contacts, email, channel, slack]
+    kind: text
+    x-tier: extended

@@ -1,0 +1,43 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: messaging_asset
+x-dir: messaging-assets
+x-tier: advanced
+description: Approved copy that exists today, such as an email, ad, script, one-pager or boilerplate block. Tools use these as examples and reusable text.
+type: object
+additionalProperties: false
+required: [type, kind, body]
+properties:
+  type: {const: messaging_asset, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  kind:
+    type: string
+    enum: [email, ad, landing-page, social, sales-script, one-pager, boilerplate, other]
+    description: Form the copy takes.
+    aliases: [asset_type, format, content_type]
+    kind: enum
+    x-tier: core
+  body:
+    $ref: "#/$defs/text"
+    description: The copy itself. Store verbatim.
+    aliases: [copy, text, content, script]
+    kind: prose
+    x-tier: core
+  channel:
+    $ref: "#/$defs/text"
+    description: Where it runs, such as email, paid social or a sales call.
+    aliases: [medium, placement, destination]
+    kind: text
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the copy covers.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas the copy is written for.
+    aliases: [audiences, buyers]
+    kind: reference
+    x-tier: extended

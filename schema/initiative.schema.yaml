@@ -1,0 +1,49 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: initiative
+x-dir: initiatives
+x-tier: advanced
+description: A project or campaign the go-to-market team is working on now. One record per initiative.
+type: object
+additionalProperties: false
+required: [type, objective]
+properties:
+  type: {const: initiative, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  objective:
+    $ref: "#/$defs/text"
+    description: What the initiative is meant to achieve.
+    aliases: [goal, purpose, description, outcome]
+    kind: prose
+    x-tier: core
+  timeframe:
+    $ref: "#/$defs/text"
+    description: When it runs, such as "Q1 2027".
+    aliases: [dates, timeline, window, quarter]
+    kind: text
+    x-tier: core
+  calendar:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [item]
+      properties:
+        date: {$ref: "#/$defs/date"}
+        item: {$ref: "#/$defs/text"}
+    description: Dated milestones, launches or content drops.
+    aliases: [content_calendar, milestones, schedule, plan]
+    kind: structured
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the initiative promotes.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas the initiative targets.
+    aliases: [audiences, buyers]
+    kind: reference
+    x-tier: extended

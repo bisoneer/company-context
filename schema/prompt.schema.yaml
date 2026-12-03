@@ -1,0 +1,79 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: prompt
+x-dir: prompts
+x-tier: advanced
+description: A managed, reusable instruction for an AI tool, such as a design prompt, a writing prompt or an agent brief. The prompt holds instructions only. Brand facts live in other records and are pulled in through context_bindings so they never drift.
+type: object
+additionalProperties: false
+required: [type, purpose, body]
+properties:
+  type: {const: prompt, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  purpose:
+    $ref: "#/$defs/text"
+    description: What the prompt is for and when to use it, in one or two sentences.
+    aliases: [description, use_case, goal, when_to_use]
+    kind: prose
+    x-tier: core
+  body:
+    $ref: "#/$defs/text"
+    description: The prompt text. Use {{variable}} for inputs. Store verbatim when imported.
+    aliases: [prompt, text, instructions, template, content, system_prompt]
+    kind: prose
+    x-tier: core
+  target_tools:
+    $ref: "#/$defs/text_list"
+    description: Tools or models the prompt is written for, such as a design tool or a chat assistant.
+    aliases: [tools, models, works_with, destination]
+    kind: list
+    x-tier: extended
+  inputs:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        description: {$ref: "#/$defs/text"}
+        required: {type: boolean}
+    description: Variables the user fills in before running the prompt.
+    aliases: [variables, parameters, placeholders]
+    kind: structured
+    x-tier: extended
+  context_bindings:
+    type: array
+    x-binding: true
+    items:
+      type: object
+      additionalProperties: false
+      required: [type]
+      anyOf:
+        - required: [id]
+        - required: [selector]
+      properties:
+        type: {$ref: "#/$defs/id"}
+        id: {$ref: "#/$defs/id"}
+        selector: {$ref: "#/$defs/text"}
+        fields: {$ref: "#/$defs/text_list"}
+    description: Records whose content is injected into the prompt at run time. Point at one record by type and id, or at a group with a selector such as status=approved.
+    aliases: [context, references, inject, attachments, knowledge]
+    kind: structured
+    x-tier: extended
+  output_expectations:
+    $ref: "#/$defs/text"
+    description: What a good result looks like, such as format, length and what to avoid.
+    aliases: [expected_output, output_format, success_criteria]
+    kind: prose
+    x-tier: extended
+  examples:
+    $ref: "#/$defs/text_list"
+    description: Sample inputs or outputs that show the intent. Store verbatim.
+    aliases: [samples, few_shot, sample_outputs]
+    kind: list
+    x-tier: extended
+  version:
+    $ref: "#/$defs/text"
+    description: Label for this revision of the prompt, such as "2". Git holds the history.
+    aliases: [revision, release]
+    kind: text
+    x-tier: extended

@@ -1,0 +1,41 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: goal
+x-dir: goals
+x-tier: advanced
+description: A target the go-to-market team is measured against. One record per goal.
+type: object
+additionalProperties: false
+required: [type, statement]
+properties:
+  type: {const: goal, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  statement:
+    $ref: "#/$defs/text"
+    description: The goal in one sentence.
+    aliases: [objective, description, target]
+    kind: prose
+    x-tier: core
+  metric:
+    $ref: "#/$defs/text"
+    description: What is measured, such as qualified pipeline.
+    aliases: [kpi, measure, indicator]
+    kind: text
+    x-tier: extended
+  target:
+    $ref: "#/$defs/text"
+    description: The number to hit, as written.
+    aliases: [target_value, goal_value, threshold]
+    kind: text
+    x-tier: extended
+  timeframe:
+    $ref: "#/$defs/text"
+    description: Period the goal covers.
+    aliases: [period, deadline, quarter]
+    kind: text
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the goal is for.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

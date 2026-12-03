@@ -1,0 +1,36 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: faq
+x-dir: faqs
+x-tier: advanced
+description: A question buyers ask and the approved answer. One record per question.
+type: object
+additionalProperties: false
+required: [type, question, answer]
+properties:
+  type: {const: faq, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  question:
+    $ref: "#/$defs/text"
+    description: The question as a buyer would ask it.
+    aliases: [q, prompt, query]
+    kind: prose
+    x-tier: core
+  answer:
+    $ref: "#/$defs/text"
+    description: The approved answer. Store verbatim.
+    aliases: [a, response, reply]
+    kind: prose
+    x-tier: core
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas who ask this.
+    aliases: [audiences, askers]
+    kind: reference
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the question is about.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

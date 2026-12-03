@@ -1,0 +1,37 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: buying_group
+x-dir: buying-groups
+x-tier: advanced
+description: The set of people who take part in one kind of purchase decision. One record per group.
+type: object
+additionalProperties: false
+required: [type, personas]
+properties:
+  type: {const: buying_group, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  personas:
+    type: array
+    minItems: 1
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas that sit in the group.
+    aliases: [members, roles, contacts, buyers]
+    kind: reference
+    x-tier: core
+  description:
+    $ref: "#/$defs/text"
+    description: Which purchase this group decides and how the decision is made.
+    aliases: [summary, overview, decision_process]
+    kind: prose
+    x-tier: extended
+  group_size:
+    $ref: "#/$defs/text"
+    description: Typical number of people involved, such as "6 to 10".
+    aliases: [size, headcount, committee_size]
+    kind: text
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings this group buys.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended

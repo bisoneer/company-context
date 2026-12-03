@@ -1,0 +1,47 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: logo_permission
+x-dir: logo-permissions
+x-tier: advanced
+description: Approval to show a customer or partner logo. The approval_ref is the evidence. One record per logo.
+type: object
+additionalProperties: false
+required: [type, customer, approval_ref]
+properties:
+  type: {const: logo_permission, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  customer:
+    $ref: "#/$defs/text"
+    description: Whose logo this is.
+    aliases: [company, account, partner, organization]
+    kind: text
+    x-tier: core
+  approval_ref:
+    $ref: "#/$defs/citation"
+    description: Evidence of the approval, such as the signed agreement clause or the approval email.
+    aliases: [approval, permission, evidence, sign_off, source]
+    kind: citation
+    x-tier: core
+  permitted_uses:
+    type: array
+    items: {$ref: "#/$defs/usage_channel"}
+    description: Where the logo may appear. Empty means ask first.
+    aliases: [allowed_uses, channels, usage, scope]
+    kind: list
+    x-tier: core
+  approved_on:
+    $ref: "#/$defs/date"
+    description: Date the approval was given (YYYY-MM-DD).
+    aliases: [approval_date, granted_on, date]
+    kind: date
+    x-tier: extended
+  expires:
+    $ref: "#/$defs/date"
+    description: Date the approval lapses, if it does.
+    aliases: [valid_until, review_by, end_date]
+    kind: date
+    x-tier: extended
+  conditions:
+    $ref: "#/$defs/text"
+    description: Conditions attached to the approval, such as no use next to competitor logos.
+    aliases: [restrictions, terms, limits]
+    kind: prose
+    x-tier: extended

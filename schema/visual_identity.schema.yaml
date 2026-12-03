@@ -1,0 +1,103 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: visual_identity
+x-dir: visual-identity
+x-tier: advanced
+description: How the brand looks. Provide a pasted design prompt (design_brief), the structured design-system fields, or both. At least one of design_brief, color_tokens or type_styles is required.
+type: object
+additionalProperties: false
+required: [type]
+anyOf:
+  - required: [design_brief]
+  - required: [color_tokens]
+  - required: [type_styles]
+properties:
+  type: {const: visual_identity, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  design_brief:
+    $ref: "#/$defs/text"
+    description: The brand's design prompt or brief as free prose, such as the text given to a design tool. Store verbatim. Structured fields are optional when this is present.
+    aliases: [design_prompt, brand_prompt, claude_design_prompt, design_system_prompt, brand_design_brief, style_prompt]
+    kind: prose
+    x-tier: core
+  color_tokens:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, value]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        value: {$ref: "#/$defs/text"}
+        role: {$ref: "#/$defs/text"}
+        usage_notes: {$ref: "#/$defs/text"}
+    description: The color palette, each color with its value and role, such as primary, background or accent.
+    aliases: [colors, palette, color_palette, brand_colors]
+    kind: structured
+    x-tier: core
+  type_styles:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        font: {$ref: "#/$defs/text"}
+        size: {$ref: "#/$defs/text"}
+        weight: {$ref: "#/$defs/text"}
+        usage_notes: {$ref: "#/$defs/text"}
+    description: Type styles such as headings, body and captions, with fonts and usage rules.
+    aliases: [typography, fonts, type_scale, text_styles]
+    kind: structured
+    x-tier: core
+  overview:
+    $ref: "#/$defs/text"
+    description: The visual personality in a short paragraph.
+    aliases: [summary, visual_style, look_and_feel, design_principles]
+    kind: prose
+    x-tier: extended
+  spacing_rules:
+    $ref: "#/$defs/text_list"
+    description: Spacing and grid rules.
+    aliases: [spacing, grid, whitespace]
+    kind: list
+    x-tier: extended
+  layout_rules:
+    $ref: "#/$defs/text_list"
+    description: Layout and component rules, such as page structure, buttons and cards.
+    aliases: [layout, components, ui_patterns, component_rules]
+    kind: list
+    x-tier: extended
+  logo_variants:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        file: {$ref: "#/$defs/text"}
+        min_size: {$ref: "#/$defs/text"}
+        clear_space: {$ref: "#/$defs/text"}
+        backgrounds: {$ref: "#/$defs/text_list"}
+    description: Own logo files and the rules for using each, such as minimum size and clear space.
+    aliases: [logos, logo_files, logo_usage, brand_marks]
+    kind: structured
+    x-tier: extended
+  imagery_style:
+    $ref: "#/$defs/text"
+    description: Photography, illustration and icon style.
+    aliases: [imagery, photography, illustration_style, image_guidelines]
+    kind: prose
+    x-tier: extended
+  dos:
+    $ref: "#/$defs/text_list"
+    description: Things the design should always do.
+    aliases: [do, always, rules_to_follow]
+    kind: list
+    x-tier: extended
+  donts:
+    $ref: "#/$defs/text_list"
+    description: Things the design should never do.
+    aliases: [dont, never, avoid]
+    kind: list
+    x-tier: extended
