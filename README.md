@@ -53,8 +53,7 @@ company-context/
   targets/            the tools a vault feeds
     profiles/           what each tool accepts and which schema paths fill it
     research/           the vendor research the profiles came from
-  examples/           a worked example vault, also a test fixture
-    hockeystack/        context-tier-1/ and context-tier-3/ as a vault has them
+  examples/           worked example vaults, also test fixtures
   tools/              validator, completeness, prefill, derive and the other checks
   tests/              the test suite
   hooks/              the pre-commit privacy hook
