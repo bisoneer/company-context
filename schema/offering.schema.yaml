@@ -90,6 +90,7 @@ properties:
     aliases: [target_personas, buyers, audiences]
     kind: reference
     x-tier: extended
+    x-reuse: ["<-persona.offerings[]"]
   competitors:
     type: array
     items: {$ref: "#/$defs/competitor_ref"}
@@ -97,3 +98,4 @@ properties:
     aliases: [rivals, alternatives, competes_with]
     kind: reference
     x-tier: extended
+    x-reuse: ["<-competitor.offerings[]"]

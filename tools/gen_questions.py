@@ -36,7 +36,8 @@ def item_enum(node, root):
 
 
 def sub_fields(node, root):
-    items = resolve(resolve(node, root).get("items", {}), root)
+    node = resolve(node, root)
+    items = resolve(node.get("items", node), root)
     required = set(items.get("required", []))
     return [f"{k}{' (required)' if k in required else ''}" for k in items.get("properties", {})]
 
@@ -73,7 +74,14 @@ def question(key, prop, schema):
     if "const" in resolved:
         lines += ["**Ask:** Do not ask. The agent sets this.", ""]
     else:
-        lines += [f"**Ask:** {how_to_ask(prop, schema)}", ""]
+        ask = " ".join(prop["x-ask"].split()) if "x-ask" in prop else how_to_ask(prop, schema)
+        lines += [f"**Ask:** {ask}", ""]
+        reuse = prop.get("x-reuse")
+        if reuse:
+            where = ", ".join(f"`{e.removeprefix('<-')}`" + (" (records that point here)" if e.startswith("<-") else "")
+                              for e in reuse)
+            lines += [f"**Check first:** {where}. If the vault already holds an answer, offer it instead of asking. "
+                      "`python -m tools.prefill` lists them.", ""]
     shape = yaml.safe_dump({key: gen(prop, schema)}, sort_keys=False, allow_unicode=True).rstrip()
     lines += ["```yaml", shape, "```", ""]
     return lines

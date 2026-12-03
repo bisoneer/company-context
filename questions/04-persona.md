@@ -160,7 +160,7 @@ objections:
 
 **Capture:** The message angle and tone that lands with this persona.
 
-**Ask:** Collect one entry at a time with: .
+**Ask:** Collect one entry at a time with: angle, tone.
 
 ```yaml
 messaging:
@@ -205,6 +205,8 @@ rank: 1
 **Capture:** Offerings this persona is a target for.
 
 **Ask:** Give the id of each `offering` record. Create it first if it does not exist.
+
+**Check first:** `offering.personas[]` (records that point here). If the vault already holds an answer, offer it instead of asking. `python -m tools.prefill` lists them.
 
 ```yaml
 offerings:

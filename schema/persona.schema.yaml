@@ -100,3 +100,4 @@ properties:
     aliases: [products, solutions]
     kind: reference
     x-tier: extended
+    x-reuse: ["<-offering.personas[]"]

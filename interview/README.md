@@ -34,6 +34,18 @@ Go through `context.yaml` top to bottom. For each entity, open its file in `ques
 
 Stop at the end of the core tier and offer to continue. Many companies stop there.
 
+## Do not ask what the person has already told you
+
+Before you open an entity's questions, mine what you already hold.
+
+- Run `python -m tools.prefill VAULT ENTITY ID`. It lists values other records and fields already hold for this record's empty fields, each with the record it came from.
+- Questions marked **Check first** name the same sources. Look there before you ask.
+- Offer each candidate as a yes or no: "You told me the regions are EMEA and APAC. Same for this set?" Keep only what the person confirms. Do not ask again for a confirmed value.
+- Reuse answers from this conversation too. If a pasted deck or an earlier answer already covers a field, fill it and read it back instead of asking.
+- Copy values exactly. A reused value keeps the citation of its source. Never write a reused value as a new fact with no source.
+- A candidate from a `draft` or `in-review` record is still only a draft. Say so when you offer it.
+- Ask the question when nothing is held. Do not guess.
+
 ## 4. Read back what you wrote
 
 After each entity, read the record back in plain words and ask if it is right.

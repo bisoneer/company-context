@@ -33,6 +33,7 @@ properties:
     aliases: [locations, countries, geographies]
     kind: list
     x-tier: extended
+    x-reuse: ["company.regions[]"]
   competitors:
     type: array
     items: {$ref: "#/$defs/competitor_ref"}

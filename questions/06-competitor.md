@@ -178,6 +178,8 @@ feature_comparison:
 
 **Ask:** Give the id of each `offering` record. Create it first if it does not exist.
 
+**Check first:** `offering.competitors[]` (records that point here). If the vault already holds an answer, offer it instead of asking. `python -m tools.prefill` lists them.
+
 ```yaml
 offerings:
 - sample-offering

@@ -53,7 +53,7 @@ segments:
 
 **Capture:** Company-level attributes of a good fit across all segments.
 
-**Ask:** Collect one entry at a time with: .
+**Ask:** Collect one entry at a time with: employee_range, revenue_range, industries, geographies, company_types.
 
 ```yaml
 firmographics:

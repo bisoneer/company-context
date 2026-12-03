@@ -28,6 +28,8 @@ Required.
 
 **Ask:** A short paragraph. Prefer the company's own words.
 
+**Check first:** `company.boilerplate.long`. If the vault already holds an answer, offer it instead of asking. `python -m tools.prefill` lists them.
+
 ```yaml
 description: Sample text
 ```
@@ -126,7 +128,7 @@ tagline: Sample text
 
 **Capture:** Approved "About us" paragraph, short and long. Store verbatim.
 
-**Ask:** Collect one entry at a time with: .
+**Ask:** Do you have an approved "About us" boilerplate, the standard paragraph that closes press releases or sits on LinkedIn and in the website footer? Ask for the short version (one or two sentences) and the long version (a full paragraph). Take both verbatim. If there is only one, record it and leave the other empty. Then ask whether there is standard legal boilerplate (disclaimers, forward-looking statements, a copyright line) and put that in the voice record's disclaimers. Other approved reusable copy blocks become messaging_asset records of kind boilerplate.
 
 ```yaml
 boilerplate:
@@ -139,6 +141,8 @@ boilerplate:
 **Capture:** Industries the company itself operates in.
 
 **Ask:** One item per line. Keep each item whole.
+
+**Check first:** `icp.firmographics.industries[]`. If the vault already holds an answer, offer it instead of asking. `python -m tools.prefill` lists them.
 
 ```yaml
 industries:

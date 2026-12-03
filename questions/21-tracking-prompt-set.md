@@ -100,6 +100,8 @@ tags:
 
 **Ask:** One item per line. Keep each item whole.
 
+**Check first:** `company.regions[]`. If the vault already holds an answer, offer it instead of asking. `python -m tools.prefill` lists them.
+
 ```yaml
 regions:
 - Sample text

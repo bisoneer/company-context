@@ -166,7 +166,7 @@ use_cases:
 
 **Capture:** How it is priced and packaged. Describe the model, not a confidential price list.
 
-**Ask:** Collect one entry at a time with: .
+**Ask:** Collect one entry at a time with: model, summary, trial.
 
 ```yaml
 pricing:
@@ -181,6 +181,8 @@ pricing:
 
 **Ask:** Give the id of each `persona` record. Create it first if it does not exist.
 
+**Check first:** `persona.offerings[]` (records that point here). If the vault already holds an answer, offer it instead of asking. `python -m tools.prefill` lists them.
+
 ```yaml
 personas:
 - sample-persona
@@ -191,6 +193,8 @@ personas:
 **Capture:** Competitors this offering is most often compared with.
 
 **Ask:** Give the id of each `competitor` record. Create it first if it does not exist.
+
+**Check first:** `competitor.offerings[]` (records that point here). If the vault already holds an answer, offer it instead of asking. `python -m tools.prefill` lists them.
 
 ```yaml
 competitors:

@@ -84,6 +84,7 @@ properties:
     aliases: [competes_with, products, our_products]
     kind: reference
     x-tier: extended
+    x-reuse: ["<-offering.competitors[]"]
   rank:
     $ref: "#/$defs/rank"
     description: Priority order among competitors. 1 is the one met most often.
