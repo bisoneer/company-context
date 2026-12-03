@@ -50,6 +50,7 @@ company-context/
     context-tier-1/
     context-tier-2/
     context-tier-3/
+  skills/             agent skills: setup, intake, transpose and exports
   targets/            the tools a vault feeds
     profiles/           what each tool accepts and which schema paths fill it
     research/           the vendor research the profiles came from
@@ -84,26 +85,20 @@ note, linked by id. A fact lives in exactly one note.
 
 This map is what lets one vault feed many tools, and it is how new tools get added.
 
-## Porting skills
+## Skills
 
-One skill per target tool, each reading the same vault:
+Four skills in `skills/` drive this repo from a conversation. Each is one `SKILL.md` that loads in Claude, Hermes or any agent that reads the format.
 
-| Target | Status |
+| Skill | What it does |
 |---|---|
-| ZoomInfo | planned |
-| HockeyStack | planned |
-| Profound | planned |
-| Claude | planned (agent context) |
-| Grok | planned (agent context) |
-| Hermes | planned (agent context) |
-| Others | added as the question map grows |
+| `company-context-setup` | Clones this repo over HTTPS, installs the tools, runs the tests, links the skills and makes a vault folder outside the repo. |
+| `company-context-intake` | Takes your home page, docs, comparisons, FAQs, decks, messaging and social links. Drafts as much of the vault as it can and hands it to you to approve and edit. Conflicts go to review. |
+| `company-context-transpose` | Loads the vault into any tool. The agent learns what the tool accepts, maps it to the schema, and builds `transpose/<tool>/` with every value fitted to the tool's limits. No tool is built in. |
+| `company-context-exports` | Writes `llms.txt`, an AI-instructions file or an OKF bundle with `python -m tools.exports`. |
 
-Each skill should:
+Install by linking a skill folder into your agent's skills directory, for example `ln -s "$PWD/skills/company-context-intake" ~/.claude/skills/company-context-intake`.
 
-- map vault notes to the tool's intake fields
-- report which fields the vault can't answer yet
-- never invent an answer to fill a gap
-- output the result in the format the tool accepts: a paste-ready document, a CSV, or an API payload where one exists
+Transpose output lands beside your vault, never inside it and never in this repo. It can hold internal data.
 
 ## Agent context output
 
