@@ -12,7 +12,7 @@ TIER_NUMBER = {"core": 1, "recommended": 2, "advanced": 3}
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
 TIMESTAMP_TAG = "tag:yaml.org,2002:timestamp"
 # Folders in a vault that hold files, not records. Validators skip them.
-RESERVED_DIRS = ("sources/raw", "transpose", "export")
+RESERVED_DIRS = ("sources/raw", "transpose", "export", "skills")
 
 
 class NoDateLoader(yaml.SafeLoader):

@@ -110,3 +110,18 @@ def test_okf_goes_to_the_audience_folder(tmp_path):
     assert (tmp_path / "export" / "internal" / "okf").is_dir()
     with pytest.raises(SystemExit):
         exports.main(["okf", str(tmp_path), "--audience", "shareable"])
+
+
+def test_every_company_gets_a_skills_collection_folder(tmp_path):
+    scaffold.scaffold(tmp_path)
+    assert (tmp_path / "skills" / f"{tmp_path.name}-skills.md").exists()
+    assert (tmp_path / "skills" / "skill-name" / f"{tmp_path.name}-skills-skill-name.md").exists()
+
+
+def test_skill_files_are_not_records(tmp_path):
+    scaffold.scaffold(tmp_path)
+    skill = tmp_path / "skills" / "write-in-our-voice"
+    skill.mkdir()
+    (skill / "SKILL.md").write_text("---\nname: write-in-our-voice\ndescription: Use when writing.\n---\nSteps.\n")
+    assert not vault_notes(tmp_path)
+    assert validate_vault.main(["validate_vault", str(tmp_path)]) == 0

@@ -2,8 +2,8 @@
 """Create the empty folder tree for one company's context.
 
 Usage: python -m tools.scaffold <dir>
-Makes <dir>/sources/raw, one folder per entity under context-tier-1/2/3, transpose/ and
-export/public + export/internal. The folder name is the company slug. Every folder gets a hub
+Makes <dir>/sources/raw, one folder per entity under context-tier-1/2/3, skills/, transpose/
+and export/public + export/internal. The folder name is the company slug. Every folder gets a hub
 note, <slug>-<folder>.md, that says what goes there and links up and down. The slug is in each
 name so several companies can sit in one Obsidian vault and every [[link]] still resolves.
 Hubs come from the schema, so the tree always matches the schema. Existing files are kept.
@@ -15,6 +15,7 @@ import sys
 from tools.schema_lib import TIER_NUMBER, load_schemas, record_dir, tier_dir
 
 TOOL_PLACEHOLDER = "transpose/tool-name"
+SKILL_PLACEHOLDER = "skills/skill-name"
 
 FIXED = {
     "sources": ("Raw intake material. `raw/` holds each file exactly as received (PDF, HTML, "
@@ -28,6 +29,15 @@ FIXED = {
     TOOL_PLACEHOLDER: ("Placeholder for one tool's output: a `<target>.json` per target (edit "
                        "`final` there), a `<target>.md` to read and paste from, and a hub note "
                        "with the tally. Replace `tool-name` with the tool, for example `profound`."),
+    "skills": ("This company's skill collection. One folder per skill, each with a `SKILL.md` "
+               "that an agent loads to do one job the way this company does it, for example "
+               "writing in its voice or answering a competitor question. A skill points at the "
+               "records it draws on and never copies them. Nothing here is read as a record."),
+    SKILL_PLACEHOLDER: ("Placeholder for one skill: `SKILL.md` (a `name`, a `description` that says "
+                        "when to use it, then the steps) and any `references/` it needs. Replace "
+                        "`skill-name` with the skill, for example `write-in-our-voice`. A skill that "
+                        "draws on internal records or `private_fields` is internal. Keep it out of "
+                        "anything public."),
     "export": ("Finished exports of this company's context. `public/` holds what is cleared for "
                "the public. `internal/` holds an internal-only bundle. Nothing here is read as a "
                "record."),
