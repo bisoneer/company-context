@@ -11,6 +11,8 @@ COMMON_FILE = "common.schema.yaml"
 TIER_NUMBER = {"core": 1, "recommended": 2, "advanced": 3}
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n?", re.S)
 TIMESTAMP_TAG = "tag:yaml.org,2002:timestamp"
+# Folders in a vault that hold files, not records. Validators skip them.
+RESERVED_DIRS = ("sources/raw", "transpose", "export")
 
 
 class NoDateLoader(yaml.SafeLoader):
@@ -28,8 +30,31 @@ def load_yaml(text):
 
 
 def record_dir(schema):
-    """Where an entity's records live in a vault: context-tier-N/<x-dir>, N from x-tier."""
+    """Where an entity's records live in a vault: context-tier-N/<x-dir>, N from x-tier.
+
+    An entity with x-root: true lives straight under the vault, as <x-dir>."""
+    if schema.get("x-root"):
+        return schema["x-dir"]
     return f"{tier_dir(schema)}/{schema['x-dir']}"
+
+
+def vault_notes(vault):
+    """Every .md file in a vault that could be a record, sorted. Skips RESERVED_DIRS."""
+    vault = pathlib.Path(vault)
+    reserved = [pathlib.PurePosixPath(d).parts for d in RESERVED_DIRS]
+    notes = []
+    for path in sorted(vault.rglob("*.md")):
+        parts = path.relative_to(vault).parts
+        if not any(parts[:len(r)] == r for r in reserved):
+            notes.append(path)
+    return notes
+
+
+def inside_vault_records(vault, out):
+    """True when out sits in a vault folder the validators read. Reserved folders are safe."""
+    rel = pathlib.Path(out).resolve().relative_to(pathlib.Path(vault).resolve()).parts
+    reserved = [pathlib.PurePosixPath(d).parts for d in RESERVED_DIRS]
+    return not any(rel[:len(r)] == r for r in reserved)
 
 
 def tier_dir(schema):

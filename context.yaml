@@ -21,7 +21,7 @@ entities:
   - {name: journey, tier: recommended}
   - {name: prompt, tier: advanced}
   - {name: visual_identity, tier: advanced}
-  - {name: customer_quote, tier: advanced}
+  - {name: quote, tier: advanced}
   - {name: logo_permission, tier: advanced}
   - {name: buying_group, tier: advanced}
   - {name: initiative, tier: advanced}
@@ -33,10 +33,11 @@ entities:
   - {name: faq, tier: advanced}
   - {name: source, tier: advanced}
   - {name: import_report, tier: advanced}
+  - {name: report, tier: advanced}
 roles:
   - id: product-marketing
     name: Product marketing
-    owns: [offering, positioning, competitor, persona, icp, stat, validation, faq]
+    owns: [offering, positioning, competitor, persona, icp, stat, validation, faq, report]
   - id: sales-ops
     name: Sales operations
     owns: [icp, buying_trigger, offer, buying_group, intent_topic, journey]
@@ -45,7 +46,7 @@ roles:
     owns: [voice, visual_identity, glossary, prompt, messaging_asset, tracking_prompt_set, channel]
   - id: legal-comms
     name: Legal and communications
-    owns: [customer_quote, logo_permission, rule]
+    owns: [quote, logo_permission, rule]
   - id: gtm-leadership
     name: Go-to-market leadership
     owns: [company, goal, initiative, role]

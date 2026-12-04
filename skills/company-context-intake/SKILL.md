@@ -31,6 +31,8 @@ Tell them to say "that's all" when done. Ask who may see what they share, once. 
 
 ## Step 2: Read it all and save sources
 
+Put each original file in `<vault>/sources/raw/` exactly as received. Write one `src-<id>.md` note per file or link in `<vault>/sources/`. Reports you build later (competitive analysis, last-30-days scans) go in `context-tier-3/reports/` as `report` records.
+
 Source `kind` is one of `link`, `pdf`, `doc`, `tool-export`, `prompt-export`. For each item:
 
 - **Link.** Fetch it with your page-fetch tool. Write a source record: id `src-<slug>`, `kind: link`, `location` the URL, `retrieved` today, `hash` the sha256 of the fetched text, `summary` one sentence, `status: draft`. Put the fetched text in the note body.
@@ -50,7 +52,7 @@ Read the schema for an entity before you draft it. Use only fields it defines. D
 | Technical docs, help center | `offering` details, `glossary`, `company.help_docs_url` |
 | Competitive comparisons | `competitor` (with `feature_comparison`), `positioning` |
 | FAQs | `faq` (one per question), `company.faq_url` when one page holds them all |
-| Pitch decks | `positioning`, `icp`, `persona`, `stat`, `customer_quote`, `messaging_asset`, `offering` |
+| Pitch decks | `positioning`, `icp`, `persona`, `stat`, `quote`, `messaging_asset`, `offering` |
 | Legal or policy pages, compliance docs, sales playbooks | `rule` |
 | Pricing page, promo pages, campaign landing pages | `offer` (trial, demo, audit, discount, gated content), `offering.pricing` |
 | Messaging docs, boilerplate, press | `voice`, `messaging_asset`, `positioning`, `glossary` |

@@ -1,10 +1,10 @@
-# customer_quote
+# quote
 
-Tier: advanced. Records live in `context-tier-3/customer-quotes/`, one note per record.
+Tier: advanced. Records live in `context-tier-3/quotes/`, one note per record.
 
-A customer statement approved for use. The citation is the evidence that the customer said it and approved it. One record per quote.
+A statement about the company from a customer, the press, an analyst or a partner. The citation is the evidence that the speaker said it, and for customers that they approved its use. One record per quote.
 
-Required to save a valid record: `citation`, `id`, `name`, `quote`, `speaker_title`, `status`, `type`.
+Required to save a valid record: `citation`, `id`, `kind`, `name`, `quote`, `status`, `type`.
 
 ## Core fields
 
@@ -17,31 +17,31 @@ Required.
 **Ask:** Do not ask. The agent sets this.
 
 ```yaml
-type: customer_quote
+type: quote
+```
+
+### `kind`
+
+Required.
+
+**Capture:** Who said it. customer quotes need approval before use. media and analyst quotes are published, so the citation is the article or report.
+
+**Ask:** Pick one: customer, media, analyst, partner, other.
+
+```yaml
+kind: customer
 ```
 
 ### `quote`
 
 Required.
 
-**Capture:** The exact words the customer approved. Store verbatim.
+**Capture:** The exact words said. Store verbatim.
 
 **Ask:** A short paragraph. Prefer the company's own words.
 
 ```yaml
 quote: Sample text
-```
-
-### `speaker_title`
-
-Required.
-
-**Capture:** The speaker's job title, which is how the quote is attributed.
-
-**Ask:** A short phrase.
-
-```yaml
-speaker_title: Sample text
 ```
 
 ### `citation`
@@ -100,6 +100,26 @@ status: draft
 ## Extended fields
 
 Ask these only when the person has time or the tool needs them.
+
+### `speaker_title`
+
+**Capture:** The speaker's job title, which is how a customer quote is attributed.
+
+**Ask:** A short phrase.
+
+```yaml
+speaker_title: Sample text
+```
+
+### `publication`
+
+**Capture:** Outlet or firm that published a media or analyst quote.
+
+**Ask:** A short phrase.
+
+```yaml
+publication: Sample text
+```
 
 ### `customer`
 

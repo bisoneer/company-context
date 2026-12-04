@@ -48,7 +48,7 @@ def test_human_and_agent_records_need_no_source(tmp_path):
 
 def test_unused_source_is_a_warning(tmp_path):
     _, warnings = check_sources(vault(tmp_path), S)
-    assert warnings == ["context-tier-3/sources/sample-source.md: no record cites this source"]
+    assert warnings == ["sources/sample-source.md: no record cites this source"]
 
 
 def test_a_source_cited_in_a_citation_is_used(tmp_path):

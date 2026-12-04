@@ -27,7 +27,7 @@ SOURCE = """
 
 
 def test_valid_source_and_record_that_cites_it(tmp_path):
-    put(tmp_path, "context-tier-3/sources/positioning-deck.md", SOURCE)
+    put(tmp_path, "sources/positioning-deck.md", SOURCE)
     put(tmp_path, "context-tier-1/personas/buyer.md", """
         ---
         type: persona
@@ -59,7 +59,7 @@ def test_record_citing_unknown_source_is_a_broken_reference(tmp_path):
 
 
 def test_source_kind_must_be_known(tmp_path):
-    put(tmp_path, "context-tier-3/sources/positioning-deck.md", SOURCE.replace("kind: pdf", "kind: carrier-pigeon"))
+    put(tmp_path, "sources/positioning-deck.md", SOURCE.replace("kind: pdf", "kind: carrier-pigeon"))
     assert any("carrier-pigeon" in e for e in validate_vault(tmp_path, S))
 
 

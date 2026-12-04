@@ -14,14 +14,14 @@ import argparse
 import pathlib
 import sys
 
-from tools.schema_lib import iter_refs, load_schemas, parse_note
+from tools.schema_lib import iter_refs, load_schemas, parse_note, vault_notes
 
 
 def read_all(vault, schemas):
     """Every parsable record as (relative path, data), deprecated ones included."""
     vault = pathlib.Path(vault)
     records = []
-    for path in sorted(vault.rglob("*.md")):
+    for path in vault_notes(vault):
         if path.name == "README.md":
             continue
         data, _ = parse_note(path)

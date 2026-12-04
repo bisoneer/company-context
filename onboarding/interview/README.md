@@ -29,7 +29,7 @@ Go through `context.yaml` top to bottom. For each entity, open its file in `ques
 - Ask one thing at a time. Use the person's own words.
 - Offer the choices when a field is an enum. Do not make people guess a value.
 - When a field refers to another record, create that record first or ask for its id.
-- Stats, validations, customer quotes and logo permissions need a citation. Ask where it is documented. If there is none, do not write the record.
+- Stats, validations, quotes and logo permissions need a citation. Ask where it is documented. If there is none, do not write the record.
 - A pasted design prompt goes into `visual_identity.design_brief` verbatim. The structured design fields are optional.
 
 Stop at the end of the core tier and offer to continue. Many companies stop there.

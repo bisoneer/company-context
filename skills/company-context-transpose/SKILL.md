@@ -30,7 +30,7 @@ Write `transpose/<tool>/sources.md`: each source (URL, file or "screenshot from 
 
 ## Write the profile
 
-Write `transpose/<tool>/profile.yaml`. Its shape is `targets/profiles/profile.schema.yaml`, explained in `targets/profiles/README.md`.
+Write `<vault>/transpose/<tool>/profile.yaml`. Its shape is `targets/profiles/profile.schema.yaml`, explained in `targets/profiles/README.md`.
 
 - Top level: `tool`, `category` (`abm`, `ai-visibility`, `attribution`, `enrichment`, `workspace`, `seo`, `agent` or `other`), `research: sources.md`, `verified` (today, `YYYY-MM-DD`), `status` (`verified` if every field came from the tool itself, `partial` or `unverified` otherwise), `targets`.
 - Each target is one place in the tool. `id` is a lowercase slug. `kind` is `freetext`, `form`, `list`, `file`, `prompt-set`, `api` or `agent-file`. `write_mode` is how values get in.
@@ -41,7 +41,7 @@ Write `transpose/<tool>/profile.yaml`. Its shape is `targets/profiles/profile.sc
 Check it, and fix every line it prints:
 
 ```
-python -m tools.transpose validate-profile transpose/<tool>/profile.yaml
+python -m tools.transpose validate-profile <vault>/transpose/<tool>/profile.yaml
 ```
 
 **Show the person the mapping before you go on:** one table, tool field to vault path, with the unmapped fields and why. You can be wrong about what a field means. They correct it, and you edit `profile.yaml` and validate again.
@@ -49,10 +49,10 @@ python -m tools.transpose validate-profile transpose/<tool>/profile.yaml
 ## Build the folder
 
 ```
-python -m tools.transpose scaffold <vault> transpose/<tool>/profile.yaml
+python -m tools.transpose scaffold <vault> <vault>/transpose/<tool>/profile.yaml
 ```
 
-Add `--target <id>` for one target, and `--include-drafts` or `--include-internal` only if the person said yes. It writes next to the profile, for each target:
+Add `--target <id>` for one target, and `--include-drafts` or `--include-internal` only if the person said yes. It writes to `<vault>/transpose/<tool>/` (pass `--out` to change that), for each target:
 
 - `<target>.json`: every field with its `candidates` (what the vault holds and where it came from), its limits and allowed values, and `final`, the value to load. `final` starts as the vault value.
 - `<target>.md`: the same, laid out to read and paste from.
@@ -82,7 +82,7 @@ python -m tools.transpose check transpose/<tool>
 `unmapped` fields have nothing in the vault, so the person fills them in the tool by hand. For required fields the vault does not fill, ask the person, capture the answers with `company-context-intake`, then run:
 
 ```
-python -m tools.transpose scaffold <vault> transpose/<tool>/profile.yaml --refresh
+python -m tools.transpose scaffold <vault> <vault>/transpose/<tool>/profile.yaml --refresh
 ```
 
 `--refresh` keeps your rewords where the vault values did not change. It prints a `reset:` line for each field whose vault values changed. Reword those again.

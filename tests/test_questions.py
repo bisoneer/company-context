@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from tools.gen_questions import main, render
@@ -17,14 +19,14 @@ def test_one_file_per_entity_in_manifest_order():
 
 @pytest.mark.parametrize("entity", sorted(S))
 def test_every_field_has_a_question(entity):
-    text = next(t for f, t in FILES.items() if f.endswith(f"-{entity.replace('_', '-')}.md"))
+    text = next(t for f, t in FILES.items() if re.fullmatch(rf"\d+-{entity.replace('_', '-')}\.md", f.rsplit("/", 1)[-1]))
     for key in S[entity]["properties"]:
         assert f"### `{key}`" in text, (entity, key)
 
 
 @pytest.mark.parametrize("entity", sorted(S))
 def test_core_fields_come_before_extended_fields(entity):
-    text = next(t for f, t in FILES.items() if f.endswith(f"-{entity.replace('_', '-')}.md"))
+    text = next(t for f, t in FILES.items() if re.fullmatch(rf"\d+-{entity.replace('_', '-')}\.md", f.rsplit("/", 1)[-1]))
     if "## Extended fields" in text:
         core_part, extended_part = text.split("## Extended fields")
         for key, prop in S[entity]["properties"].items():
@@ -102,5 +104,5 @@ def test_committed_questions_are_current():
 def test_every_question_file_sits_in_its_entitys_tier_folder():
     for rel in FILES:
         tier, name = rel.split("/")
-        entity = next(e for e in S if name.endswith(f"-{e.replace('_', '-')}.md"))
+        entity = next(e for e in S if re.fullmatch(rf"\d+-{e.replace('_', '-')}\.md", name.rsplit("/", 1)[-1]))
         assert tier == tier_dir(S[entity])

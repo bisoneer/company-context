@@ -20,7 +20,7 @@ Use this when the person already has answers written down somewhere. Import firs
 | Brand guidelines | `voice`, `glossary`, `visual_identity` |
 | A pasted design prompt | `visual_identity.design_brief`, stored verbatim |
 | A prompt the team already uses | `prompt`, with `body` verbatim and any brand facts moved into bindings |
-| Case studies and approvals | `customer_quote`, `logo_permission`, with the approval as the citation |
+| Case studies and approvals | `quote`, `logo_permission`, with the approval as the citation |
 | Numbers with a published source | `stat`, with `value`, `unit`, `as_of` and `citation` |
 | Analyst reports, awards, reviews | `validation` |
 | A tool's context or settings export | The matching entities, with the export registered as a `source` of kind `tool-export` |

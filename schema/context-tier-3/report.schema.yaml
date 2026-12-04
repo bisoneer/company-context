@@ -1,0 +1,62 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: report
+x-dir: reports
+x-tier: advanced
+description: An insight an agent built from the rest of the context and the outside world, such as a competitive analysis or a last-30-days scan. The record holds the summary and dates. The full report is the markdown body of the note. Reports decay, so each one says when it goes stale. One record per report.
+type: object
+additionalProperties: false
+required: [type, kind, summary, as_of]
+properties:
+  type: {const: report, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  kind:
+    type: string
+    enum: [competitive-analysis, market-scan, last-30-days, customer-research, win-loss, seo-audit, other]
+    description: What sort of report this is.
+    aliases: [report_type, category, analysis_type]
+    kind: enum
+    x-tier: core
+  summary:
+    $ref: "#/$defs/text"
+    description: The findings in a few sentences. The full report goes in the note body.
+    aliases: [findings, takeaways, abstract, tldr]
+    kind: prose
+    x-tier: core
+  as_of:
+    $ref: "#/$defs/date"
+    description: Date the facts in the report were gathered (YYYY-MM-DD).
+    aliases: [dated, gathered_on, run_date, generated_on]
+    kind: date
+    x-tier: core
+  stale_after:
+    $ref: "#/$defs/date"
+    description: Date after which the report should be re-run (YYYY-MM-DD). A last-30-days scan goes stale in weeks.
+    aliases: [expires, review_by, valid_until, refresh_by]
+    kind: date
+    x-tier: extended
+  generated_by:
+    $ref: "#/$defs/text"
+    description: Skill or agent that built the report, so it can be re-run.
+    aliases: [skill, author, built_by, tool]
+    kind: text
+    x-tier: extended
+  competitors:
+    type: array
+    items: {$ref: "#/$defs/competitor_ref"}
+    description: Competitors the report covers.
+    aliases: [rivals, compared_with]
+    kind: reference
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the report covers.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas the report covers.
+    aliases: [audience, roles]
+    kind: reference
+    x-tier: extended

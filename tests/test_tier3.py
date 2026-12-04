@@ -7,7 +7,7 @@ from tools.validate_vault import validate_vault
 
 S = load_schemas()
 
-TIER3 = ["prompt", "visual_identity", "customer_quote", "logo_permission", "buying_group",
+TIER3 = ["prompt", "visual_identity", "quote", "logo_permission", "buying_group",
          "initiative", "messaging_asset", "tracking_prompt_set", "goal", "role", "channel", "faq"]
 
 SOURCE = {"type": "source", "id": "deck", "name": "Deck", "status": "draft",
@@ -18,7 +18,7 @@ CITE = {"source": "deck", "dated": "2026-11-01", "locator": "p. 2"}
 MINIMAL = {
     "prompt": {"purpose": "Draft a landing page.", "body": "Write a page for {{offering}}."},
     "visual_identity": {"design_brief": "Clean, high-contrast layouts. Deep blue and white."},
-    "customer_quote": {"quote": "It saved us a week every month.", "speaker_title": "Director of Operations",
+    "quote": {"kind": "customer", "quote": "It saved us a week every month.", "speaker_title": "Director of Operations",
                        "citation": CITE},
     "logo_permission": {"customer": "Example Customer", "approval_ref": CITE},
     "buying_group": {"personas": ["buyer"]},
@@ -81,13 +81,13 @@ def test_visual_identity_with_neither_is_rejected(tmp_path):
     assert vault(tmp_path, "visual_identity", {"overview": "Just an overview."}) != []
 
 
-@pytest.mark.parametrize("entity,field", [("customer_quote", "citation"), ("logo_permission", "approval_ref")])
+@pytest.mark.parametrize("entity,field", [("quote", "citation"), ("logo_permission", "approval_ref")])
 def test_approval_evidence_is_required(tmp_path, entity, field):
     body = {k: v for k, v in MINIMAL[entity].items() if k != field}
     assert any(field in e for e in vault(tmp_path, entity, body))
 
 
-@pytest.mark.parametrize("entity,field", [("customer_quote", "citation"), ("logo_permission", "approval_ref")])
+@pytest.mark.parametrize("entity,field", [("quote", "citation"), ("logo_permission", "approval_ref")])
 def test_approval_evidence_must_name_something(tmp_path, entity, field):
     assert vault(tmp_path, entity, MINIMAL[entity] | {field: {"locator": "p. 2"}}) != []
 

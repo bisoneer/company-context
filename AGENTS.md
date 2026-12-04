@@ -2,7 +2,7 @@
 
 This repo is structure only: schemas, a question bank and checking tools. It holds no company data.
 Company records live in a separate vault that belongs to the company. Never write a company's
-facts, names or numbers into this repo.
+facts, names or numbers into this repo. `context/company-name/` is an empty placeholder that shows the shape of a vault. Leave it empty.
 
 ## What you are here to do
 
@@ -52,7 +52,7 @@ The output lists each tool field, the values the vault holds for it with the rec
 - Tiers: core first (company, offering, icp, persona), then recommended, then advanced. Stop where the person stops.
 - Store anything the person pasted verbatim: prompts, quotes, copy, answers. Do not rewrite it.
 - Never invent a fact, number, quote or citation. If the person does not know, leave the field out.
-- Stats, validations, customer quotes and logo permissions need a citation. No citation, no record.
+- Stats, validations, quotes and logo permissions need a citation. No citation, no record.
 - Never overwrite an existing record with a conflicting answer. See the playbook.
 - The person decides what is true. You write it down.
 

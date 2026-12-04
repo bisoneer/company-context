@@ -62,10 +62,10 @@ def field(doc, name=FIELD):
     return next(f for f in doc["fields"] if f["tool_field"] == name)
 
 
-def test_scaffold_writes_beside_the_profile(tmp_path):
+def test_scaffold_writes_to_the_vaults_transpose_folder_by_default(tmp_path):
     _, profile, out = build(tmp_path)
-    assert out == profile.parent
-    assert {p.name for p in out.iterdir()} == {"profile.yaml", "sources.md", f"{TARGET}.json", f"{TARGET}.md", "README.md"}
+    assert out == tmp_path / "vault" / "transpose" / "acme-reach"
+    assert {p.name for p in out.iterdir()} == {f"{TARGET}.json", f"{TARGET}.md", "README.md"}
     f = field(load(out))
     assert f["final"] == "We make widgets."
     assert f["candidates"][0]["path"] == "company.description"
@@ -79,8 +79,8 @@ def test_scaffold_refuses_to_write_inside_the_vault(tmp_path):
     vault = make_vault(tmp_path)
     profile = make_profile(tmp_path)
     with pytest.raises(ValueError, match="inside the vault"):
-        transpose.scaffold(vault, profile, vault / "transpose")
-    assert not (vault / "transpose").exists()
+        transpose.scaffold(vault, profile, vault / "context-tier-1" / "company")
+    assert not (vault / "context-tier-1" / "company" / f"{TARGET}.json").exists()
 
 
 def test_scaffold_refuses_existing_targets_without_refresh(tmp_path):
@@ -188,7 +188,7 @@ def test_fence_outgrows_backticks_in_the_value():
 def test_cli_exit_codes(tmp_path, capsys):
     vault = make_vault(tmp_path)
     profile = make_profile(tmp_path)
-    out = profile.parent
+    out = vault / "transpose" / "acme-reach"
     assert transpose.main(["validate-profile", str(profile)]) == 0
     assert transpose.main(["paths", "--match", "company.desc"]) == 0
     assert transpose.main(["scaffold", str(vault), str(profile)]) == 0

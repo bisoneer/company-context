@@ -6,7 +6,7 @@ import sys
 from jsonschema import Draft202012Validator
 
 from tools.manifest import MANIFEST_FILE, load_manifest, manifest_errors, role_ids
-from tools.schema_lib import iter_refs, load_schemas, parse_note, record_dir
+from tools.schema_lib import iter_refs, load_schemas, parse_note, record_dir, vault_notes
 
 
 def validate_vault(vault, schemas):
@@ -16,7 +16,7 @@ def validate_vault(vault, schemas):
     if (vault / MANIFEST_FILE).exists():
         errors.extend(f"{MANIFEST_FILE}: {e}" for e in manifest_errors(manifest, schemas))
     roles = role_ids(manifest)
-    for path in sorted(vault.rglob("*.md")):
+    for path in vault_notes(vault):
         if path.name == "README.md":
             continue
         rel = path.relative_to(vault)
@@ -71,7 +71,7 @@ def main(argv):
     if errors:
         print("\n".join(errors))
         return 1
-    count = sum(1 for p in vault.rglob("*.md") if p.name != "README.md")
+    count = sum(1 for p in vault_notes(vault) if p.name != "README.md")
     print(f"OK: {count} notes")
     return 0
 

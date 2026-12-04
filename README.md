@@ -54,6 +54,7 @@ company-context/
   targets/            the tools a vault feeds
     profiles/           what each tool accepts and which schema paths fill it
     research/           the vendor research the profiles came from
+  context/            placeholder: the folder tree a built company vault has (company-name/)
   examples/           worked example vaults, also test fixtures
   tools/              validator, completeness, prefill, derive and the other checks
   tests/              the test suite
@@ -67,10 +68,17 @@ A company's records live in their own vault, grouped by tier. The tier of each e
 its schema, and the validator enforces the folder.
 
 ```
-context-tier-1/   core: the bare minimum (company, offerings, icps, personas)
-context-tier-2/   recommended: positioning, competitors, voice, stats, offers, buying triggers and the like
-context-tier-3/   advanced: prompts, visual identity, customer quotes, sources, roles and the like
+<company-slug>/
+  sources/            raw/ holds files as received, src-*.md notes record where each came from
+  context-tier-1/     core: company, icps, offerings, personas
+  context-tier-2/     recommended: competitors, glossary, positioning, stats, voice, offers, rules and the like
+  context-tier-3/     advanced: quotes, faqs, reports, initiatives, messaging-assets, visual-identity and the like
+  transpose/<tool>/   one folder per tool the context is fitted to
+  export/public/      okf/, llms.txt, ai-instructions.md, cleared for the public
+  export/internal/    the same bundles for internal use, never published
 ```
+
+`context/company-name/` in this repo is the empty placeholder for that shape. `python -m tools.scaffold <dir>` makes a copy. `sources/raw`, `transpose` and `export` hold files, not records, and the validators skip them. `reports/` holds insights an agent builds from the context, such as a competitive analysis or a last-30-days scan. Each report is a markdown note with a `stale_after` date, because reports decay.
 
 Each entity has one folder under its tier, for example `context-tier-1/personas/`. One concept per
 note, linked by id. A fact lives in exactly one note.

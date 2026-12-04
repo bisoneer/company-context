@@ -1,31 +1,44 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-title: customer_quote
-x-dir: customer-quotes
+title: quote
+x-dir: quotes
 x-tier: advanced
-description: A customer statement approved for use. The citation is the evidence that the customer said it and approved it. One record per quote.
+description: A statement about the company from a customer, the press, an analyst or a partner. The citation is the evidence that the speaker said it, and for customers that they approved its use. One record per quote.
 type: object
 additionalProperties: false
-required: [type, quote, speaker_title, citation]
+required: [type, kind, quote, citation]
 properties:
-  type: {const: customer_quote, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  type: {const: quote, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  kind:
+    type: string
+    enum: [customer, media, analyst, partner, other]
+    description: Who said it. customer quotes need approval before use. media and analyst quotes are published, so the citation is the article or report.
+    aliases: [quote_type, speaker_type, category]
+    kind: enum
+    x-tier: core
   quote:
     $ref: "#/$defs/text"
-    description: The exact words the customer approved. Store verbatim.
+    description: The exact words said. Store verbatim.
     aliases: [testimonial, statement, text, endorsement]
     kind: prose
     x-tier: core
   speaker_title:
     $ref: "#/$defs/text"
-    description: The speaker's job title, which is how the quote is attributed.
+    description: The speaker's job title, which is how a customer quote is attributed.
     aliases: [title, job_title, attribution, role]
     kind: text
-    x-tier: core
+    x-tier: extended
   citation:
     $ref: "#/$defs/citation"
     description: Evidence of the approval, such as the signed approval email or the published case study.
     aliases: [approval_evidence, source, proof, reference]
     kind: citation
     x-tier: core
+  publication:
+    $ref: "#/$defs/text"
+    description: Outlet or firm that published a media or analyst quote.
+    aliases: [outlet, publisher, media, analyst_firm]
+    kind: text
+    x-tier: extended
   customer:
     $ref: "#/$defs/text"
     description: Customer company name, as it may be shown. Omit when the customer must stay anonymous.

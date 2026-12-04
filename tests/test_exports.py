@@ -231,7 +231,7 @@ EXAMPLE = pathlib.Path(__file__).resolve().parent.parent / "examples" / "thinkin
 def test_cli_llms_prints_and_reports_held_back(tmp_path, capsys):
     llms_vault(tmp_path)
     offer(tmp_path, "secret", visibility="internal")
-    assert exports.main(["llms", str(tmp_path)]) == 0
+    assert exports.main(["llms", str(tmp_path), "--out", "-"]) == 0
     captured = capsys.readouterr()
     assert captured.out == LLMS
     assert "held back: offering:secret (visibility internal)" in captured.err

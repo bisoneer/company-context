@@ -15,14 +15,14 @@ You turn approved vault records into files other systems read. You write files. 
 ## Commands
 
 ```
-python -m tools.exports llms <vault> --audience public --out <dir>/llms.txt
-python -m tools.exports ai-instructions <vault> --audience public --out <dir>/ai-instructions.md
-python -m tools.exports okf <vault> --audience public --out <dir>/<bundle-name>
+python -m tools.exports llms <vault> --audience public
+python -m tools.exports ai-instructions <vault> --audience public
+python -m tools.exports okf <vault> --audience public
 ```
 
-Leave off `--out` on `llms` and `ai-instructions` to print to the screen. `--include-drafts` also exports `draft` and `in-review` records. Use it only on the person's say, and tell them those records are not approved.
+Output goes to `<vault>/export/<audience>/`: `llms.txt`, `ai-instructions.md` and `okf/`. The audience picks the folder, so an internal bundle can never land in `export/public/`. Never publish from `export/internal/`. Pass `--out <path>` to write elsewhere, or `--out -` on `llms` and `ai-instructions` to print to the screen. `--include-drafts` also exports `draft` and `in-review` records. Use it only on the person's say, and tell them those records are not approved.
 
-The tool refuses to overwrite a file or write into a non-empty directory. Pick a new path. Never delete the old one to make room.
+The tool refuses to overwrite a file or write into a non-empty directory. Pass a new `--out` path. Never delete the old one to make room.
 
 ## What each file is
 

@@ -3,7 +3,7 @@
 
 Usage: python -m tools.transpose paths [--match TEXT]
        python -m tools.transpose validate-profile <profile.yaml>
-       python -m tools.transpose scaffold <vault> <profile.yaml> [--out DIR] [--target ID] [--refresh]
+       python -m tools.transpose scaffold <vault> <profile.yaml> [--out DIR]  (default <vault>/transpose/<tool>) [--target ID] [--refresh]
                                           [--include-drafts] [--include-internal]
        python -m tools.transpose render <dir>
        python -m tools.transpose check <dir>
@@ -26,7 +26,7 @@ import sys
 
 from tools.derive import derive, fit_problems
 from tools.profile import all_paths, profile_errors
-from tools.schema_lib import load_schemas, load_yaml
+from tools.schema_lib import inside_vault_records, load_schemas, load_yaml
 
 WRITE_MODES = {
     "paste": "Copy each value into the tool by hand.",
@@ -48,6 +48,12 @@ def read_profile(path):
     if problems:
         raise ValueError("\n".join(f"profile: {p}" for p in problems))
     return doc
+
+
+def default_out(vault, profile):
+    """The vault's own folder for this tool: <vault>/transpose/<tool-slug>."""
+    slug = re.sub(r"[^a-z0-9]+", "-", profile["tool"].lower()).strip("-")
+    return pathlib.Path(vault) / "transpose" / slug
 
 
 def list_paths(match=None):
@@ -198,9 +204,9 @@ def has_targets(out):
 
 def scaffold(vault, profile_path, out=None, target=None, include_drafts=False, include_internal=False, refresh=False):
     profile = read_profile(profile_path)
-    out = pathlib.Path(out) if out else pathlib.Path(profile_path).resolve().parent
-    if out.resolve().is_relative_to(pathlib.Path(vault).resolve()):
-        raise ValueError(f"{out} is inside the vault, and the validators would read it. Pick a folder outside it")
+    out = pathlib.Path(out) if out else default_out(vault, profile)
+    if out.resolve().is_relative_to(pathlib.Path(vault).resolve()) and inside_vault_records(vault, out):
+        raise ValueError(f"{out} is inside the vault, and the validators would read it. Use <vault>/transpose/<tool> or a folder outside it")
     if has_targets(out) and not refresh:
         raise ValueError(f"{out} already holds target files. Use --refresh to update them, or pick a new folder")
     result = derive(vault, profile, load_schemas(), target, include_drafts, include_internal)

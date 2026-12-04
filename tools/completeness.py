@@ -10,7 +10,7 @@ import pathlib
 import sys
 
 from tools.manifest import TIERS, load_manifest
-from tools.schema_lib import load_schemas, parse_note
+from tools.schema_lib import load_schemas, parse_note, vault_notes
 
 
 def filled(value):
@@ -21,7 +21,7 @@ def read_records(vault, schemas):
     """Every parsable, non-deprecated record as (relative path, data)."""
     vault = pathlib.Path(vault)
     records = []
-    for path in sorted(vault.rglob("*.md")):
+    for path in vault_notes(vault):
         if path.name == "README.md":
             continue
         data, _ = parse_note(path)

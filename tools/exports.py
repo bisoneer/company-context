@@ -13,7 +13,7 @@ import yaml
 
 from tools.check_sources import read_all
 from tools.derive import hold_reason
-from tools.schema_lib import FRONTMATTER, iter_refs, load_schemas, load_yaml
+from tools.schema_lib import FRONTMATTER, inside_vault_records, iter_refs, load_schemas, load_yaml
 
 AUDIENCE = {
     "public": {"public"},
@@ -263,6 +263,13 @@ def okf_errors(bundle):
     return errors
 
 
+EXPORT_NAME = {"llms": "llms.txt", "ai-instructions": "ai-instructions.md", "okf": "okf"}
+
+
+def default_out(vault, audience, command):
+    return pathlib.Path(vault) / "export" / audience / EXPORT_NAME[command]
+
+
 def build_parser():
     parser = argparse.ArgumentParser(prog="exports")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -271,7 +278,7 @@ def build_parser():
         sub.add_argument("vault")
         sub.add_argument("--audience", choices=sorted(AUDIENCE), default="public")
         sub.add_argument("--include-drafts", action="store_true")
-        sub.add_argument("--out", required=name == "okf")
+        sub.add_argument("--out", help="default <vault>/export/<audience>/<name>; - prints llms and ai-instructions")
     return parser
 
 
@@ -285,8 +292,13 @@ def write_new(path, text):
 
 def main(argv):
     args = build_parser().parse_args(argv)
-    if args.out and pathlib.Path(args.out).resolve().is_relative_to(pathlib.Path(args.vault).resolve()):
-        print(f"{args.out} is inside the vault; the validators would read it. Pick a folder outside it",
+    if args.out is None:
+        args.out = str(default_out(args.vault, args.audience, args.command))
+    elif args.out == "-":
+        args.out = None
+    if args.out and pathlib.Path(args.out).resolve().is_relative_to(pathlib.Path(args.vault).resolve()) \
+            and inside_vault_records(args.vault, args.out):
+        print(f"{args.out} is inside the vault; the validators would read it. Use <vault>/export/... or a folder outside it",
               file=sys.stderr)
         return 2
     usable, held = collect(args.vault, load_schemas(), args.audience, args.include_drafts)
