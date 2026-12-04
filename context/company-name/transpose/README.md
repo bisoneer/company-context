@@ -1,1 +1,0 @@
-One folder per tool the context is fitted to, named for the tool (for example `profound/`). Each holds the files `python -m tools.transpose scaffold` writes. Nothing in this folder is read as a record.

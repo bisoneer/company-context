@@ -11,8 +11,8 @@ The profile describes the vendor's fields and maps each to vault schema paths. T
 from whatever the vendor exposes, so no vendor is built in. Its `research` file is resolved beside
 the profile. paths lists the schema paths a profile may map to. validate-profile checks the shape,
 the paths and the research file. scaffold validates, runs derive, and writes one <target>.json (the
-source of truth), one <target>.md to read and paste from, and a README.md, by default beside the
-profile and never inside the vault. Every field starts with its vault values as `final`. Reword
+source of truth), one <target>.md to read and paste from, and a hub note, by default in
+<vault>/transpose/<tool>. Every field starts with its vault values as `final`. Reword
 `final` to fit the tool, run render, then check. check exits 1 while a required field is empty, a
 limit or enum is broken, or a final value has no vault value behind it. Exit 2 on a bad path,
 profile or target.
@@ -26,6 +26,7 @@ import sys
 
 from tools.derive import derive, fit_problems
 from tools.profile import all_paths, profile_errors
+from tools.scaffold import hub_name
 from tools.schema_lib import inside_vault_records, load_schemas, load_yaml
 
 WRITE_MODES = {
@@ -50,10 +51,13 @@ def read_profile(path):
     return doc
 
 
+def tool_slug(tool):
+    return re.sub(r"[^a-z0-9]+", "-", tool.lower()).strip("-")
+
+
 def default_out(vault, profile):
     """The vault's own folder for this tool: <vault>/transpose/<tool-slug>."""
-    slug = re.sub(r"[^a-z0-9]+", "-", profile["tool"].lower()).strip("-")
-    return pathlib.Path(vault) / "transpose" / slug
+    return pathlib.Path(vault) / "transpose" / tool_slug(profile["tool"])
 
 
 def list_paths(match=None):
@@ -147,8 +151,10 @@ def render_doc(doc):
     return "\n".join(lines) + "\n"
 
 
-def render_readme(docs, held_back):
-    lines = [f"# {docs[0]['tool']}: values from the company context", "",
+def render_readme(docs, held_back, company):
+    slug = tool_slug(docs[0]["tool"])
+    lines = ["---", "type: hub", "---", f"# {docs[0]['tool']}: values from the {company} context", "",
+             f"- Up: [[{hub_name(company, 'transpose')}]]", "",
              "Built by `python -m tools.transpose`. Each target has a `.json` (edit `final` there)",
              "and a `.md` (read and paste from there).", "",
              "| Target | Write mode | Filled | Empty | Manual |", "|---|---|---|---|---|"]
@@ -218,7 +224,10 @@ def scaffold(vault, profile_path, out=None, target=None, include_drafts=False, i
             reset += keep_shaped(d, json.loads(old.read_text()))
     out.mkdir(parents=True, exist_ok=True)
     write_docs(out, docs)
-    (out / "README.md").write_text(render_readme(read_docs(out), result["held_back"]))
+    company = pathlib.Path(vault).resolve().name
+    slug = tool_slug(profile["tool"])
+    hub = hub_name(company, f"transpose/{slug}") + ".md"
+    (out / hub).write_text(render_readme(read_docs(out), result["held_back"], company))
     return out, result, reset
 
 

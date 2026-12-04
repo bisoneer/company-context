@@ -56,7 +56,7 @@ Add `--target <id>` for one target, and `--include-drafts` or `--include-interna
 
 - `<target>.json`: every field with its `candidates` (what the vault holds and where it came from), its limits and allowed values, and `final`, the value to load. `final` starts as the vault value.
 - `<target>.md`: the same, laid out to read and paste from.
-- `README.md`: a table of filled, empty and manual fields per target, the required fields the vault does not fill, and the records held back.
+- `<company>-transpose-<tool>.md`, the hub note: a table of filled, empty and manual fields per target, the required fields the vault does not fill, and the records held back.
 
 stderr lists held-back records and why. Tell the person which ones.
 

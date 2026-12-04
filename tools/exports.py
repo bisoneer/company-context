@@ -1,6 +1,7 @@
 """Export a vault as llms.txt, an AI-instructions file, or an OKF bundle.
 
 Only approved or live records are exported, and only those whose visibility fits the audience.
+llms.txt and ai-instructions.md are always public. An OKF bundle is public or internal.
 Output is never written over an existing file or into a non-empty directory.
 """
 import argparse
@@ -264,6 +265,7 @@ def okf_errors(bundle):
 
 
 EXPORT_NAME = {"llms": "llms.txt", "ai-instructions": "ai-instructions.md", "okf": "okf"}
+OKF_AUDIENCES = ("public", "internal")
 
 
 def default_out(vault, audience, command):
@@ -276,9 +278,10 @@ def build_parser():
     for name in ("llms", "ai-instructions", "okf"):
         sub = commands.add_parser(name)
         sub.add_argument("vault")
-        sub.add_argument("--audience", choices=sorted(AUDIENCE), default="public")
+        if name == "okf":
+            sub.add_argument("--audience", choices=OKF_AUDIENCES, default="public")
         sub.add_argument("--include-drafts", action="store_true")
-        sub.add_argument("--out", help="default <vault>/export/<audience>/<name>; - prints llms and ai-instructions")
+        sub.add_argument("--out", help="default <vault>/export/public/<name> (okf: export/<audience>/okf); - prints llms and ai-instructions")
     return parser
 
 
@@ -292,6 +295,7 @@ def write_new(path, text):
 
 def main(argv):
     args = build_parser().parse_args(argv)
+    args.audience = getattr(args, "audience", "public")
     if args.out is None:
         args.out = str(default_out(args.vault, args.audience, args.command))
     elif args.out == "-":

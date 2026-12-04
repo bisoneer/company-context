@@ -10,17 +10,18 @@ You turn approved vault records into files other systems read. You write files. 
 ## Setup
 
 1. Work from the root of the `company-context` repo. Ask for the vault path.
-2. Ask which output: `llms.txt`, AI instructions, OKF bundle, or several. Ask for the audience. Default is `public`. The audience filter is the privacy control: records above the audience are held back. Use `shareable` or `internal` only if the person says so.
+2. Ask which output: `llms.txt`, AI instructions, OKF bundle, or several. Ask for the audience of an OKF bundle, `public` or `internal`. Default is `public`. `llms.txt` and the AI-instructions file are always public. The audience filter is the privacy control: records above the audience are held back. Use `internal` only if the person says so.
 
 ## Commands
 
 ```
-python -m tools.exports llms <vault> --audience public
-python -m tools.exports ai-instructions <vault> --audience public
+python -m tools.exports llms <vault>
+python -m tools.exports ai-instructions <vault>
 python -m tools.exports okf <vault> --audience public
+python -m tools.exports okf <vault> --audience internal
 ```
 
-Output goes to `<vault>/export/<audience>/`: `llms.txt`, `ai-instructions.md` and `okf/`. The audience picks the folder, so an internal bundle can never land in `export/public/`. Never publish from `export/internal/`. Pass `--out <path>` to write elsewhere, or `--out -` on `llms` and `ai-instructions` to print to the screen. `--include-drafts` also exports `draft` and `in-review` records. Use it only on the person's say, and tell them those records are not approved.
+Output goes inside the company folder. `llms.txt` and `ai-instructions.md` go to `<vault>/export/public/`. An OKF bundle goes to `<vault>/export/public/okf/` or `<vault>/export/internal/okf/`, by audience, so an internal bundle can never land in `public/`. Never publish from `export/internal/`. Pass `--out <path>` to write elsewhere, or `--out -` on `llms` and `ai-instructions` to print to the screen. `--include-drafts` also exports `draft` and `in-review` records. Use it only on the person's say, and tell them those records are not approved.
 
 The tool refuses to overwrite a file or write into a non-empty directory. Pass a new `--out` path. Never delete the old one to make room.
 

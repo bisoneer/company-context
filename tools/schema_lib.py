@@ -38,14 +38,22 @@ def record_dir(schema):
     return f"{tier_dir(schema)}/{schema['x-dir']}"
 
 
+def is_hub(path):
+    """True for a hub note: navigation only, marked `type: hub` in its frontmatter."""
+    head = pathlib.Path(path).read_text(errors="replace")[:300]
+    if not head.startswith("---\n"):
+        return False
+    return "type: hub" in head[4:].split("\n---")[0].splitlines()
+
+
 def vault_notes(vault):
-    """Every .md file in a vault that could be a record, sorted. Skips RESERVED_DIRS."""
+    """Every .md file in a vault that could be a record, sorted. Skips RESERVED_DIRS and hub notes."""
     vault = pathlib.Path(vault)
     reserved = [pathlib.PurePosixPath(d).parts for d in RESERVED_DIRS]
     notes = []
     for path in sorted(vault.rglob("*.md")):
         parts = path.relative_to(vault).parts
-        if not any(parts[:len(r)] == r for r in reserved):
+        if not any(parts[:len(r)] == r for r in reserved) and not is_hub(path):
             notes.append(path)
     return notes
 

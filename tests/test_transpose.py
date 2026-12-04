@@ -65,14 +65,14 @@ def field(doc, name=FIELD):
 def test_scaffold_writes_to_the_vaults_transpose_folder_by_default(tmp_path):
     _, profile, out = build(tmp_path)
     assert out == tmp_path / "vault" / "transpose" / "acme-reach"
-    assert {p.name for p in out.iterdir()} == {f"{TARGET}.json", f"{TARGET}.md", "README.md"}
+    assert {p.name for p in out.iterdir()} == {f"{TARGET}.json", f"{TARGET}.md", "vault-transpose-acme-reach.md"}
     f = field(load(out))
     assert f["final"] == "We make widgets."
     assert f["candidates"][0]["path"] == "company.description"
     md = (out / f"{TARGET}.md").read_text()
     assert "## About (required)" in md and "We make widgets." in md
     assert "Manual: the profile maps nothing here" in md
-    assert f"| {TARGET} | paste |" in (out / "README.md").read_text()
+    assert f"| {TARGET} | paste |" in (out / "vault-transpose-acme-reach.md").read_text()
 
 
 def test_scaffold_refuses_to_write_inside_the_vault(tmp_path):

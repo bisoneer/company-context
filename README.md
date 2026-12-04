@@ -69,13 +69,14 @@ its schema, and the validator enforces the folder.
 
 ```
 <company-slug>/
+  <slug>-context.md   top hub note; every folder has a hub named <slug>-<folder>.md
   sources/            raw/ holds files as received, src-*.md notes record where each came from
   context-tier-1/     core: company, icps, offerings, personas
   context-tier-2/     recommended: competitors, glossary, positioning, stats, voice, offers, rules and the like
   context-tier-3/     advanced: quotes, faqs, reports, initiatives, messaging-assets, visual-identity and the like
   transpose/<tool>/   one folder per tool the context is fitted to
-  export/public/      okf/, llms.txt, ai-instructions.md, cleared for the public
-  export/internal/    the same bundles for internal use, never published
+  export/public/      llms.txt, ai-instructions.md, okf/, cleared for the public
+  export/internal/    okf/ only, for internal use, never published
 ```
 
 `context/company-name/` in this repo is the empty placeholder for that shape. `python -m tools.scaffold <dir>` makes a copy. `sources/raw`, `transpose` and `export` hold files, not records, and the validators skip them. `reports/` holds insights an agent builds from the context, such as a competitive analysis or a last-30-days scan. Each report is a markdown note with a `stale_after` date, because reports decay.
