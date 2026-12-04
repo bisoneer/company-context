@@ -12,6 +12,7 @@ entities:
   - {name: competitor, tier: recommended}
   - {name: buying_trigger, tier: recommended}
   - {name: offer, tier: recommended}
+  - {name: rule, tier: recommended}
   - {name: voice, tier: recommended}
   - {name: stat, tier: recommended}
   - {name: validation, tier: recommended}
@@ -44,7 +45,7 @@ roles:
     owns: [voice, visual_identity, glossary, prompt, messaging_asset, tracking_prompt_set, channel]
   - id: legal-comms
     name: Legal and communications
-    owns: [customer_quote, logo_permission]
+    owns: [customer_quote, logo_permission, rule]
   - id: gtm-leadership
     name: Go-to-market leadership
     owns: [company, goal, initiative, role]

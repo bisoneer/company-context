@@ -51,6 +51,7 @@ Read the schema for an entity before you draft it. Use only fields it defines. D
 | Competitive comparisons | `competitor` (with `feature_comparison`), `positioning` |
 | FAQs | `faq` (one per question), `company.faq_url` when one page holds them all |
 | Pitch decks | `positioning`, `icp`, `persona`, `stat`, `customer_quote`, `messaging_asset`, `offering` |
+| Legal or policy pages, compliance docs, sales playbooks | `rule` |
 | Pricing page, promo pages, campaign landing pages | `offer` (trial, demo, audit, discount, gated content), `offering.pricing` |
 | Messaging docs, boilerplate, press | `voice`, `messaging_asset`, `positioning`, `glossary` |
 | Social profiles, listings | `company.profiles`: `platform`, `url`, `handle` |
@@ -65,7 +66,7 @@ Where the usual intake slots live, so nothing gets stored twice:
 | Value propositions | `positioning.value_proposition` |
 | Messaging | `positioning`, `persona.messaging`, `messaging_asset` |
 | Objections | `persona.objections`, `competitor.objections` |
-| Rules | `voice` (`claims_policy`, `banned_terms`, `disclaimers`), `icp.disqualifiers`, `persona.exclude_titles` |
+| Rules | Writing rules: `voice` (`claims_policy`, `banned_terms`, `disclaimers`). Targeting: `icp.disqualifiers`, `persona.exclude_titles`. Everything else an agent must obey (compliance, approvals, who never to contact): `rule` |
 | Signals | `buying_trigger`, `intent_topic` |
 | Offers | `offer` |
 

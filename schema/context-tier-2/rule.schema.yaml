@@ -1,0 +1,64 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: rule
+x-dir: rules
+x-tier: recommended
+description: A guardrail an agent or a tool must follow when it acts for the company, such as who never to contact, what needs approval or what compliance requires. Writing style, banned words, claims and disclaimers belong in voice, not here. One record per rule.
+type: object
+additionalProperties: false
+required: [type, statement]
+properties:
+  type: {const: rule, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  statement:
+    $ref: "#/$defs/text"
+    description: The rule in one sentence, such as "Never contact government email domains."
+    aliases: [rule, guardrail, instruction, policy]
+    kind: prose
+    x-tier: core
+  kind:
+    type: string
+    enum: [do, dont, compliance, exclusion, approval]
+    description: What sort of rule. exclusion bars an audience or account. approval means a person signs off first.
+    aliases: [rule_type, type_of_rule, category]
+    kind: enum
+    x-tier: core
+  severity:
+    type: string
+    enum: [must, should]
+    description: must is never broken. should is the default and may bend with a stated reason.
+    aliases: [strength, priority, level]
+    kind: enum
+    x-tier: extended
+  rationale:
+    $ref: "#/$defs/text"
+    description: Why the rule exists, such as a law, a contract or a past incident.
+    aliases: [reason, why, background]
+    kind: prose
+    x-tier: extended
+  channels:
+    type: array
+    items: {$ref: "#/$defs/usage_channel"}
+    description: Channels the rule applies to. Leave empty when it applies everywhere.
+    aliases: [applies_to_channels, media, where]
+    kind: enum
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings the rule applies to. Leave empty for company-wide rules.
+    aliases: [products, solutions]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas the rule applies to.
+    aliases: [audience, roles]
+    kind: reference
+    x-tier: extended
+  icp:
+    type: array
+    items: {$ref: "#/$defs/icp_ref"}
+    description: ICP records the rule applies to.
+    aliases: [segments, icps]
+    kind: reference
+    x-tier: extended

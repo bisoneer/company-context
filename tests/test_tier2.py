@@ -7,7 +7,7 @@ from tools.validate_vault import validate_vault
 
 S = load_schemas()
 
-TIER2 = ["competitor", "positioning", "buying_trigger", "voice", "stat", "offer",
+TIER2 = ["competitor", "positioning", "buying_trigger", "voice", "stat", "offer", "rule",
          "validation", "intent_topic", "glossary", "journey"]
 
 SOURCE = {"type": "source", "id": "deck", "name": "Deck", "status": "draft",
@@ -25,6 +25,7 @@ MINIMAL = {
     "intent_topic": {"topic": "incident response automation"},
     "glossary": {"definition": "A term we use in one specific way."},
     "offer": {"summary": "A free 30 minute audit of the buyer's current setup."},
+    "rule": {"statement": "Never contact government email domains."},
     "journey": {"stages": [{"name": "Awareness"}]},
 }
 
@@ -120,3 +121,16 @@ def test_offer_links_must_resolve(tmp_path):
 def test_offer_kind_and_expiry_are_checked(tmp_path):
     assert any("kind" in e for e in vault(tmp_path, "offer", MINIMAL["offer"] | {"kind": "freebie"}))
     assert any("expires" in e for e in vault(tmp_path / "b", "offer", MINIMAL["offer"] | {"expires": "soon"}))
+
+
+def test_rule_kind_severity_and_channel_are_checked(tmp_path):
+    assert any("kind" in e for e in vault(tmp_path, "rule", MINIMAL["rule"] | {"kind": "maybe"}))
+    assert any("severity" in e for e in vault(tmp_path / "b", "rule", MINIMAL["rule"] | {"severity": "loud"}))
+    assert any("channels" in e for e in vault(tmp_path / "c", "rule", MINIMAL["rule"] | {"channels": ["fax"]}))
+
+
+def test_rule_links_must_resolve(tmp_path):
+    body = MINIMAL["rule"] | {"icp": ["missing-icp"], "offerings": ["missing-offering"]}
+    errors = vault(tmp_path, "rule", body)
+    assert any("broken reference icp:missing-icp" in e for e in errors)
+    assert any("broken reference offering:missing-offering" in e for e in errors)
