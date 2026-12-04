@@ -81,6 +81,8 @@ its schema, and the validator enforces the folder.
 
 `context/company-name/` in this repo is the empty placeholder for that shape. `python -m tools.scaffold <dir>` makes a copy. `sources/raw`, `transpose` and `export` hold files, not records, and the validators skip them. `reports/` holds insights an agent builds from the context, such as a competitive analysis or a last-30-days scan. Each report is a markdown note with a `stale_after` date, because reports decay.
 
+**Public by default.** A record with no `visibility` is public. Mark the private parts. `visibility: internal` keeps a whole record out of public exports and tool outputs. `private_fields: [pricing]` hides named top-level fields and leaves the rest of the record public. Pricing is the usual one, and sometimes competitor detail. `export/internal/okf/` carries everything.
+
 Each entity has one folder under its tier, for example `context-tier-1/personas/`. One concept per
 note, linked by id. A fact lives in exactly one note.
 

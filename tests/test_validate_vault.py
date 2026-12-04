@@ -83,3 +83,18 @@ def test_unknown_type_is_reported(tmp_path):
     v = good(tmp_path)
     put(v, "context-tier-1/personas/odd.md", "---\ntype: widget\nid: odd\n---\n")
     assert any("unknown type" in e for e in validate_vault(v, S))
+
+
+def test_private_fields_must_name_a_field_the_record_can_hide(tmp_path):
+    put(tmp_path, "context-tier-1/offerings/widget-pro.md",
+        OFFERING.replace("personas:", "private_fields: [availability, nonsense, summary]\n    personas:"))
+    put(tmp_path, "context-tier-1/personas/security-leader.md", PERSONA)
+    errors = validate_vault(tmp_path, S)
+    assert sum("private_fields" in e for e in errors) == 3
+
+
+def test_a_record_may_hide_a_real_optional_field(tmp_path):
+    put(tmp_path, "context-tier-1/offerings/widget-pro.md",
+        OFFERING.replace("personas:", "pricing: {summary: Per seat.}\n    private_fields: [pricing]\n    personas:"))
+    put(tmp_path, "context-tier-1/personas/security-leader.md", PERSONA)
+    assert validate_vault(tmp_path, S) == []

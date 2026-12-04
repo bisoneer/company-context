@@ -33,13 +33,39 @@ def test_collect_filters_status_and_visibility(tmp_path):
 
 def test_collect_audience_and_drafts(tmp_path):
     put(tmp_path, "company", "acme", description="d")
-    offer(tmp_path, "partner", visibility="shareable")
+    offer(tmp_path, "open")
+    offer(tmp_path, "closed", visibility="internal")
     offer(tmp_path, "wip", status="draft", visibility="internal")
-    assert "offering" not in exports.collect(tmp_path, SCHEMAS)[0]
-    shared = exports.collect(tmp_path, SCHEMAS, audience="shareable")[0]
-    assert [o["id"] for o in shared["offering"]] == ["partner"]
+    assert [o["id"] for o in exports.collect(tmp_path, SCHEMAS)[0]["offering"]] == ["open"]
+    internal = exports.collect(tmp_path, SCHEMAS, audience="internal")[0]
+    assert [o["id"] for o in internal["offering"]] == ["closed", "open"]
     everything = exports.collect(tmp_path, SCHEMAS, audience="internal", include_drafts=True)[0]
-    assert [o["id"] for o in everything["offering"]] == ["partner", "wip"]
+    assert [o["id"] for o in everything["offering"]] == ["closed", "open", "wip"]
+
+
+def test_a_record_with_no_visibility_is_public(tmp_path):
+    put(tmp_path, "company", "acme", description="d")
+    path = offer(tmp_path, "plain")
+    path.write_text(path.read_text().replace("visibility: public\n", ""))
+    assert [o["id"] for o in exports.collect(tmp_path, SCHEMAS)[0]["offering"]] == ["plain"]
+
+
+def test_private_fields_leave_a_public_export_and_stay_in_an_internal_one(tmp_path):
+    put(tmp_path, "company", "acme", description="d")
+    offer(tmp_path, "plan", pricing={"summary": "$99 a seat"}, private_fields=["pricing"])
+    public = exports.collect(tmp_path, SCHEMAS)[0]["offering"][0]
+    assert "pricing" not in public and "private_fields" not in public and public["summary"] == "s"
+    internal = exports.collect(tmp_path, SCHEMAS, audience="internal")[0]["offering"][0]
+    assert internal["pricing"] == {"summary": "$99 a seat"}
+
+
+def test_a_public_okf_bundle_has_no_private_field_text(tmp_path):
+    put(tmp_path, "company", "acme", description="d")
+    offer(tmp_path, "plan", pricing={"summary": "$99 a seat"}, private_fields=["pricing"])
+    usable = exports.collect(tmp_path, SCHEMAS)[0]
+    exports.write_okf(usable, SCHEMAS, tmp_path / "okf", datetime.date(2026, 1, 1))
+    text = "\n".join(p.read_text() for p in (tmp_path / "okf").rglob("*.md"))
+    assert "$99" not in text and "Private Fields" not in text
 
 
 def llms_vault(tmp_path):

@@ -104,12 +104,23 @@ offerings:
 
 ### `visibility`
 
-**Capture:** Who may see this record in an exported bundle. internal stays in the company. shareable may go to partners and vendors. public may be published.
+**Capture:** Who may see this record. Leave it out and the record is public. internal keeps the whole record out of public exports and out of tool outputs, and only an internal export includes it.
 
-**Ask:** Pick one: internal, shareable, public.
+**Ask:** Pick one: public, internal.
 
 ```yaml
-visibility: internal
+visibility: public
+```
+
+### `private_fields`
+
+**Capture:** Names of this record's top-level fields that stay internal, such as pricing or feature_comparison. The rest of the record stays public. Held back from public exports and tool outputs. Use it when only part of a record is private.
+
+**Ask:** One item per line. Keep each item whole.
+
+```yaml
+private_fields:
+- Sample text
 ```
 
 ### `origin`

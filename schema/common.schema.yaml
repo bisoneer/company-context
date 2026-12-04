@@ -6,7 +6,7 @@ $defs:
   uri: {type: string, pattern: "^https?://\\S+$"}
   rank: {type: integer, minimum: 1}
   status: {type: string, enum: [draft, in-review, approved, live, deprecated]}
-  visibility: {type: string, enum: [internal, shareable, public]}
+  visibility: {type: string, enum: [public, internal]}
   origin: {type: string, enum: [human, agent, import]}
   persona_ref: {type: string, x-ref: persona}
   offering_ref: {type: string, x-ref: offering}
@@ -60,9 +60,17 @@ record_base:
       x-tier: core
     visibility:
       $ref: "#/$defs/visibility"
-      description: Who may see this record in an exported bundle. internal stays in the company. shareable may go to partners and vendors. public may be published.
-      aliases: [confidentiality, audience]
+      description: Who may see this record. Leave it out and the record is public. internal keeps the whole record out of public exports and out of tool outputs, and only an internal export includes it.
+      aliases: [confidentiality, audience, private]
       kind: enum
+      x-tier: extended
+    private_fields:
+      type: array
+      items: {type: string}
+      uniqueItems: true
+      description: Names of this record's top-level fields that stay internal, such as pricing or feature_comparison. The rest of the record stays public. Held back from public exports and tool outputs. Use it when only part of a record is private.
+      aliases: [internal_fields, confidential_fields, redact]
+      kind: list
       x-tier: extended
     origin:
       $ref: "#/$defs/origin"

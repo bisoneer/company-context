@@ -40,7 +40,7 @@ def test_lifecycle_visibility_and_origin_enums():
     schema = S["persona"]
     props = {k: resolve(schema["properties"][k], schema) for k in ("status", "visibility", "origin")}
     assert props["status"]["enum"] == ["draft", "in-review", "approved", "live", "deprecated"]
-    assert props["visibility"]["enum"] == ["internal", "shareable", "public"]
+    assert props["visibility"]["enum"] == ["public", "internal"]
     assert props["origin"]["enum"] == ["human", "agent", "import"]
 
 

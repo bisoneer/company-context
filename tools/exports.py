@@ -1,6 +1,7 @@
 """Export a vault as llms.txt, an AI-instructions file, or an OKF bundle.
 
-Only approved or live records are exported, and only those whose visibility fits the audience.
+Only approved or live records are exported. A public export leaves out internal records and the
+private_fields of public ones. An internal export keeps everything.
 llms.txt and ai-instructions.md are always public. An OKF bundle is public or internal.
 Output is never written over an existing file or into a non-empty directory.
 """
@@ -13,28 +14,18 @@ import sys
 import yaml
 
 from tools.check_sources import read_all
-from tools.derive import hold_reason
+from tools.derive import hold_reason, public_view
 from tools.schema_lib import FRONTMATTER, inside_vault_records, iter_refs, load_schemas, load_yaml
-
-AUDIENCE = {
-    "public": {"public"},
-    "shareable": {"shareable", "public"},
-    "internal": {"internal", "shareable", "public"},
-}
-
 
 def collect(vault, schemas, audience="public", include_drafts=False):
     """Return ({type: [records sorted by id]}, [(type:id, reason)])."""
     usable, held = {}, []
     for _, data in read_all(vault, schemas):
-        reason = hold_reason(data, include_drafts, True)
-        visibility = data.get("visibility") or "internal"
-        if not reason and visibility not in AUDIENCE[audience]:
-            reason = f"visibility {visibility}"
+        reason = hold_reason(data, include_drafts, audience == "internal")
         if reason:
             held.append((f"{data['type']}:{data['id']}", reason))
         else:
-            usable.setdefault(data["type"], []).append(data)
+            usable.setdefault(data["type"], []).append(public_view(data, audience == "internal"))
     for rows in usable.values():
         rows.sort(key=lambda d: d["id"])
     return usable, held

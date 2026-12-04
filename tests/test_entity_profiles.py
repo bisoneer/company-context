@@ -16,7 +16,7 @@ def check(tmp_path, **body):
     folder = tmp_path / record_dir(S["company"])
     folder.mkdir(parents=True, exist_ok=True)
     record = {"type": "company", "id": "co", "name": "Co", "status": "approved",
-              "visibility": "shareable", "description": "Does a thing for someone.", **body}
+              "visibility": "public", "description": "Does a thing for someone.", **body}
     (folder / "co.md").write_text("---\n" + yaml.safe_dump(record, sort_keys=False) + "---\n")
     return validate_vault(tmp_path, S)
 

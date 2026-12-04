@@ -45,7 +45,7 @@ To fill a tool from the vault, use its profile in `targets/profiles/` and run:
 python -m tools.derive VAULT TOOL --target TARGET
 ```
 
-The output lists each tool field, the values the vault holds for it with the record each came from, the required fields still empty, and any value that breaks a limit. It uses only approved or live records marked shareable or public. `--include-drafts` and `--include-internal` relax that. Reword the values for the tool yourself. Do not add facts the vault does not hold.
+The output lists each tool field, the values the vault holds for it with the record each came from, the required fields still empty, and any value that breaks a limit. It uses only approved or live public records, minus each record's `private_fields`. `--include-drafts` and `--include-internal` relax that. Reword the values for the tool yourself. Do not add facts the vault does not hold.
 
 ## Rules
 

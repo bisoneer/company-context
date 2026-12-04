@@ -27,7 +27,7 @@ Send one message. Say every item is optional and they should paste what exists:
 7. Social profiles: LinkedIn, X, YouTube, and any others.
 8. Review and directory listings: G2, Capterra, TrustRadius, Trustpilot, Crunchbase, Wikipedia.
 
-Tell them to say "that's all" when done. Ask who may see what they share, once. That sets `visibility`. Default `internal`.
+Tell them to say "that's all" when done. Ask once what must stay private. Everything is public unless marked. Pricing is the usual one, and sometimes competitor detail. Mark a whole record with `visibility: internal`. Mark part of a record with `private_fields: [pricing]`, naming its top-level fields. Never guess. Ask.
 
 ## Step 2: Read it all and save sources
 
@@ -89,7 +89,7 @@ Look up the record by `type` and `id` before you write.
 - Field empty in the existing record: fill it. The record goes back to `draft`.
 - Different value: **never overwrite.** Leave the record alone. Add an item to the import report `conflicts` (`type`, `id`, `summary` naming the field, the existing value, the incoming value and the source id, `resolution: pending`).
 
-`status` values are `draft`, `in-review`, `approved`, `live`, `deprecated`. `visibility` values are `internal`, `shareable`, `public`. Conflict `resolution` values are `pending`, `kept-existing`, `took-incoming`. Import reports go in `<vault>/context-tier-3/import-reports/`.
+`status` values are `draft`, `in-review`, `approved`, `live`, `deprecated`. `visibility` values are `public` (the default) and `internal`. Conflict `resolution` values are `pending`, `kept-existing`, `took-incoming`. Import reports go in `<vault>/context-tier-3/import-reports/`.
 
 ## Step 4: Present it for review
 

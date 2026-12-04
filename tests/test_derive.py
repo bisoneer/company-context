@@ -10,7 +10,7 @@ from tools.derive import derive, extract, load_profile, main
 from tools.schema_lib import ROOT, load_schemas
 
 S = load_schemas()
-OK = {"status": "approved", "visibility": "shareable"}
+OK = {"status": "approved", "visibility": "public"}
 
 
 def field(name, maps, **over):
@@ -78,17 +78,24 @@ def test_unmapped_fields_are_not_gaps(tmp_path):
 
 @pytest.mark.parametrize("over", [{"status": "draft"}, {"status": "in-review"}, {"status": "deprecated"},
                                   {"visibility": "internal"}])
-def test_records_that_are_not_approved_and_shareable_are_held_back(tmp_path, over):
+def test_records_that_are_not_approved_and_public_are_held_back(tmp_path, over):
     fields, out = result(vault(tmp_path, persona(**over)), profile(field("N", ["persona.name"])))
     assert fields[0]["status"] == "empty"
     assert [h["record"] for h in out["held_back"]] == ["persona:p1"]
 
 
-def test_a_record_with_no_visibility_counts_as_internal(tmp_path):
+def test_a_record_with_no_visibility_is_public(tmp_path):
     data = persona()
     del data["visibility"]
-    _, out = result(vault(tmp_path, data), profile(field("N", ["persona.name"])))
-    assert out["held_back"][0]["reason"] == "visibility internal"
+    fields, out = result(vault(tmp_path, data), profile(field("N", ["persona.name"])))
+    assert fields[0]["status"] == "filled" and out["held_back"] == []
+
+
+def test_private_fields_stay_out_of_tool_values_unless_internal_is_included(tmp_path):
+    root = vault(tmp_path, persona(private_fields=["summary"]))
+    prof = profile(field("D", ["persona.summary"]))
+    assert result(root, prof)[0][0]["status"] == "empty"
+    assert result(root, prof, include_internal=True)[0][0]["status"] == "filled"
 
 
 def test_the_hold_back_reason_names_what_failed(tmp_path):

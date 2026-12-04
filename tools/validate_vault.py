@@ -31,6 +31,9 @@ def validate_vault(vault, schemas):
         for e in sorted(Draft202012Validator(schema).iter_errors(data), key=lambda e: list(map(str, e.path))):
             where = ".".join(str(p) for p in e.path) or "(root)"
             errors.append(f"{rel}: {where}: {e.message}")
+        for name in data.get("private_fields") or []:
+            if name not in schema["properties"] or name in schema.get("required", []) or name == "private_fields":
+                errors.append(f"{rel}: private_fields: {name!r} is not a field this record can hide")
         if data.get("id") != path.stem:
             errors.append(f"{rel}: id {data.get('id')!r} must equal file name {path.stem!r}")
         if rel.parent.as_posix() != record_dir(schema):

@@ -37,7 +37,7 @@ def make_profile(tmp_path, **over):
 
 def make_vault(tmp_path, **over):
     vault = tmp_path / "vault"
-    data = {**record("company", S), "status": "approved", "visibility": "shareable",
+    data = {**record("company", S), "status": "approved", "visibility": "public",
             "description": "We make widgets.", **over}
     write_record(vault, data, S)
     return vault

@@ -11,6 +11,7 @@ from tools.sample import gen, sample_id
 from tools.schema_lib import load_schemas, record_dir
 
 BASE_KEYS = {"type", "id", "name", "status"}
+PRIVATE_NONE = []
 
 
 def record(entity, schemas=None, fields="core"):
@@ -23,7 +24,7 @@ def record(entity, schemas=None, fields="core"):
             "status": "draft"}
     for key in schema["properties"]:
         if key in wanted and key not in BASE_KEYS:
-            data[key] = sample_id("role") if key == "owner" else gen(schema["properties"][key], schema)
+            data[key] = PRIVATE_NONE if key == "private_fields" else sample_id("role") if key == "owner" else gen(schema["properties"][key], schema)
     return data
 
 

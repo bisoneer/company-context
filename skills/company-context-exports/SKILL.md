@@ -10,7 +10,7 @@ You turn approved vault records into files other systems read. You write files. 
 ## Setup
 
 1. Work from the root of the `company-context` repo. Ask for the vault path.
-2. Ask which output: `llms.txt`, AI instructions, OKF bundle, or several. Ask for the audience of an OKF bundle, `public` or `internal`. Default is `public`. `llms.txt` and the AI-instructions file are always public. The audience filter is the privacy control: records above the audience are held back. Use `internal` only if the person says so.
+2. Ask which output: `llms.txt`, AI instructions, OKF bundle, or several. Ask for the audience of an OKF bundle, `public` or `internal`. Default is `public`. `llms.txt` and the AI-instructions file are always public. A public export leaves out internal records and each record's `private_fields`. Ask once whether pricing or competitor detail is marked before you export. The audience filter is the privacy control: records above the audience are held back. Use `internal` only if the person says so.
 
 ## Commands
 

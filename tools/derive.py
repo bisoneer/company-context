@@ -5,7 +5,7 @@ Usage: python -m tools.derive <vault> <tool> [--target ID] [--format json|text]
                               [--include-drafts] [--include-internal] [--strict]
 For each profile field it collects the values the mapped schema paths hold, tagged with the
 record they came from. It does no rewording: shaping prose for the tool is the skill's job.
-By default only approved or live records marked shareable or public are used. Deprecated
+By default only approved or live public records are used, minus any private_fields. Deprecated
 records are never used. Exit 0 unless --strict and a required field is empty or a value
 breaks a limit. Exit 2 on an unknown tool or target.
 """
@@ -20,7 +20,6 @@ from tools.schema_lib import load_schemas, load_yaml
 
 USABLE = {"approved", "live"}
 DRAFT = {"draft", "in-review"}
-SHAREABLE = {"shareable", "public"}
 
 
 def extract(data, path):
@@ -55,10 +54,18 @@ def hold_reason(data, include_drafts, include_internal):
         return "status deprecated"
     if status not in USABLE and not (include_drafts and status in DRAFT):
         return f"status {status}"
-    visibility = data.get("visibility") or "internal"
-    if visibility not in SHAREABLE and not include_internal:
+    visibility = data.get("visibility") or "public"
+    if visibility != "public" and not include_internal:
         return f"visibility {visibility}"
     return None
+
+
+def public_view(data, include_internal=False):
+    """The record as an outside reader may see it: private_fields removed, and the marker too."""
+    if include_internal:
+        return data
+    hidden = set(data.get("private_fields") or [])
+    return {k: v for k, v in data.items() if k not in hidden and k != "private_fields"}
 
 
 def fit_problems(field, values):
@@ -91,7 +98,7 @@ def derive(vault, profile, schemas, target=None, include_drafts=False, include_i
         if reason:
             held[(data["type"], data["id"])] = reason
         else:
-            usable.append(data)
+            usable.append(public_view(data, include_internal))
     gaps = {"required": [], "optional": []}
     problems = []
     out_targets = []
