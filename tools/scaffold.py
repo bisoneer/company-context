@@ -38,7 +38,7 @@ organization, kept as skills. Folders are departments, then one folder per skill
 `SKILL.md` (a `name`, a `description` that says when to use it, then the steps) and any \
 `references/` it needs. A skill points at the records it draws on and never copies them. One that \
 draws on internal records or `private_fields` is internal, so keep it out of anything public. \
-Add a department folder when a team needs one. Nothing here is read as a record."),
+Departments are the customer acquisition and retention side of the business: sales, marketing and customer success. Support, IT, HR, finance and engineering are out of scope. Nothing here is read as a record."),
     **{f"skills/{d}": text for d, text in DEPARTMENTS.items()},
     "export": ("Finished exports of this company's context. `public/` holds what is cleared for "
                "the public. `internal/` holds an internal-only bundle. Nothing here is read as a "
