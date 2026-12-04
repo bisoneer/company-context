@@ -1,0 +1,68 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: offer
+x-dir: offers
+x-tier: recommended
+description: A deal or entry point the company puts in front of a buyer, such as a trial, demo, audit, discount or gated content. It is not the product itself. One record per offer.
+type: object
+additionalProperties: false
+required: [type, summary]
+properties:
+  type: {const: offer, description: Entity type marker., aliases: [], kind: text, x-tier: core}
+  summary:
+    $ref: "#/$defs/text"
+    description: What the buyer gets and what they do to get it, in a sentence or two.
+    aliases: [description, offer_text, deal, promotion, call_to_action]
+    kind: prose
+    x-tier: core
+  kind:
+    type: string
+    enum: [trial, demo, audit, assessment, discount, content, event, pilot, other]
+    description: Kind of offer.
+    aliases: [offer_type, type_of_offer, format]
+    kind: enum
+    x-tier: core
+  terms:
+    $ref: "#/$defs/text"
+    description: Conditions, limits and eligibility, such as length, price, seats or who qualifies.
+    aliases: [conditions, eligibility, fine_print, details]
+    kind: prose
+    x-tier: extended
+  call_to_action:
+    $ref: "#/$defs/text"
+    description: The action the buyer takes and where, such as "Book a 30 minute audit". Store verbatim.
+    aliases: [cta, next_step, button_text]
+    kind: text
+    x-tier: extended
+  url:
+    $ref: "#/$defs/uri"
+    description: Public page where the buyer claims the offer.
+    aliases: [link, landing_page, claim_url]
+    kind: text
+    x-tier: extended
+  expires:
+    $ref: "#/$defs/date"
+    description: Date the offer ends (YYYY-MM-DD). Leave empty for an evergreen offer.
+    aliases: [end_date, valid_until, deadline]
+    kind: date
+    x-tier: extended
+  offerings:
+    type: array
+    items: {$ref: "#/$defs/offering_ref"}
+    description: Offerings this offer applies to. Leave empty for company-wide offers.
+    aliases: [products, solutions, applies_to]
+    kind: reference
+    x-tier: extended
+  personas:
+    type: array
+    items: {$ref: "#/$defs/persona_ref"}
+    description: Personas this offer is aimed at.
+    aliases: [audience, buyers, roles]
+    kind: reference
+    x-tier: extended
+  icp:
+    type: array
+    items: {$ref: "#/$defs/icp_ref"}
+    description: ICP records this offer is aimed at.
+    aliases: [target_accounts, icps, segments]
+    kind: reference
+    x-tier: extended

@@ -7,7 +7,7 @@ from tools.validate_vault import validate_vault
 
 S = load_schemas()
 
-TIER2 = ["competitor", "positioning", "buying_trigger", "voice", "stat",
+TIER2 = ["competitor", "positioning", "buying_trigger", "voice", "stat", "offer",
          "validation", "intent_topic", "glossary", "journey"]
 
 SOURCE = {"type": "source", "id": "deck", "name": "Deck", "status": "draft",
@@ -24,6 +24,7 @@ MINIMAL = {
     "validation": {"kind": "analyst", "source_name": "Example Analyst Group", "citation": CITE},
     "intent_topic": {"topic": "incident response automation"},
     "glossary": {"definition": "A term we use in one specific way."},
+    "offer": {"summary": "A free 30 minute audit of the buyer's current setup."},
     "journey": {"stages": [{"name": "Awareness"}]},
 }
 
@@ -107,3 +108,15 @@ def test_competitor_offering_link_must_resolve(tmp_path):
     body = MINIMAL["competitor"] | {"offerings": ["missing-offering"]}
     assert any("broken reference offering:missing-offering" in e
                for e in vault(tmp_path, "competitor", body))
+
+
+def test_offer_links_must_resolve(tmp_path):
+    body = MINIMAL["offer"] | {"offerings": ["missing-offering"], "personas": ["missing-persona"]}
+    errors = vault(tmp_path, "offer", body)
+    assert any("broken reference offering:missing-offering" in e for e in errors)
+    assert any("broken reference persona:missing-persona" in e for e in errors)
+
+
+def test_offer_kind_and_expiry_are_checked(tmp_path):
+    assert any("kind" in e for e in vault(tmp_path, "offer", MINIMAL["offer"] | {"kind": "freebie"}))
+    assert any("expires" in e for e in vault(tmp_path / "b", "offer", MINIMAL["offer"] | {"expires": "soon"}))

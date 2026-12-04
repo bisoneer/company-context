@@ -51,10 +51,23 @@ Read the schema for an entity before you draft it. Use only fields it defines. D
 | Competitive comparisons | `competitor` (with `feature_comparison`), `positioning` |
 | FAQs | `faq` (one per question), `company.faq_url` when one page holds them all |
 | Pitch decks | `positioning`, `icp`, `persona`, `stat`, `customer_quote`, `messaging_asset`, `offering` |
+| Pricing page, promo pages, campaign landing pages | `offer` (trial, demo, audit, discount, gated content), `offering.pricing` |
 | Messaging docs, boilerplate, press | `voice`, `messaging_asset`, `positioning`, `glossary` |
 | Social profiles, listings | `company.profiles`: `platform`, `url`, `handle` |
 
 `platform` is one of `linkedin`, `x`, `youtube`, `facebook`, `instagram`, `tiktok`, `github`, `reddit`, `discord`, `podcast`, `newsletter`, `wikipedia`, `wikidata`, `crunchbase`, `g2`, `capterra`, `trustradius`, `trustpilot`, `google-business-profile`, `apple-app-store`, `google-play`, `website`, `other`. The primary site goes in `website`, not in `profiles`.
+
+Where the usual intake slots live, so nothing gets stored twice:
+
+| Slot a tool asks for | Record or field |
+|---|---|
+| Products and services | `offering` |
+| Value propositions | `positioning.value_proposition` |
+| Messaging | `positioning`, `persona.messaging`, `messaging_asset` |
+| Objections | `persona.objections`, `competitor.objections` |
+| Rules | `voice` (`claims_policy`, `banned_terms`, `disclaimers`), `icp.disqualifiers`, `persona.exclude_titles` |
+| Signals | `buying_trigger`, `intent_topic` |
+| Offers | `offer` |
 
 Rules for drafting:
 

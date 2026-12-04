@@ -11,6 +11,7 @@ entities:
   - {name: positioning, tier: recommended}
   - {name: competitor, tier: recommended}
   - {name: buying_trigger, tier: recommended}
+  - {name: offer, tier: recommended}
   - {name: voice, tier: recommended}
   - {name: stat, tier: recommended}
   - {name: validation, tier: recommended}
@@ -37,7 +38,7 @@ roles:
     owns: [offering, positioning, competitor, persona, icp, stat, validation, faq]
   - id: sales-ops
     name: Sales operations
-    owns: [icp, buying_trigger, buying_group, intent_topic, journey]
+    owns: [icp, buying_trigger, offer, buying_group, intent_topic, journey]
   - id: brand-marketing
     name: Brand and marketing
     owns: [voice, visual_identity, glossary, prompt, messaging_asset, tracking_prompt_set, channel]

@@ -68,7 +68,7 @@ its schema, and the validator enforces the folder.
 
 ```
 context-tier-1/   core: the bare minimum (company, offerings, icps, personas)
-context-tier-2/   recommended: positioning, competitors, voice, stats, buying triggers and the like
+context-tier-2/   recommended: positioning, competitors, voice, stats, offers, buying triggers and the like
 context-tier-3/   advanced: prompts, visual identity, customer quotes, sources, roles and the like
 ```
 
