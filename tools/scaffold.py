@@ -2,7 +2,7 @@
 """Create the empty folder tree for one company's context.
 
 Usage: python -m tools.scaffold <dir>
-Makes <dir>/sources/raw, one folder per entity under context-tier-1/2/3, skills/, transpose/
+Makes <dir>/sources/raw, one folder per entity under context-tier-1/2/3, skills/<department>, transpose/
 and export/public + export/internal. The folder name is the company slug. Every folder gets a hub
 note, <slug>-<folder>.md, that says what goes there and links up and down. The slug is in each
 name so several companies can sit in one Obsidian vault and every [[link]] still resolves.
@@ -15,7 +15,11 @@ import sys
 from tools.schema_lib import TIER_NUMBER, load_schemas, record_dir, tier_dir
 
 TOOL_PLACEHOLDER = "transpose/tool-name"
-SKILL_PLACEHOLDER = "skills/skill-name"
+DEPARTMENTS = {
+    "sales": "Procedures the sales team follows, for example how to run discovery, qualify a deal or answer a competitor objection. One folder per skill.",
+    "marketing": "Procedures the marketing team follows, for example how to write in the company's voice, brief a campaign or review an asset. One folder per skill.",
+    "customer-success": "Procedures the customer success team follows, for example how to onboard an account, run a review or handle a renewal. One folder per skill.",
+}
 
 FIXED = {
     "sources": ("Raw intake material. `raw/` holds each file exactly as received (PDF, HTML, "
@@ -29,15 +33,13 @@ FIXED = {
     TOOL_PLACEHOLDER: ("Placeholder for one tool's output: a `<target>.json` per target (edit "
                        "`final` there), a `<target>.md` to read and paste from, and a hub note "
                        "with the tally. Replace `tool-name` with the tool, for example `profound`."),
-    "skills": ("This company's skill collection. One folder per skill, each with a `SKILL.md` "
-               "that an agent loads to do one job the way this company does it, for example "
-               "writing in its voice or answering a competitor question. A skill points at the "
-               "records it draws on and never copies them. Nothing here is read as a record."),
-    SKILL_PLACEHOLDER: ("Placeholder for one skill: `SKILL.md` (a `name`, a `description` that says "
-                        "when to use it, then the steps) and any `references/` it needs. Replace "
-                        "`skill-name` with the skill, for example `write-in-our-voice`. A skill that "
-                        "draws on internal records or `private_fields` is internal. Keep it out of "
-                        "anything public."),
+    "skills": ("The procedural part of the company's context: procedures worth sharing across the \
+organization, kept as skills. Folders are departments, then one folder per skill. Each skill has a \
+`SKILL.md` (a `name`, a `description` that says when to use it, then the steps) and any \
+`references/` it needs. A skill points at the records it draws on and never copies them. One that \
+draws on internal records or `private_fields` is internal, so keep it out of anything public. \
+Add a department folder when a team needs one. Nothing here is read as a record."),
+    **{f"skills/{d}": text for d, text in DEPARTMENTS.items()},
     "export": ("Finished exports of this company's context. `public/` holds what is cleared for "
                "the public. `internal/` holds an internal-only bundle. Nothing here is read as a "
                "record."),
@@ -83,6 +85,8 @@ def folders(schemas):
         extra = [f"Record type: `{name}`. One note per record, named `<id>.md`.",
                  f"Format: `schema/{tier_dir(schema)}/{name}.schema.yaml`."]
         out[record_dir(schema)] = (schema["x-dir"].replace("-", " ").capitalize(), schema["description"], extra)
+    for d in DEPARTMENTS:
+        out[f"skills/{d}"] = (f"{d.replace('-', ' ').capitalize()} skills", *out[f"skills/{d}"][1:])
     out["sources"][2].append("Record type: `source`. Format: `schema/context-tier-3/source.schema.yaml`.")
     return out
 

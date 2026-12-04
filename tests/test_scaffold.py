@@ -112,15 +112,19 @@ def test_okf_goes_to_the_audience_folder(tmp_path):
         exports.main(["okf", str(tmp_path), "--audience", "shareable"])
 
 
-def test_every_company_gets_a_skills_collection_folder(tmp_path):
+def test_skills_are_grouped_by_department(tmp_path):
     scaffold.scaffold(tmp_path)
-    assert (tmp_path / "skills" / f"{tmp_path.name}-skills.md").exists()
-    assert (tmp_path / "skills" / "skill-name" / f"{tmp_path.name}-skills-skill-name.md").exists()
+    slug = tmp_path.name
+    assert (tmp_path / "skills" / f"{slug}-skills.md").exists()
+    for dept in ("sales", "marketing", "customer-success"):
+        assert (tmp_path / "skills" / dept / f"{slug}-skills-{dept}.md").exists()
+    assert sorted(p.name for p in (tmp_path / "skills").iterdir() if p.is_dir()) == [
+        "customer-success", "marketing", "sales"]
 
 
 def test_skill_files_are_not_records(tmp_path):
     scaffold.scaffold(tmp_path)
-    skill = tmp_path / "skills" / "write-in-our-voice"
+    skill = tmp_path / "skills" / "marketing" / "write-in-our-voice"
     skill.mkdir()
     (skill / "SKILL.md").write_text("---\nname: write-in-our-voice\ndescription: Use when writing.\n---\nSteps.\n")
     assert not vault_notes(tmp_path)

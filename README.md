@@ -74,7 +74,7 @@ its schema, and the validator enforces the folder.
   context-tier-1/     core: company, icps, offerings, personas
   context-tier-2/     recommended: competitors, glossary, positioning, stats, voice, offers, rules and the like
   context-tier-3/     advanced: quotes, faqs, reports, initiatives, messaging-assets, visual-identity and the like
-  skills/<skill>/     this company's skill collection, one folder per skill with a SKILL.md
+  skills/<dept>/      procedures shared across the organization: sales, marketing, customer-success, one folder per skill with a SKILL.md
   transpose/<tool>/   one folder per tool the context is fitted to
   export/public/      llms.txt, ai-instructions.md, okf/, cleared for the public
   export/internal/    okf/ only, for internal use, never published

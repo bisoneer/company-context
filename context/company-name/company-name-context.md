@@ -13,6 +13,6 @@ Everything this company's agents know about it. Records are markdown notes, one 
 - [[company-name-context-tier-2]]: Recommended. How the company positions, sounds and competes.
 - [[company-name-context-tier-3]]: Advanced. Evidence, assets, reports and working records.
 - [[company-name-export]]: Finished exports of this company's context.
-- [[company-name-skills]]: This company's skill collection.
+- [[company-name-skills]]: The procedural part of the company's context: procedures worth sharing across the organization, kept as skills.
 - [[company-name-sources]]: Raw intake material.
 - [[company-name-transpose]]: Values fitted to outside tools, one folder per tool, named for the tool.
