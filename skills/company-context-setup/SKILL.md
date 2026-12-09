@@ -9,11 +9,11 @@ You get this project onto the person's machine and working. You change nothing i
 
 ## Steps
 
-1. Ask where to put the repo. Default `~/company-context`. If that folder already holds a git repo whose remote is `jbrck/company-context`, run `git pull --ff-only` in it and skip to step 3.
+1. Ask where to put the repo. Default `~/company-context`. If that folder already holds a git repo whose remote is `bisoneer/company-context`, run `git pull --ff-only` in it and skip to step 3.
 2. Clone it. The repo is public, so no login is needed.
 
 ```
-git clone https://github.com/jbrck/company-context ~/company-context
+git clone https://github.com/bisoneer/company-context ~/company-context
 ```
 
 3. Install the tools. CI tests Python 3.12. Older versions are untested. If `python3 --version` is older, tell the person.
